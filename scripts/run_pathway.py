@@ -31,6 +31,14 @@ JOBS["mobilization_long"] = (S("mobilization"), 2500, None)
 JOBS["mobilization_reflect_zero"] = (S("mobilization"), 2300, {"target": 0.0, "ramp": 30})
 
 
+# Removal cases from the "Scout carbon removal at scale" thread (data/pathway.json, removal_cases)
+for cname, c in pw.P["removal_cases"].items():
+    if cname.startswith("_"):
+        continue
+    JOBS[f"removal_{cname}"] = (S("mobilization", removal_cap=c["cap"], removal_growth=c["growth"]), 2500, None)
+    JOBS[f"removal_{cname}_reflect"] = (S("mobilization", removal_cap=c["cap"], removal_growth=c["growth"]), 2500, {"target": R["target"]})
+
+
 def _fair(name, mods, end, extra=None):
     return fr.run({name: mods}, tmpdir=f"/tmp/fairrun_{name}", end=end, stochastic=False,
                   extra_forcing=None if extra is None else {name: extra})

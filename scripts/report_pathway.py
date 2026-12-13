@@ -183,6 +183,33 @@ for t in ("mobilization_long", "stretch"):
         "that_in_years_of_2025_world_electricity": round(g * 1e9 * dac / 1e6 / world_twh)}
 json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1)
 
+# --- removal cases from the carbon removal scout -------------------------------------
+res["removal_cases"] = {"_note": "Mobilization settings for every other lever; engineered removal ceiling and growth from data/pathway.json removal_cases. Runs end in 2500."}
+for cname, c in pw.P["removal_cases"].items():
+    if cname.startswith("_"):
+        continue
+    z = load(f"removal_{cname}"); T = z["T"]; y = z["years"]; sm = summary(f"removal_{cname}")
+    zr = load(f"removal_{cname}_reflect"); F = -zr["F_reflect"]; cool = zr["T_free"] - zr["T"]
+    active = F > 0.05; still = active[-1]
+    last = np.array([y[np.where(active[:, m])[0][-1]] if active[:, m].any() else 0 for m in range(F.shape[1])])
+    last = np.where(still, 1e9, last); ql = np.percentile(last, PCT)
+    yr = sm["reach_1.0"]["median_path_year"]; Y = pw.Y
+    tot = float(z["removal"][(Y >= 2026) & (Y < (yr or 2500))].sum()); to2100 = float(z["removal"][(Y >= 2026) & (Y <= 2100)].sum())
+    res["removal_cases"][cname] = {"label": c["label"], "cap_gt": c["cap"], "growth": c["growth"], "usd_per_tonne": c["usd_per_tonne"],
+        "removal_rate_gt": sm["removal_rate_gt"], "peak": sm["peak_median_path"], "peak_year": sm["peak_year_median_path"],
+        "temperature": {k: sm["temperature"][k] for k in ("2050", "2100", "2200", "2300")},
+        "reach_1.0": sm["reach_1.0"], "co2_ppm_median": sm["co2_ppm_median"],
+        "engineered_removal_gt_until_1.0": round(tot) if yr else None,
+        "bill_usd_tn_a_year_at_cap": [round(c["cap"] * v / 1e3, 1) for v in c["usd_per_tonne"]],
+        "bill_usd_tn_2026_2100": [round(to2100 * v / 1e3) for v in c["usd_per_tonne"]],
+        "electricity_if_all_direct_air_capture_twh_at_cap": round(c["cap"] * 1e9 * dac / 1e6),
+        "with_reflection": {"peak_cooling_degC": dict(zip(map(str, PCT), r2(np.percentile(cool.max(axis=0), PCT)))),
+            "last_year_needed": dict(zip(map(str, PCT), [None if v > y[-1] else int(v) for v in ql])),
+            "share_still_needed_in_2500": round(float(still.mean()), 3),
+            "cooling_median": {str(yy): round(float(np.median(cool[ix(yy)])), 2) for yy in (2050, 2100, 2150, 2200, 2300)},
+            "direct_cost_usd_bn_a_year_at_peak": dict(zip(map(str, PCT), [round(float(v) * cost / 1e9, 1) for v in np.percentile(cool.max(axis=0), PCT)]))}}
+json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1)
+
 # --- chart rows ------------------------------------------------------------------------
 import csv
 with open(os.path.join(OUT, "temperature.csv"), "w", newline="") as f:

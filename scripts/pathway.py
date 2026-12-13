@@ -47,11 +47,11 @@ def removal_curve(cap, growth):
     return np.where(Y < T0, 0.0, curve)
 
 
-def scenario(tier_name, off=(), only=None, removal_cap=None, no_unmasking=False):
+def scenario(tier_name, off=(), only=None, removal_cap=None, no_unmasking=False, removal_growth=None):
     """Settings for a scenario. `off`: levers left at the baseline.
     `only`: if given, every lever except these is left at the baseline."""
     return {"tier": tier_name, "off": tuple(off) if only is None else tuple(l for l in LEVERS if l not in only),
-            "removal_cap": removal_cap, "no_unmasking": no_unmasking}
+            "removal_cap": removal_cap, "no_unmasking": no_unmasking, "removal_growth": removal_growth}
 
 
 def emissions(s):
@@ -64,7 +64,7 @@ def emissions(s):
     on = lambda lever: lever not in s["off"]
     r = fossil_remaining(tier) if on("fossil") else np.ones_like(Y)
     cap = s["removal_cap"] if s["removal_cap"] is not None else tier["removal_cap"]
-    removal = removal_curve(cap, tier["removal_growth"]) if on("removal") else np.zeros_like(Y)
+    removal = removal_curve(cap, s.get("removal_growth") or tier["removal_growth"]) if on("removal") else np.zeros_like(Y)
     out["CO2 FFI"] = fr.base_series("CO2 FFI") * r - removal
     afolu_b = fr.base_series("CO2 AFOLU")
     if on("land"):

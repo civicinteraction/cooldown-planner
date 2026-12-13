@@ -1475,5 +1475,350 @@
    "electricity_if_all_direct_air_capture_twh": 4260000,
    "that_in_years_of_2025_world_electricity": 134
   }
+ },
+ "removal_cases": {
+  "_note": "Mobilization settings for every other lever; engineered removal ceiling and growth from data/pathway.json removal_cases. Runs end in 2500.",
+  "dac_fails": {
+   "label": "Air capture fails",
+   "cap_gt": 3.0,
+   "growth": 0.25,
+   "usd_per_tonne": [
+    100,
+    350
+   ],
+   "removal_rate_gt": {
+    "2030": 0.01,
+    "2040": 0.06,
+    "2050": 0.64,
+    "2060": 2.3,
+    "2100": 3.0
+   },
+   "peak": 1.67,
+   "peak_year": 2049,
+   "temperature": {
+    "2050": {
+     "5": 1.26,
+     "17": 1.4,
+     "50": 1.67,
+     "83": 1.95,
+     "95": 2.16
+    },
+    "2100": {
+     "5": 1.05,
+     "17": 1.17,
+     "50": 1.5,
+     "83": 1.92,
+     "95": 2.26
+    },
+    "2200": {
+     "5": 0.83,
+     "17": 0.98,
+     "50": 1.35,
+     "83": 1.88,
+     "95": 2.37
+    },
+    "2300": {
+     "5": 0.64,
+     "17": 0.79,
+     "50": 1.15,
+     "83": 1.75,
+     "95": 2.28
+    }
+   },
+   "reach_1.0": {
+    "level": 1.0,
+    "median_path_year": 2384,
+    "member_year_percentiles": {
+     "5": 2120,
+     "17": 2183,
+     "50": 2384,
+     "83": null,
+     "95": null
+    },
+    "share_of_members_reaching_by_end": 0.605,
+    "run_ends": 2500,
+    "engineered_removal_gt_to_date": 985,
+    "net_negative_emissions_gt_to_date": 1129,
+    "net_co2_emitted_gt_2026_to_date": -755,
+    "co2_ppm_median_then": 329
+   },
+   "co2_ppm_median": {
+    "2025": 423,
+    "2050": 424,
+    "2100": 386,
+    "2150": 369,
+    "2200": 358,
+    "2300": 339
+   },
+   "engineered_removal_gt_until_1.0": 985,
+   "bill_usd_tn_a_year_at_cap": [
+    0.3,
+    1.1
+   ],
+   "bill_usd_tn_2026_2100": [
+    14,
+    48
+   ],
+   "electricity_if_all_direct_air_capture_twh_at_cap": 3600,
+   "with_reflection": {
+    "peak_cooling_degC": {
+     "5": 0.26,
+     "17": 0.41,
+     "50": 0.69,
+     "83": 1.07,
+     "95": 1.47
+    },
+    "last_year_needed": {
+     "5": 2105,
+     "17": 2165,
+     "50": 2300,
+     "83": null,
+     "95": null
+    },
+    "share_still_needed_in_2500": 0.272,
+    "cooling_median": {
+     "2050": 0.67,
+     "2100": 0.5,
+     "2150": 0.42,
+     "2200": 0.35,
+     "2300": 0.16
+    },
+    "direct_cost_usd_bn_a_year_at_peak": {
+     "5": 4.7,
+     "17": 7.4,
+     "50": 12.4,
+     "83": 19.3,
+     "95": 26.4
+    }
+   }
+  },
+  "central": {
+   "label": "Central",
+   "cap_gt": 6.0,
+   "growth": 0.3,
+   "usd_per_tonne": [
+    200,
+    550
+   ],
+   "removal_rate_gt": {
+    "2030": 0.01,
+    "2040": 0.13,
+    "2050": 1.85,
+    "2060": 5.4,
+    "2100": 6.0
+   },
+   "peak": 1.67,
+   "peak_year": 2049,
+   "temperature": {
+    "2050": {
+     "5": 1.26,
+     "17": 1.4,
+     "50": 1.67,
+     "83": 1.94,
+     "95": 2.16
+    },
+    "2100": {
+     "5": 1.0,
+     "17": 1.12,
+     "50": 1.44,
+     "83": 1.85,
+     "95": 2.18
+    },
+    "2200": {
+     "5": 0.7,
+     "17": 0.84,
+     "50": 1.17,
+     "83": 1.67,
+     "95": 2.13
+    },
+    "2300": {
+     "5": 0.42,
+     "17": 0.53,
+     "50": 0.84,
+     "83": 1.41,
+     "95": 1.83
+    }
+   },
+   "reach_1.0": {
+    "level": 1.0,
+    "median_path_year": 2250,
+    "member_year_percentiles": {
+     "5": 2105,
+     "17": 2139,
+     "50": 2250,
+     "83": 2445,
+     "95": null
+    },
+    "share_of_members_reaching_by_end": 0.895,
+    "run_ends": 2500,
+    "engineered_removal_gt_to_date": 1181,
+    "net_negative_emissions_gt_to_date": 1325,
+    "net_co2_emitted_gt_2026_to_date": -951,
+    "co2_ppm_median_then": 321
+   },
+   "co2_ppm_median": {
+    "2025": 423,
+    "2050": 424,
+    "2100": 377,
+    "2150": 353,
+    "2200": 336,
+    "2300": 309
+   },
+   "engineered_removal_gt_until_1.0": 1181,
+   "bill_usd_tn_a_year_at_cap": [
+    1.2,
+    3.3
+   ],
+   "bill_usd_tn_2026_2100": [
+    57,
+    158
+   ],
+   "electricity_if_all_direct_air_capture_twh_at_cap": 7200,
+   "with_reflection": {
+    "peak_cooling_degC": {
+     "5": 0.26,
+     "17": 0.41,
+     "50": 0.67,
+     "83": 0.99,
+     "95": 1.28
+    },
+    "last_year_needed": {
+     "5": 2094,
+     "17": 2123,
+     "50": 2204,
+     "83": 2351,
+     "95": null
+    },
+    "share_still_needed_in_2500": 0.051,
+    "cooling_median": {
+     "2050": 0.67,
+     "2100": 0.44,
+     "2150": 0.3,
+     "2200": 0.17,
+     "2300": 0.06
+    },
+    "direct_cost_usd_bn_a_year_at_peak": {
+     "5": 4.6,
+     "17": 7.3,
+     "50": 12.1,
+     "83": 17.8,
+     "95": 23.0
+    }
+   }
+  },
+  "high": {
+   "label": "High",
+   "cap_gt": 10.0,
+   "growth": 0.35,
+   "usd_per_tonne": [
+    150,
+    400
+   ],
+   "removal_rate_gt": {
+    "2030": 0.01,
+    "2040": 0.26,
+    "2050": 4.71,
+    "2060": 9.67,
+    "2100": 10.0
+   },
+   "peak": 1.67,
+   "peak_year": 2049,
+   "temperature": {
+    "2050": {
+     "5": 1.25,
+     "17": 1.4,
+     "50": 1.66,
+     "83": 1.94,
+     "95": 2.15
+    },
+    "2100": {
+     "5": 0.94,
+     "17": 1.05,
+     "50": 1.36,
+     "83": 1.76,
+     "95": 2.08
+    },
+    "2200": {
+     "5": 0.51,
+     "17": 0.63,
+     "50": 0.92,
+     "83": 1.37,
+     "95": 1.76
+    },
+    "2300": {
+     "5": 0.1,
+     "17": 0.2,
+     "50": 0.43,
+     "83": 0.92,
+     "95": 1.28
+    }
+   },
+   "reach_1.0": {
+    "level": 1.0,
+    "median_path_year": 2181,
+    "member_year_percentiles": {
+     "5": 2087,
+     "17": 2111,
+     "50": 2181,
+     "83": 2282,
+     "95": 2356
+    },
+    "share_of_members_reaching_by_end": 0.993,
+    "run_ends": 2500,
+    "engineered_removal_gt_to_date": 1302,
+    "net_negative_emissions_gt_to_date": 1451,
+    "net_co2_emitted_gt_2026_to_date": -1078,
+    "co2_ppm_median_then": 317
+   },
+   "co2_ppm_median": {
+    "2025": 423,
+    "2050": 423,
+    "2100": 364,
+    "2150": 332,
+    "2200": 308,
+    "2300": 271
+   },
+   "engineered_removal_gt_until_1.0": 1302,
+   "bill_usd_tn_a_year_at_cap": [
+    1.5,
+    4.0
+   ],
+   "bill_usd_tn_2026_2100": [
+    75,
+    201
+   ],
+   "electricity_if_all_direct_air_capture_twh_at_cap": 12000,
+   "with_reflection": {
+    "peak_cooling_degC": {
+     "5": 0.25,
+     "17": 0.4,
+     "50": 0.67,
+     "83": 0.96,
+     "95": 1.22
+    },
+    "last_year_needed": {
+     "5": 2075,
+     "17": 2097,
+     "50": 2156,
+     "83": 2226,
+     "95": 2300
+    },
+    "share_still_needed_in_2500": 0.0,
+    "cooling_median": {
+     "2050": 0.66,
+     "2100": 0.36,
+     "2150": 0.14,
+     "2200": 0.07,
+     "2300": 0.04
+    },
+    "direct_cost_usd_bn_a_year_at_peak": {
+     "5": 4.6,
+     "17": 7.3,
+     "50": 12.0,
+     "83": 17.2,
+     "95": 22.0
+    }
+   }
+  }
  }
 }
