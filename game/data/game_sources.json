@@ -1,0 +1,18 @@
+{
+ "_note": "Published figures the game shows as yardsticks or uses to anchor game rules. Saved here so scripts read them instead of anyone typing them into the page. Each was read from search results for the linked page on the 'retrieved' date and still needs a person to check it against the primary source.",
+ "imf_fossil_subsidies_total": {"value": 7.0e12, "unit": "US dollars a year", "who": "International Monetary Fund, Fossil Fuel Subsidies Data: 2023 Update", "when": "2022 data, published August 2023", "kind": "modeled",
+  "model": "IMF estimate; explicit subsidies plus the uncharged costs of air pollution, warming and congestion", "does_not_settle": "Most of the total is harm that is not charged for, not money governments pay out, so it cannot simply be moved to another use.",
+  "url": "https://www.imf.org/en/Blogs/Articles/2023/08/24/fossil-fuel-subsidies-surged-to-record-7-trillion", "retrieved": "2026-12-13"},
+ "imf_fossil_subsidies_explicit": {"value": 1.3e12, "unit": "US dollars a year", "who": "International Monetary Fund, Fossil Fuel Subsidies Data: 2023 Update", "when": "2022 data, published August 2023", "kind": "counted",
+  "does_not_settle": "2022 was a year of unusually high energy prices and emergency support; other years are lower.",
+  "url": "https://www.imf.org/en/Blogs/Articles/2023/08/24/fossil-fuel-subsidies-surged-to-record-7-trillion", "retrieved": "2026-12-13"},
+ "iea_energy_investment_2025": {"value": 3.3e12, "clean": 2.2e12, "unit": "US dollars a year", "who": "International Energy Agency, World Energy Investment 2025", "when": "estimate for 2025, published June 2025", "kind": "counted",
+  "does_not_settle": "An estimate made mid-year. 'Clean' follows the IEA's own definition, which includes grids, storage, nuclear and efficiency.",
+  "url": "https://www.iea.org/news/global-energy-investment-set-to-rise-to-3-3-trillion-in-2025-amid-economic-uncertainty-and-energy-security-concerns", "retrieved": "2026-12-13"},
+ "iea_net_zero_investment_2030": {"value": 4.5e12, "unit": "US dollars a year", "who": "International Energy Agency, Net Zero Roadmap 2023 update", "when": "published September 2023", "kind": "modeled",
+  "model": "IEA Global Energy and Climate Model; scenario: Net Zero Emissions by 2050", "does_not_settle": "One scenario from one agency. It covers energy only, not farming, forests or carbon removal.",
+  "url": "https://www.iea.org/reports/net-zero-roadmap-a-global-pathway-to-keep-the-15-0c-goal-in-reach/executive-summary", "retrieved": "2026-12-13"},
+ "sai_cost_first_15_years": {"value": 2.25e9, "unit": "US dollars a year", "who": "Smith and Wagner, Environmental Research Letters 2018", "when": "published November 2018", "kind": "modeled",
+  "model": "Engineering cost estimate; scenario: stratospheric aerosol injection halving the rise in forcing, first 15 years, starting 15 years out", "does_not_settle": "Aircraft and material costs only. It leaves out monitoring, governance, side effects and any later, larger deployment.",
+  "url": "https://iopscience.iop.org/article/10.1088/1748-9326/aae98d", "retrieved": "2026-12-13"}
+}

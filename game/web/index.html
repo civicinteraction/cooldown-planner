@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The World Table: a cool-down campaign (sketch)</title>
+<meta name="claude:search" content="The World Table is a slow, cooperative climate strategy game for teams. Each team speaks for a group of countries and spends a five-year budget on clean energy, methane, forests, carbon removal and sunlight reflection across fifteen rounds from 2026 to 2100, while a temperature chart based on the FaIR climate model responds. It has team tabs with sliders, a shared thermometer chart, score boards and a logbook. A turn-based simulation and negotiation game, early sketch.">
+<style>
+:root { --bg:#f6f5f1; --card:#ffffff; --ink:#191919; --ink2:#5c5c5c; --line:#dddbd3; --blue:#257de0; --blue-soft:#d6e6fa; --gray:#8a8a8a; --accent:#1c5fb0; --warn:#9a5b00; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:20px 16px 80px; }
+h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:20px; margin:0 0 10px; } h3 { font-size:16px; margin:18px 0 6px; }
+p { margin:0 0 10px; } .sub { color:var(--ink2); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0; }
+.row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; } .row > * { flex:1 1 220px; }
+.stat b { display:block; font-size:28px; line-height:1.15; } .stat span { color:var(--ink2); font-size:13px; }
+button, select, input, textarea { font:inherit; }
+button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 14px; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid var(--blue-soft); outline-offset:1px; }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:16px; } .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.tag { display:inline-block; font-size:11px; letter-spacing:.02em; border:1px solid var(--line); border-radius:999px; padding:0 7px; color:var(--ink2); margin-left:6px; white-space:nowrap; vertical-align:middle; }
+.line { display:grid; grid-template-columns:210px 1fr 86px; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); }
+.line small { grid-column:1 / -1; color:var(--ink2); margin-top:-4px; }
+.line input[type=range] { width:100%; } .money { text-align:right; font-variant-numeric:tabular-nums; }
+.bar { height:10px; background:#ecebe6; border-radius:5px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--blue); border-radius:5px; }
+input[type=number] { width:90px; padding:4px 6px; border:1px solid var(--line); border-radius:6px; } input[type=text] { padding:6px 8px; border:1px solid var(--line); border-radius:6px; width:100%; }
+textarea { width:100%; min-height:90px; padding:8px; border:1px solid var(--line); border-radius:8px; }
+.warn { color:var(--warn); font-weight:600; } .note { font-size:13px; color:var(--ink2); }
+.q { border-left:4px solid var(--blue); padding:6px 12px; background:#f3f7fd; border-radius:0 8px 8px 0; margin:10px 0; font-size:18px; }
+#chart { position:relative; } #chart svg { width:100%; height:auto; display:block; } #tip { position:absolute; pointer-events:none; background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:13px; display:none; box-shadow:0 2px 8px rgba(0,0,0,.08); min-width:170px; }
+a { color:var(--accent); } ul { margin:0 0 10px; padding-left:20px; }
+@media (max-width:640px) { .line { grid-template-columns:1fr 80px; } .line label { grid-column:1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>The World Table</h1>
+  <p class="sub">A slow, cooperative campaign about cooling the planet. Seven teams, one thermometer, fifteen rounds from 2026 to 2100. Early sketch for play-testing: the climate response is modeled on FaIR; costs, limits, events and scores are game rules.</p>
+  <div id="app"></div>
+</main>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

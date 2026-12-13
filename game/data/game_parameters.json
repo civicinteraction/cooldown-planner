@@ -1,0 +1,21 @@
+{
+ "_note": "GAME RULES. These numbers shape play. They are design choices anchored loosely to published ranges, not measurements or forecasts. Change them freely during play-testing.",
+ "land_floor_gt": -3,
+ "round_years": 5, "first_year": 2026, "rounds": 15,
+ "pot_share_of_output": {"hard": 0.01, "standard": 0.02, "generous": 0.03},
+ "lines": {
+  "power":     {"name": "Clean electricity", "kind": "sector", "world_cost_tn": 40, "base_step": 0.10, "learning": 0.35, "saving_tn_per_year": 0.6},
+  "electrify": {"name": "Electric transport and buildings", "kind": "sector", "world_cost_tn": 60, "base_step": 0.07, "learning": 0.30, "saving_tn_per_year": 0.8},
+  "industry":  {"name": "Clean industry", "kind": "sector", "world_cost_tn": 80, "base_step": 0.05, "learning": 0.20, "saving_tn_per_year": 0.2},
+  "methane":   {"name": "Methane", "kind": "share", "world_cost_tn": 3, "base_step": 0.34, "learning": 0, "max_cut": 0.5},
+  "land":      {"name": "Forests and land", "kind": "share", "world_cost_tn": 4, "base_step": 0.25, "learning": 0},
+  "removal":   {"name": "Carbon removal", "kind": "removal", "first_step_gt": 0.25, "growth": 2, "world_cap_gt": 20, "learning": 0.3, "learning_scale_gt": 5},
+  "srm":       {"name": "Sunlight reflection", "kind": "srm", "max_wm2": 2, "step_wm2": 0.25, "max_rise_per_round": 0.5, "cost_tn_per_wm2_round": 0.1},
+  "fair":      {"name": "Fair-transition payments", "kind": "support", "need_tn_per_world_point": 6}
+ },
+ "speed": {"growth": 1.6, "max_step": 0.25, "idle_decay": 0.5},
+ "support": {"start": 60, "rest": 55, "drift": 0.2, "loss_per_point_closed": 60, "gain_full_payment": 1.0, "backlash_below": 30, "min_factor": 0.5, "max_factor": 1.2},
+ "damage": {"start_c": 1.2, "budget_loss_per_c2": 0.03, "vulnerability": {"us": 1.0, "eu": 1.0, "china": 1.1, "india": 1.5, "high": 1.0, "middle": 1.3, "lower": 1.7}},
+ "score": {"health": 0.4, "damage": 0.4, "support": 0.2, "cooperation_floor": 0.5},
+ "events": {"weather_base": 0.25, "weather_per_c": 0.35, "weather_loss": 0.15, "election_swing": 12, "breakthrough_cut": 0.15, "crunch_cut": 0.4}
+}
