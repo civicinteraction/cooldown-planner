@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cool-down planner: the United States' part</title>
+<meta name="claude:search" content="An interactive page about the United States' part in global warming, made for two people to look at together. You set one dial for the pace of the United States and one for the rest of the world, and see modeled global temperature to 2200 from the FaIR climate emulator. It also shows counted US emission shares, research on what representatives hear from constituents, and a sheet of questions to take to someone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: levers in a left rail, results in a wide right column; one column on phones. */
+  --paper: #f4f6f5; --card: #ffffff; --ink: #14242b; --muted: #55676e; --line: #d5dddc;
+  --heat: #c2452d; --heat-soft: rgba(194,69,45,.16); --heat-softer: rgba(194,69,45,.09);
+  --gain: #0f7466; --gain-soft: rgba(15,116,102,.12); --base: #7b8a90; --accent: #1f5f8b;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049;
+    --heat: #f0795e; --heat-soft: rgba(240,121,94,.22); --heat-softer: rgba(240,121,94,.11);
+    --gain: #4cc4b0; --gain-soft: rgba(76,196,176,.14); --base: #8fa1a7; --accent: #7fb8e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049;
+  --heat: #f0795e; --heat-soft: rgba(240,121,94,.22); --heat-softer: rgba(240,121,94,.11);
+  --gain: #4cc4b0; --gain-soft: rgba(76,196,176,.14); --base: #8fa1a7; --accent: #7fb8e0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1.05rem; font-family: var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+header p { max-width: 65ch; margin: 8px 0 0; color: var(--muted); }
+.proto { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--heat); margin-bottom: 6px; }
+.main { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.lever { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.lever:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.lever label { font-weight: 600; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.lever output { color: var(--accent); font-weight: 600; font-size: .92rem; text-align: right; }
+.lever p { margin: 0; font-size: .85rem; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select, button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; font-weight: 600; } button:hover { border-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tile .k { font-size: .82rem; color: var(--muted); }
+.tile .v { font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tile .r { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile.gain { background: var(--gain-soft); border-color: transparent; } .tile.gain .v { color: var(--gain); }
+.tag { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; color: var(--muted); align-self: flex-start; }
+details.about { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+details.about summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details.about dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; }
+details.about dt { font-weight: 600; color: var(--ink); } details.about dd { margin: 0; }
+svg { display: block; width: 100%; height: auto; } svg text { font-family: var(--body); fill: var(--muted); font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { font-size: .88rem; color: var(--muted); max-width: 70ch; margin: 0; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 20px; padding: 0; margin: 0; list-style: none; font-size: .92rem; }
+.links span { display: block; color: var(--muted); font-size: .85rem; }
+.blank { min-width: 150px; height: 2.2em; }
+.sheet ol { margin: 0; padding-left: 1.2em; max-width: 65ch; }
+#copied { font-size: .85rem; color: var(--gain); }
+@media print {
+  body { background: #fff; color: #000; }
+  .wrap > *:not(#sheet-section) { display: none; }
+  #sheet-section { border: 0; padding: 0; } #sheet-section .row, .no-print { display: none; }
+  .blank { border-bottom: 1px solid #000; }
+}
+.bars { display: grid; grid-template-columns: minmax(0,auto) minmax(70px,1fr) minmax(0,auto); gap: 6px 10px; align-items: center; font-size: .9rem; }
+.bars .b { height: 14px; border-radius: 3px; background: var(--accent); min-width: 2px; }
+.bars .b.soft { background: var(--base); }
+.bars .g { grid-column: 1 / -1; font-weight: 600; margin-top: 6px; }
+.bars .n { font-variant-numeric: tabular-nums; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ev { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ev p { margin: 0; font-size: .93rem; } .ev .open { color: var(--muted); font-size: .86rem; }
+.todo { border-style: dashed; }
+label.check { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="proto">Prototype · figures not yet checked by a second person</span>
+    <h1>The United States' part</h1>
+    <p>A page for two people to look at together. It shows where the United States stands in the count of emissions, what its own pace does to global temperature in an open climate model, and what is known about how its choices reach other countries. It does not say what anyone should conclude.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-stand">
+    <h2 id="h-stand">Where the United States stands</h2>
+    <div class="tiles" id="stand-tiles"></div>
+    <div class="bars" id="stand-bars" role="img" aria-label="Shares of world fossil CO2 and of world population for four large emitters"></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Share of the measure named above each group</span><span><i style="background:var(--base)"></i>Share of the world's people</span></div>
+    <div id="stand-about"></div>
+  </section>
+
+  <div class="main">
+    <aside class="card" aria-labelledby="h-dials">
+      <h2 id="h-dials">Two dials</h2>
+      <p class="note">Set them separately. The page does not assume that one moves the other.</p>
+      <div class="lever"><label for="d-us">United States <output id="o-us"></output></label><input type="range" id="d-us" min="0" step="1" value="0"><p id="p-us"></p></div>
+      <div class="lever"><label for="d-row">Rest of the world <output id="o-row"></output></label><input type="range" id="d-row" min="0" step="1" value="0"><p>The year by which every other country's fossil CO2 has fallen by 95%.</p></div>
+      <label class="check"><input type="checkbox" id="d-rest"><span id="l-rest"></span></label>
+      <div class="row"><button id="reset" type="button">Back to current paths</button><a href="index.html">Open the full planner</a></div>
+    </aside>
+    <div class="col">
+      <section class="card" aria-labelledby="h-temp">
+        <h2 id="h-temp">Global temperature with these two paces</h2>
+        <div id="chart-temp"></div>
+        <div class="legend"><span><i style="background:var(--heat)"></i>Your two dials, middle estimate</span><span><i style="background:var(--heat-soft)"></i>5th to 95th percentile</span><span><i style="background:var(--accent)"></i>Same rest of world, United States on its current trajectory</span><span><i style="background:var(--base)"></i>Both on current paths</span></div>
+        <div class="tiles" id="temp-tiles"></div>
+        <div id="temp-about"></div>
+      </section>
+      <section class="card" aria-labelledby="h-emis">
+        <h2 id="h-emis">Fossil CO2 each year with these two paces</h2>
+        <div id="chart-emis"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>United States</span><span><i style="background:var(--gain)"></i>Rest of the world</span></div>
+        <div class="tiles" id="emis-tiles"></div>
+        <div id="emis-about"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="h-reach">
+    <h2 id="h-reach">How United States choices reach other countries</h2>
+    <p class="note">The second dial is yours to set because no study settles how far others move when the United States does. These cards hold what we found on three routes. Each one says what it leaves open.</p>
+    <div class="cards" id="reach"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-hear">
+    <h2 id="h-hear">What representatives hear</h2>
+    <p class="note">Research on how well people and politicians know what others think, and on what contact from constituents changes. A poll shows how people feel. It is not a reason a policy is right.</p>
+    <div class="bars" id="hear-bars" role="img" aria-label="Measured support for four climate policies beside what people guessed the support was"></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Said they support it</span><span><i style="background:var(--base)"></i>What people guessed the share was</span></div>
+    <div id="hear-about"></div>
+    <div class="cards" id="hear"></div>
+  </section>
+
+  <section class="card todo" aria-labelledby="h-next">
+    <h2 id="h-next">Not built yet</h2>
+    <div class="cards">
+      <div class="ev"><h3>What Congress did</h3><p>Major climate and energy bills, how far each got, and the recorded votes of each party on one axis. The counts will be read by script from the House and Senate roll-call files.</p></div>
+      <div class="ev"><h3>Markets or government</h3><p>For each part of the transition, how much named projections expect on current market conditions, and how much more with incentives or with rules.</p><p class="open" id="next-market"></p></div>
+    </div>
+  </section>
+
+  <section class="card sheet" id="sheet-section" aria-labelledby="h-sheet">
+    <h2 id="h-sheet">Print it, take it to someone</h2>
+    <p class="note no-print">Your dials are in the first column. The second is blank for another person's. They can try theirs on this page and you can compare.</p>
+    <div class="scroll"><table id="sheet"></table></div>
+    <h3>Questions to talk over</h3>
+    <ol>
+      <li>Where did you set the second dial, and what would make you move it?</li>
+      <li>Which of the routes from the United States to other countries do you find most believable, and which least?</li>
+      <li>What would you ask anyone running for office, of any party, about the first dial?</li>
+      <li>If an office holder did move it, what would they need to hear from people like us to keep going?</li>
+      <li>Which of these numbers would you want checked before you relied on it?</li>
+    </ol>
+    <p class="note" id="sheet-foot"></p>
+    <div class="row"><button id="print" type="button">Print this sheet</button><button id="copy" type="button">Copy as text</button><span id="copied" role="status"></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-links">
+    <h2 id="h-links">Other places to look</h2>
+    <p class="note">Linked, not endorsed. These cover related ground with their own methods.</p>
+    <ul class="links" id="links"></ul>
+  </section>
+</div>
+<script src="leadership_data.js"></script>
+<script src="leadership.js"></script>
+</body>
+</html>
