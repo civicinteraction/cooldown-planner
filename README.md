@@ -66,3 +66,7 @@ Add it to `data/lever_options.json`, teach `scripts/levers.py` how it changes em
 ## Known gaps
 
 Energy costs and savings, build-speed limits, tipping points, sea level, food and land, jobs, equity, sunlight reflection and politics are not in the prototype. The split of fossil CO2 across sectors, the fossil share of methane and of co-pollutants are rounded assumptions awaiting sourced values. The IPCC SPM.6 table was transcribed by hand from a figure and needs checking.
+
+## The full price of a kilogram of CO2
+
+`scripts/carbon_price.py` adds up, from the published figures in `data/sources/carbon_price_sources.json`, what a kilogram of fossil CO2 costs beyond the price of the fuel: health harm from fossil air pollution, climate damage (published social cost of carbon estimates), and the cost of removing it later. Results are in `data/results/carbon_price/results.json`, per tonne, per kilogram and for everyday amounts (a litre of petrol, a kilowatt-hour of coal power, 1,000 km of flying). Climate damage and removal are shown as alternatives, not added. The health-per-tonne scaling is this study's own and is labeled as such.
