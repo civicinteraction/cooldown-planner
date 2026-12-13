@@ -67,6 +67,10 @@ svg { display: block; width: 100%; height: auto; } svg text { font-family: var(-
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); }
 .legend i { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
 .scroll { overflow-x: auto; }
+.bars { display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center; font-size: .88rem; }
+.bars .track { height: 16px; position: relative; }
+.bars .fill { height: 100%; min-width: 1px; border-radius: 2px; }
+.bars .lab { color: var(--muted); }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -89,7 +93,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
   <header>
     <span class="proto">Prototype, not yet checked by a second person</span>
     <h1>Cool-down planner</h1>
-    <p>Set the six levers and see what the climate model returns: how high the temperature goes, when it turns, and how far it comes back down by 2200. Every number says whether it was counted or modeled, by whom, and what it leaves open. What to make of it is up to you.</p>
+    <p>Set the six levers and see what the climate model returns: how high the temperature goes, when it turns, how far it comes back down by 2200, and how much of that depends on cutting emissions and how much on taking carbon back out. Every number says whether it was counted or modeled, by whom, and what it leaves open. What to make of it is up to you.</p>
   </header>
 
   <div class="main">
@@ -155,6 +159,49 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
         </details>
       </section>
 
+      <section class="card" aria-labelledby="h-removal">
+        <h2 id="h-removal">Taking carbon back out</h2>
+        <p class="note">Carbon removal exists, and so far it is small. The bars are drawn to one scale.</p>
+        <div id="scale-bars"></div>
+        <div class="tiles" id="tiles-today"></div>
+        <h3>What removal changes in your plan</h3>
+        <p class="note">Your other five levers stay as you set them. Each row is the middle estimate, with the 5th to 95th percentile in brackets.</p>
+        <div class="scroll"><table id="removal-compare"></table></div>
+        <h3>Tonnes, 2026 to 2100</h3>
+        <div class="tiles" id="tiles-carbon"></div>
+        <p class="note" id="instead-note"></p>
+        <div class="scroll"><table id="case-table"></table></div>
+        <details class="about"><summary>About the delivered figures</summary>
+          <dl>
+            <dt>Who</dt><dd><a id="src-cdr">The State of Carbon Dioxide Removal, 3rd edition</a>, as reported by Carbon Brief. Yearly emissions are the 2025 value in the CMIP7 emissions data this model runs on.</dd>
+            <dt>When</dt><dd>June 2026.</dd>
+            <dt>Kind</dt><dd>Counted. The comparison in minutes is our arithmetic.</dd>
+            <dt>Leaves open</dt><dd>How fast removal can grow from here. Forest removal can be released again by fire, drought or logging. Contracts signed for future removal are not counted as delivered.</dd>
+          </dl>
+        </details>
+        <details class="about"><summary>About the three removal cases and their prices</summary>
+          <dl>
+            <dt>Who</dt><dd>This project, from a review of published evidence on each removal method. Cost of direct air capture: <a id="src-eth">ETH Zurich, Joule 2024</a>.</dd>
+            <dt>When</dt><dd>December 2026.</dd>
+            <dt>Kind</dt><dd>Modeled. Each case starts from the tonnes delivered today, grows by the yearly rate shown and levels off at its ceiling. The ceilings and prices are planning assumptions that bracket the published range. They are not forecasts.</dd>
+            <dt>Leaves open</dt><dd>No published source gives one agreed ceiling. Direct air capture costs <span id="dac-today"></span> a tonne at an operating plant today (reported), and the ETH study projects <span id="dac-2050"></span> in 2050 (modeled). Energy and land needs, storage that leaks, and who pays are not included.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-delay">
+        <h2 id="h-delay">What starting later does</h2>
+        <p class="note">Two worked examples, not your plan. Each is the same plan on the same schedule, started in 2026 or one, two or three decades later. Until it starts, emissions follow current policies.</p>
+        <div id="delay-tables"></div>
+        <details class="about"><summary>About these figures</summary>
+          <dl>
+            <dt>Who</dt><dd>Computed by this project with FaIR 2.2.5.</dd><dt>When</dt><dd>December 2026.</dd>
+            <dt>Kind</dt><dd>Modeled. Model: FaIR. Scenarios: the lever settings listed above each table, with every date moved later by the delay. Peak: the middle estimate at its highest five-yearly value, with the 5th to 95th percentile in that year.</dd>
+            <dt>Leaves open</dt><dd>A late plan would not really keep the same schedule: equipment built in the meantime lasts for decades, and clean options may be cheaper by then. Tipping points crossed on the way are not in FaIR. The years needed to remove the extra CO2 use the central case's ceiling of 6 Gt a year.</dd>
+          </dl>
+        </details>
+      </section>
+
       <section class="card" aria-labelledby="h-gain">
         <h2 id="h-gain">What the plan adds, compared with current policies</h2>
         <div class="tiles" id="tiles-gain"></div>
@@ -164,14 +211,6 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
             <dt>When</dt><dd>Their data are for 2019 and 2015. Scaled December 2026.</dd>
             <dt>Kind</dt><dd>Modeled. Their scenario is a world with all fossil fuel burning removed. We multiply their figures by the share of fossil burning your plan has removed in each year, and count <span id="ypd"></span> years of life for each early death avoided (their years of life lost divided by their deaths).</dd>
             <dt>Leaves open</dt><dd>The same study found that cutting pollution by half saves fewer than half the lives, so partway plans are overstated here. Population growth, ageing, indoor smoke, heat deaths and which countries gain are not included. The range shown is the study's 95% interval only.</dd>
-          </dl>
-        </details>
-        <details class="about"><summary>About the carbon removal figures</summary>
-          <dl>
-            <dt>Who</dt><dd>Tonnes: this project, from your lever choices. Cost per tonne: IPCC central assumptions as reported by <a id="src-ieefa">IEEFA</a>.</dd>
-            <dt>When</dt><dd>2026.</dd>
-            <dt>Kind</dt><dd>Modeled. Tonnes removed multiplied by <span id="rc"></span> a tonne, which is an assumed future cost.</dd>
-            <dt>Leaves open</dt><dd>Whether costs fall that far. Direct air capture today costs <span id="dac"></span> a tonne (counted, IEEFA 2026). Storage that leaks, energy and land needs, and who pays are not included.</dd>
           </dl>
         </details>
         <div>
@@ -218,7 +257,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
   <section class="card" aria-labelledby="h-how">
     <h2 id="h-how">How this was made, and what is missing</h2>
     <p class="note">Every combination of lever settings was run through FaIR ahead of time, and this page looks up the result for the combination you pick. Nothing is estimated in between. The scripts and saved sources are in the project repository.</p>
-    <p class="note">Not in this prototype yet: the cost and savings of the energy transition itself, limits on how fast each lever can be built, tipping points, sea level, food and land, jobs, who pays and who is harmed, sunlight reflection, and politics. Clean air has one more effect that is included: the haze from burning coal and oil cools the planet a little, so cutting it shows up as slightly faster warming at first.</p>
+    <p class="note">Not in this prototype yet: the cost and savings of the energy transition itself, limits on how fast the clean energy levers can be built, tipping points, sea level, food and land, jobs, who pays and who is harmed, sunlight reflection, and politics. Clean air has one more effect that is included: the haze from burning coal and oil cools the planet a little, so cutting it shows up as slightly faster warming at first.</p>
   </section>
 </div>
 

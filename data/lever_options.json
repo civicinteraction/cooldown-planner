@@ -1,46 +1,150 @@
 {
  "levers": [
-  {"id": "power", "name": "Clean electricity",
+  {
+   "id": "power",
+   "name": "Clean electricity",
    "what": "The year by which 95% of electricity comes from sources that emit no CO2 (wind, solar, hydro, nuclear, geothermal, storage).",
    "options": [
-    {"label": "Current policies", "value": null},
-    {"label": "Clean by 2070", "value": 2070},
-    {"label": "Clean by 2050", "value": 2050},
-    {"label": "Clean by 2040", "value": 2040}]},
-  {"id": "electrify", "name": "Electric transport and buildings",
+    {
+     "label": "Current policies",
+     "value": null
+    },
+    {
+     "label": "Clean by 2070",
+     "value": 2070
+    },
+    {
+     "label": "Clean by 2050",
+     "value": 2050
+    },
+    {
+     "label": "Clean by 2040",
+     "value": 2040
+    }
+   ]
+  },
+  {
+   "id": "electrify",
+   "name": "Electric transport and buildings",
    "what": "The year by which 95% of the fuel burned in vehicles and buildings has been replaced, mostly by electricity.",
    "options": [
-    {"label": "Current policies", "value": null},
-    {"label": "Done by 2080", "value": 2080},
-    {"label": "Done by 2060", "value": 2060},
-    {"label": "Done by 2045", "value": 2045}]},
-  {"id": "industry", "name": "Clean industry",
+    {
+     "label": "Current policies",
+     "value": null
+    },
+    {
+     "label": "Done by 2080",
+     "value": 2080
+    },
+    {
+     "label": "Done by 2060",
+     "value": 2060
+    },
+    {
+     "label": "Done by 2045",
+     "value": 2045
+    }
+   ]
+  },
+  {
+   "id": "industry",
+   "name": "Clean industry",
    "what": "The year by which 95% of CO2 from steel, cement, chemicals, shipping, aviation and other fuel use has been eliminated.",
    "options": [
-    {"label": "Current policies", "value": null},
-    {"label": "Done by 2090", "value": 2090},
-    {"label": "Done by 2070", "value": 2070},
-    {"label": "Done by 2050", "value": 2050}]},
-  {"id": "methane", "name": "Methane",
+    {
+     "label": "Current policies",
+     "value": null
+    },
+    {
+     "label": "Done by 2090",
+     "value": 2090
+    },
+    {
+     "label": "Done by 2070",
+     "value": 2070
+    },
+    {
+     "label": "Done by 2050",
+     "value": 2050
+    }
+   ]
+  },
+  {
+   "id": "methane",
+   "name": "Methane",
    "what": "The cut, reached by 2040, in methane from farming, waste and leaks, on top of the methane that disappears as fossil fuel use falls.",
    "options": [
-    {"label": "Current policies", "value": 0},
-    {"label": "Cut 15%", "value": 0.15},
-    {"label": "Cut 30%", "value": 0.30},
-    {"label": "Cut 45%", "value": 0.45}]},
-  {"id": "land", "name": "Forests and land",
+    {
+     "label": "Current policies",
+     "value": 0
+    },
+    {
+     "label": "Cut 15%",
+     "value": 0.15
+    },
+    {
+     "label": "Cut 30%",
+     "value": 0.3
+    },
+    {
+     "label": "Cut 45%",
+     "value": 0.45
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "name": "Forests and land",
    "what": "Net CO2 from land use by 2050. Zero means deforestation is balanced by regrowth; below zero means forests and soils take up more than is lost.",
    "options": [
-    {"label": "Current policies", "value": null},
-    {"label": "Net zero by 2050", "value": 0},
-    {"label": "Absorb 3 Gt a year", "value": -3}]},
-  {"id": "removal", "name": "Engineered carbon removal",
-   "what": "Tonnes of CO2 taken out of the air and stored each year by machines, minerals or bioenergy with capture, starting in 2030, reaching the full rate in 2060 and holding it.",
+    {
+     "label": "Current policies",
+     "value": null
+    },
+    {
+     "label": "Net zero by 2050",
+     "value": 0
+    },
+    {
+     "label": "Absorb 3 Gt a year",
+     "value": -3
+    }
+   ]
+  },
+  {
+   "id": "removal",
+   "name": "Engineered carbon removal",
+   "what": "Tonnes of CO2 taken out of the air and stored each year by machines, minerals, biochar or bioenergy with capture. Every setting starts from the 2 million tonnes a year delivered today and grows 25 to 35% a year until it levels off at the ceiling shown.",
    "options": [
-    {"label": "None", "value": 0},
-    {"label": "2 Gt a year", "value": 2},
-    {"label": "5 Gt a year", "value": 5},
-    {"label": "10 Gt a year", "value": 10},
-    {"label": "20 Gt a year", "value": 20}]}
+    {
+     "label": "None",
+     "value": null
+    },
+    {
+     "label": "Up to 3 Gt a year (air capture fails)",
+     "value": {
+      "case": "dac_fails",
+      "cap": 3.0,
+      "growth": 0.25
+     }
+    },
+    {
+     "label": "Up to 6 Gt a year (central)",
+     "value": {
+      "case": "central",
+      "cap": 6.0,
+      "growth": 0.3
+     }
+    },
+    {
+     "label": "Up to 10 Gt a year (high)",
+     "value": {
+      "case": "high",
+      "cap": 10.0,
+      "growth": 0.35
+     }
+    }
+   ]
+  }
  ]
 }

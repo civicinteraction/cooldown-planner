@@ -1,0 +1,22 @@
+{
+ "_note": "Figures on carbon removal used by the page. Read from the linked pages on the retrieved date by an automated reader; each needs a person's check against the primary source. The three cases are this project's planning assumptions, not forecasts.",
+ "delivered": {
+  "novel_gt_per_year": 0.002, "all_gt_per_year": 2.2, "conventional_share": 0.999, "needed_2050_gt": 8.75,
+  "who": "The State of Carbon Dioxide Removal, 3rd edition (Edwards and colleagues), as reported by Carbon Brief", "when": "June 2026", "kind": "counted",
+  "url": "https://www.carbonbrief.org/qa-the-current-state-of-carbon-dioxide-removal-around-the-world/", "retrieved": "2026-12-13"
+ },
+ "dac_cost": {
+  "today_usd_per_tonne": [1000, 1300], "projected_2050_usd_per_tonne": [230, 540], "earlier_estimates_usd_per_tonne": [100, 300],
+  "who": "ETH Zurich (Sievert, Schmidt and Steffen), Joule 2024, news release", "when": "March 2024", "kind": "today's cost: reported for one operating plant; 2050: modeled",
+  "url": "https://www.eurekalert.org/news-releases/1036381", "doi": "10.1016/j.joule.2024.02.005", "retrieved": "2026-12-13"
+ },
+ "cases": {
+  "_basis": "From this project's review of carbon removal evidence (December 2026). Engineered, long-lived removal only; forests and soils are in the land lever. Each case starts from the novel removal counted today and compounds at the growth rate until it levels off at the ceiling. Ceilings add up route-by-route judgments (bioenergy with capture, biochar, rock weathering, ocean alkalinity, direct air capture) and bracket the published literature; no published source gives one agreed ceiling.",
+  "dac_fails": {"label": "Air capture fails", "cap": 3.0, "cap_range": [1.5, 6], "growth": 0.25, "usd_per_tonne": [100, 350],
+   "needs": "Biomass routes grow to their sustainability limits. Direct air capture, rock weathering and ocean routes add little or nothing."},
+  "central": {"label": "Central", "cap": 6.0, "cap_range": [3, 10], "growth": 0.30, "usd_per_tonne": [200, 550],
+   "needs": "Direct air capture works at the cost the 2024 ETH Zurich study projects and gets a few thousand terawatt-hours of clean power a year."},
+  "high": {"label": "High", "cap": 10.0, "cap_range": [6, 15], "growth": 0.35, "usd_per_tonne": [150, 400],
+   "needs": "Matches the most ambitious scenarios in the State of Carbon Dioxide Removal 2026 and needs sustained public purchasing."}
+ }
+}

@@ -22,15 +22,19 @@ def settings(combo):
     return {l["id"]: l["options"][i]["value"] for l, i in zip(OPT["levers"], combo)}
 
 def main(ci, n):
-    """Resumable: each batch is saved to build/parts/ as soon as it finishes; finished batches are skipped."""
-    mine = [k for k in range(len(COMBOS)) if k % n == ci]
+    """Resumable: each batch is saved to build/parts/ as soon as it finishes, and any
+    combination already saved there is skipped. Stop all workers before restarting."""
+    import glob
     parts = os.path.join(lv.HERE, "..", "build", "parts")
     os.makedirs(parts, exist_ok=True)
+    done = set()
+    for p in glob.glob(os.path.join(parts, "*.npz")):
+        done.update(np.load(p)["k"].tolist())
+    todo = [k for k in range(len(COMBOS)) if k not in done]
+    mine = todo[ci::n]
     for b in range(0, len(mine), BATCH):
         ks = mine[b:b + BATCH]
-        out = os.path.join(parts, f"grid_{n}_{ci}_{b:05d}.npz")
-        if os.path.exists(out):
-            continue
+        out = os.path.join(parts, f"grid_k{ks[0]:05d}.npz")
         scen = {f"s{k}": lv.emissions(settings(COMBOS[k]))[0] for k in ks}
         f = fr.run(scen, configs=CONFIGS, tmpdir=f"/tmp/fairrun{ci}")
         idx = [list(f.timebounds).index(y) for y in OUT_YEARS]

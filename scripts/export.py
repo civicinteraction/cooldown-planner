@@ -1,7 +1,7 @@
 """Assemble everything the web page needs into web/data.js.
 
-Reads: build/grid_*.npz (FaIR results), data/*.json (levers, parameters),
-data/sources/published_figures.json. Nothing in the page is typed by hand:
+Reads: build/parts/*.npz (FaIR results), data/*.json (levers, parameters),
+data/sources/*.json and data/results/delay.json. Nothing in the page is typed by hand:
 the page reads its numbers from the file this script writes.
 """
 import os, json, glob, base64, numpy as np
@@ -21,16 +21,15 @@ for l in OPT["levers"]:
         if l["id"] in ("power", "electrify", "industry"):
             comp["sector"].setdefault(l["id"], []).append(lv.sector_remaining(v)[sl].round(4).tolist())
         elif l["id"] == "removal":
-            comp["removal"].append((v * lv.smoothstep(lv.Y, P["removal_start"], P["removal_full"]))[sl].round(3).tolist())
+            comp["removal"].append(lv.removal_curve(v)[sl].round(4).tolist())
         elif l["id"] == "methane":
             comp["methane"].append((v * lv.smoothstep(lv.Y, lv.T0, P["methane_full"]))[sl].round(4).tolist())
         elif l["id"] == "land":
-            base = {k: (None if k != "land" else v) for k in ["power", "electrify", "industry"]}
-            s = {"power": None, "electrify": None, "industry": None, "methane": 0, "removal": 0, "land": v}
+            s = {"power": None, "electrify": None, "industry": None, "methane": 0, "removal": None, "land": v}
             comp["land"].append(lv.emissions(s)[0]["CO2 AFOLU"][sl].round(3).tolist())
 
 # --- FaIR grid ---------------------------------------------------------------
-files = sorted(glob.glob(os.path.join(ROOT, "build", "parts", "grid_*.npz")))
+files = sorted(glob.glob(os.path.join(ROOT, "build", "parts", "*.npz")))
 n = len(grid.COMBOS); ny = len(grid.OUT_YEARS)
 T = np.full((n, 5, ny), np.nan, np.float32); E = np.full((n, 3, ny), np.nan, np.float32); C = np.full((n, ny), np.nan, np.float32)
 for fpath in files:
@@ -47,6 +46,8 @@ b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 data = {
     "levers": OPT["levers"], "parameters": P,
     "sources": json.load(open(os.path.join(ROOT, "data", "sources", "published_figures.json"))),
+    "removal": json.load(open(os.path.join(ROOT, "data", "sources", "removal.json"))),
+    "delay": json.load(open(os.path.join(ROOT, "data", "results", "delay.json"))),
     "components": comp,
     "grid": {"years": grid.OUT_YEARS.tolist(), "percentiles": grid.PCT, "dims": [len(l["options"]) for l in OPT["levers"]],
              "ensemble_members": int(len(grid.CONFIGS)), "ensemble_total": 841,

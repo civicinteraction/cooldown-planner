@@ -11,7 +11,8 @@
   var deg = function (v) { return f1(v) + "°C"; };
   function big(v) {
     var a = Math.abs(v);
-    if (a >= 1e12) return (v / 1e12).toFixed(a >= 1e13 ? 0 : 1) + " trillion";
+    if (a >= 1e13) return Math.round(v / 1e12).toLocaleString("en-US") + " trillion";
+    if (a >= 1e12) return (v / 1e12).toFixed(1) + " trillion";
     if (a >= 1e9) return (v / 1e9).toFixed(a >= 1e10 ? 0 : 1) + " billion";
     if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + " million";
     return Math.round(v).toLocaleString("en-US");
@@ -105,8 +106,35 @@
     g += tile("Years of life gained, 2026 to 2100", big(h100.lifeYears.mid), same ? "" : "Range: " + big(h100.lifeYears.low) + " to " + big(h100.lifeYears.high), "Modeled", "gain");
     g += tile("Added to average life expectancy by 2050", h50.lifeExpectancy.mid.toFixed(1) + " years", same ? "" : "Range: " + h50.lifeExpectancy.low.toFixed(1) + " to " + h50.lifeExpectancy.high.toFixed(1), "Modeled", "gain");
     g += tile("CO2 taken up by forests and land by 2100, beyond current policies", Math.round(rm.landExtraGt) + " Gt", "Gt = billion tonnes", "Modeled", "gain");
-    g += tile("CO2 removed by engineered methods by 2100", Math.round(rm.engineeredGt) + " Gt", rm.fullRateGt ? "Cost at full rate: $" + big(rm.billPerYear.low) + " to $" + big(rm.billPerYear.high) + " a year" : "No engineered removal chosen", "Modeled");
     $("tiles-gain").innerHTML = g;
+
+    // ---- taking carbon back out ----
+    var cb = M.carbon(choice, 2100), del = D.removal.delivered, li = M.leverIndex("removal");
+    var maxGt = cb.todayEmissionsGt, pct = function (v) { return (v / maxGt * 100).toFixed(4) + "%"; };
+    var bar = function (lab, gt, txt, col) { return '<span class="lab">' + lab + '</span><div><div class="track"><div class="fill" style="width:' + pct(gt) + ";background:" + col + '"></div></div><span class="lab">' + txt + "</span></div>"; };
+    $("scale-bars").innerHTML = '<div class="bars">' +
+      bar("CO2 emitted in a year", cb.todayEmissionsGt, f1(cb.todayEmissionsGt) + " Gt (billion tonnes), 2025", "var(--heat)") +
+      bar("Removed by forests and land", del.all_gt_per_year, del.all_gt_per_year + " Gt a year", "var(--gain)") +
+      bar("Removed by engineered methods", del.novel_gt_per_year, (del.novel_gt_per_year * 1000) + " million tonnes a year. At this scale the bar is thinner than one pixel.", "var(--gain)") +
+      (rm.cap ? bar("Your setting's ceiling", rm.cap, rm.cap + " Gt a year", "var(--accent)") : "") + "</div>";
+    $("tiles-today").innerHTML =
+      tile("Engineered removal delivered today equals", Math.round(cb.todayMinutes) + " minutes", "of one year's CO2 emissions", "Counted") +
+      (rm.cap ? tile("Your setting's ceiling is", Math.round(rm.timesToday).toLocaleString("en-US") + " times", "today's delivered engineered removal", "Modeled") +
+                tile("Your setting reaches 1 Gt a year", rm.reachesOneGt ? "around " + rm.reachesOneGt : "not by 2200", "Growing " + Math.round(rm.caseInfo.growth * 100) + "% every year from today", "Modeled")
+              : tile("Your setting", "No engineered removal", "Move the last lever to add it", "Modeled"));
+    var f2 = function (v) { return v.toFixed(2); };
+    var cell = function (o) { return '<td class="n">' + f2(o.mid) + "°C (" + f1(o.low) + " to " + f1(o.high) + ")</td>"; };
+    var pkTxt = function (p) { return '<td class="n">' + f2(p.mid) + "°C" + (p.atEnd ? ", still rising" : " around " + p.year) + " (" + f1(p.low) + " to " + f1(p.high) + ")</td>"; };
+    $("removal-compare").innerHTML = '<tr><th style="min-width:13em">Engineered removal</th><th class="n">Peak</th><th class="n">2100</th><th class="n">2150</th><th class="n">2200</th></tr>' +
+      D.levers[li].options.map(function (o, i) { var c = choice.slice(); c[li] = i; var x = M.summary(c);
+        return "<tr><td>" + o.label + (i === choice[li] ? " <strong>(your setting)</strong>" : "") + "</td>" + pkTxt(x.peak) + cell(x.at(2100)) + cell(x.at(2150)) + cell(x.at(2200)) + "</tr>"; }).join("");
+    $("tiles-carbon").innerHTML =
+      tile("CO2 put into the air under your plan", Math.round(cb.emittedGt).toLocaleString("en-US") + " Gt", "Current policies: " + Math.round(cb.baseGt).toLocaleString("en-US") + " Gt", "Modeled") +
+      tile("Kept out of the air by cutting emissions", Math.round(cb.keptOutGt).toLocaleString("en-US") + " Gt", "Compared with current policies", "Modeled", "gain") +
+      tile("Taken back out by engineered removal", Math.round(cb.removedGt).toLocaleString("en-US") + " Gt", rm.cap ? "Equal to " + (cb.removedShare === null ? "more than all" : Math.round(cb.removedShare * 100) + "%") + " of what your plan emits. Cost: $" + big(rm.billTotal.low) + " to $" + big(rm.billTotal.high) : "No engineered removal chosen", "Modeled");
+    var cc = D.removal.cases.central;
+    $("instead-note").textContent = same ? "Every tonne emitted stays in the model's accounts until something takes it out. Under current policies " + Math.round(cb.baseGt).toLocaleString("en-US") + " Gt are emitted by 2100. Removing that much at the central case's ceiling of " + cc.cap + " Gt a year would take " + Math.round(cb.baseGt / cc.cap) + " years (modeled, our arithmetic)."
+      : "A tonne that is never emitted never has to be removed. Removing the " + Math.round(cb.keptOutGt).toLocaleString("en-US") + " Gt your plan keeps out of the air would instead take " + Math.round(cb.insteadYears) + " years at the central case's ceiling of " + cc.cap + " Gt a year, and cost $" + big(cb.insteadCost.low) + " to $" + big(cb.insteadCost.high) + " at $" + cc.usd_per_tonne[0] + " to $" + cc.usd_per_tonne[1] + " a tonne (modeled, our arithmetic).";
 
     var pk = sm.peak;
     $("deg-note").textContent = "Your plan's middle estimate " + (pk.atEnd ? "is still rising in 2200, at " : "peaks at ") + deg(pk.mid) + " and is " + deg(a2100.mid) + " in 2100. Current policies reach " + deg(sb.at(2100).mid) + " in 2100. The table shows what the IPCC found at four levels of warming.";
@@ -132,10 +160,21 @@
   // ---------- static, source-driven text ----------
   $("members").textContent = D.grid.ensemble_members + " of the " + D.grid.ensemble_total;
   $("src-bmj").href = S.air_pollution_fossil_deaths.url; $("src-cvr").href = S.life_expectancy_gain_no_fossil.url;
-  $("src-ieefa").href = S.removal_cost_future.url; $("src-ipcc").href = S.ipcc_spm6.url;
+  $("src-ipcc").href = S.ipcc_spm6.url; $("src-cdr").href = D.removal.delivered.url; $("src-eth").href = D.removal.dac_cost.url;
+  var usd = function (r) { return "$" + r[0].toLocaleString("en-US") + " to $" + r[1].toLocaleString("en-US"); };
+  $("dac-today").textContent = usd(D.removal.dac_cost.today_usd_per_tonne); $("dac-2050").textContent = usd(D.removal.dac_cost.projected_2050_usd_per_tonne);
+  var ct = '<tr><th>Removal case</th><th class="n">Ceiling, Gt a year (range)</th><th class="n">Growth a year</th><th class="n">Price a tonne</th><th>What has to be true</th></tr>';
+  ["dac_fails", "central", "high"].forEach(function (k) { var c = D.removal.cases[k]; ct += "<tr><td>" + c.label + '</td><td class="n">' + c.cap + " (" + c.cap_range[0] + " to " + c.cap_range[1] + ')</td><td class="n">' + Math.round(c.growth * 100) + '%</td><td class="n">' + usd(c.usd_per_tonne) + "</td><td>" + c.needs + "</td></tr>"; });
+  $("case-table").innerHTML = ct;
+  var dl = "", ccap = D.removal.cases.central.cap;
+  Object.keys(D.delay.plans).forEach(function (k) {
+    var p = D.delay.plans[k];
+    dl += "<h3>" + p.label + '</h3><p class="note">' + D.levers.map(function (l, i) { return l.name + ": " + p.settings[i].charAt(0).toLowerCase() + p.settings[i].slice(1); }).join("; ") + '.</p><div class="scroll"><table><tr><th>Plan starts</th><th class="n">Peak (5th to 95th percentile)</th><th class="n">Peak year</th><th class="n">In 2100</th><th class="n">Extra CO2 emitted by 2100</th><th class="n">Years to remove the extra at ' + ccap + " Gt a year</th></tr>";
+    p.rows.forEach(function (r) { dl += "<tr><td>" + r.start + '</td><td class="n">' + r.peak.toFixed(2) + "°C (" + f1(r.peak_low) + " to " + f1(r.peak_high) + ')</td><td class="n">' + r.peak_year + '</td><td class="n">' + r.t2100.toFixed(2) + '°C</td><td class="n">' + (r.delay ? Math.round(r.extra_emitted).toLocaleString("en-US") + " Gt" : "") + '</td><td class="n">' + (r.delay ? Math.round(r.extra_emitted / ccap) : "") + "</td></tr>"; });
+    dl += "</table></div>";
+  });
+  $("delay-tables").innerHTML = dl;
   $("ypd").textContent = (S.air_pollution_all_yll_2015.value / S.air_pollution_all_deaths_2015.value).toFixed(1);
-  $("rc").textContent = "$" + S.removal_cost_future.low + " to $" + S.removal_cost_future.high;
-  $("dac").textContent = "$" + S.dac_cost_today.low + " to $" + S.dac_cost_today.high.toLocaleString("en-US");
   var ft = S.fast_transition_saving;
   $("energy-note").innerHTML = "This prototype does not yet work out what your energy choices cost or save. For reference, one published study (" + '<a href="' + ft.url + '">' + ft.who + "</a>) modeled a world with a nearly fossil-free energy system by about 2050 and estimated it would cost at least $" + big(ft.value) + " less than continuing today's fossil fuel use. Modeled; their scenario, not yours. It does not settle how costs fall on different countries or households.";
   $("sheet-foot").textContent = "Temperatures are modeled with FaIR 2.2.5 (calibration 1.4.1), global average above 1850 to 1900. Life years are modeled by scaling Lelieveld and colleagues (BMJ 2023). Prototype figures, not yet checked by a second person.";

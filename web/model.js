@@ -75,15 +75,38 @@
       lifeExpectancy: { mid: le.value * cutEnd, low: le.low * cutEnd, high: le.high * cutEnd }
     };
   };
-  // Carbon taken out of the air and what engineered removal costs
+  // Engineered removal under the chosen case: tonnes, the case's price range, and when it reaches 1 Gt a year
   Model.prototype.removal = function (choice, endYear) {
-    var e = this.emissions(choice), S = this.D.sources, P = this.D.parameters;
+    var e = this.emissions(choice), P = this.D.parameters, R = this.D.removal, li = this.leverIndex("removal");
+    var v = this.D.levers[li].options[choice[li]].value, cs = v ? R.cases[v.case] : null;
     var eng = sum(e.removal, e.years, P.start_year, endYear);
-    var landExtra = sum(e.landCO2, e.years, P.start_year, endYear, function (v, i) { return e.landBase[i] - v; });
-    var rate = e.removal[e.years.indexOf(P.removal_full)];
-    return { engineeredGt: eng, landExtraGt: landExtra, fullRateGt: rate,
-             billPerYear: { low: rate * 1e9 * S.removal_cost_future.low, high: rate * 1e9 * S.removal_cost_future.high },
-             billTotal: { low: eng * 1e9 * S.removal_cost_future.low, high: eng * 1e9 * S.removal_cost_future.high } };
+    var landExtra = sum(e.landCO2, e.years, P.start_year, endYear, function (x, i) { return e.landBase[i] - x; });
+    var oneGt = null;
+    for (var i = 0; i < e.years.length; i++) if (e.removal[i] >= 1) { oneGt = e.years[i]; break; }
+    var price = cs ? cs.usd_per_tonne : null;
+    return { caseInfo: cs, cap: v ? v.cap : 0, engineeredGt: eng, landExtraGt: landExtra, reachesOneGt: oneGt,
+             timesToday: v ? v.cap / R.delivered.novel_gt_per_year : 0,
+             billPerYear: price ? { low: v.cap * 1e9 * price[0], high: v.cap * 1e9 * price[1] } : null,
+             billTotal: price ? { low: eng * 1e9 * price[0], high: eng * 1e9 * price[1] } : null };
+  };
+  Model.prototype.leverIndex = function (id) { for (var i = 0; i < this.D.levers.length; i++) if (this.D.levers[i].id === id) return i; return -1; };
+  // Tonnes of CO2: put into the air, kept out by cutting, and taken back out, from start_year to endYear
+  Model.prototype.carbon = function (choice, endYear) {
+    var e = this.emissions(choice), P = this.D.parameters, R = this.D.removal;
+    var emitted = sum(e.fossilCO2, e.years, P.start_year, endYear) + sum(e.landCO2, e.years, P.start_year, endYear);
+    var base = sum(e.netBase, e.years, P.start_year, endYear);
+    var removed = sum(e.removal, e.years, P.start_year, endYear);
+    var c = R.cases.central, kept = base - emitted;
+    return { emittedGt: emitted, baseGt: base, keptOutGt: kept, removedGt: removed, removedShare: emitted > 0 ? removed / emitted : null,
+             // what it would take to remove the kept-out tonnes instead, at the central case
+             insteadYears: kept / c.cap, insteadCost: { low: kept * 1e9 * c.usd_per_tonne[0], high: kept * 1e9 * c.usd_per_tonne[1] },
+             // today's delivered engineered removal against one year's emissions
+             todayEmissionsGt: e.netBase[e.years.indexOf(2025)],
+             todayMinutes: R.delivered.novel_gt_per_year / e.netBase[e.years.indexOf(2025)] * 365 * 24 * 60 };
+  };
+  // The same plan with engineered removal set to None
+  Model.prototype.withoutRemoval = function (choice) {
+    var c = choice.slice(); c[this.leverIndex("removal")] = 0; return c;
   };
   // Summary read straight off the FaIR series
   Model.prototype.summary = function (choice) {

@@ -1,11 +1,23 @@
 {
   "start_year": 2026,
   "max_sector_cut": 0.95,
-  "removal_start": 2030,
-  "removal_full": 2060,
   "land_full": 2050,
   "methane_full": 2040,
-  "ffi_sector_shares": {"power": 0.40, "electrify": 0.30, "industry": 0.30},
+  "ffi_sector_shares": {
+    "power": 0.4,
+    "electrify": 0.3,
+    "industry": 0.3
+  },
   "ch4_fossil_share": 0.35,
-  "copollutant_fossil_share": {"Sulfur": 0.9, "NOx": 0.85, "BC": 0.4, "OC": 0.2, "CO": 0.4, "VOC": 0.5}
+  "copollutant_fossil_share": {
+    "Sulfur": 0.9,
+    "NOx": 0.85,
+    "BC": 0.4,
+    "OC": 0.2,
+    "CO": 0.4,
+    "VOC": 0.5
+  },
+  "removal_start_gt": 0.002,
+  "_removal_note": "Engineered removal follows an S-curve: removal_start_gt (the novel removal counted today, see data/sources/removal.json) in removal_start_year, compounding at the case's yearly growth rate until it levels off at the case's ceiling.",
+  "removal_start_year": 2025
 }

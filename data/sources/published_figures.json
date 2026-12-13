@@ -42,27 +42,6 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449554",
   "retrieved": "2026-12-13"
  },
- "removal_cost_future": {
-  "low": 100,
-  "high": 300,
-  "unit": "US dollars per tonne of CO2",
-  "who": "IPCC AR6 central assumptions, as reported in the IEEFA carbon dioxide removal fact sheet",
-  "when": "2026",
-  "kind": "modeled",
-  "url": "https://ieefa.org/fact-sheet-carbon-dioxide-removal",
-  "retrieved": "2026-12-13"
- },
- "dac_cost_today": {
-  "low": 400,
-  "high": 2500,
-  "median_price_paid": 650,
-  "unit": "US dollars per tonne of CO2",
-  "who": "IEEFA carbon dioxide removal fact sheet",
-  "when": "2026",
-  "kind": "counted",
-  "url": "https://ieefa.org/fact-sheet-carbon-dioxide-removal",
-  "retrieved": "2026-12-13"
- },
  "fast_transition_saving": {
   "value": 12000000000000.0,
   "unit": "US dollars",
