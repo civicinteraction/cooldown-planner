@@ -38,6 +38,23 @@ Borrowed from Civic Interaction: every figure is labeled counted or modeled, wit
 
 Then open `web/index.html`.
 
+## Fastest path to 1°C (study)
+
+A second piece of work in this repository asks what the fastest path back to 1°C looks like if every lever is pushed to the edge of published limits, with and without sunlight reflection. Unlike the page above, it runs FaIR live with all 841 ensemble members.
+
+    data/pathway.json                    the two effort levels (Ambitious, Mobilization) and what each setting leans on
+    data/sources/pathway_sources.json    published figures used, with links and retrieval dates
+    scripts/pathway.py                   settings -> emissions (stock turnover for fossil CO2, S-curve for removal)
+    scripts/run_pathway.py               29 FaIR runs, including a controller that sizes sunlight reflection to hold a target
+    scripts/report_pathway.py            every figure in the write-up
+    data/results/pathway/results.json    the figures; temperature.csv holds the chart rows
+
+    cd scripts
+    python run_pathway.py 4      # about 15 minutes on four cores, about 2 GB per process; safe to stop and rerun
+    python report_pathway.py
+
+What to know before using the numbers: the effort levels are this study's choices, not forecasts; random year-to-year variability is switched off so dates reflect the forced trend; sunlight reflection is a global dimming with no regional effects; FaIR has no tipping points; and no source has yet been checked by a second person. The write-up lists the rest.
+
 ## Adding a lever
 
 Add it to `data/lever_options.json`, teach `scripts/levers.py` how it changes emissions, export its curve in `scripts/export.py`, and combine it in `web/model.js`. Each added setting multiplies the number of FaIR runs, so a larger lever set will need either a longer build or FaIR running live behind the page.

@@ -28,9 +28,13 @@ def base_series(var):
     return BASE_EMIS.loc[var, YEARS_COLS].astype(float).values.copy()
 
 
-def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
+def run(scenarios, configs=None, tmpdir="/tmp/fairrun", end=None, extra_forcing=None, stochastic=True):
     """scenarios: dict name -> dict var -> full emissions array (same length as YEARS).
-    Unlisted variables come from the baseline. Returns FAIR object."""
+    Unlisted variables come from the baseline. Returns FAIR object.
+    end: last year of the run (default END).
+    extra_forcing: dict name -> array [timebounds, configs] in W/m2, added as an
+    external forcing with efficacy 1 (used for sunlight reflection)."""
+    end = END if end is None else end
     os.makedirs(tmpdir, exist_ok=True)
     rows = []
     for name, mods in scenarios.items():
@@ -52,7 +56,7 @@ def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
     if configs is not None:
         df_configs = df_configs.loc[configs]
     f = FAIR(ch4_method="Thornhill2021")
-    f.define_time(START, END, 1)
+    f.define_time(START, end, 1)
     f.define_scenarios(list(scenarios))
     f.define_configs(df_configs.index)
     species, properties = read_properties(filename=SPECIES)
@@ -61,8 +65,13 @@ def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
     f.fill_from_csv(emissions_file=emis_file, forcing_file=vs_file)
     fill(f.forcing, f.forcing.sel(specie="Volcanic") * df_configs["forcing_scale[Volcanic]"].values.squeeze(), specie="Volcanic")
     fill(f.forcing, f.forcing.sel(specie="Solar") * df_configs["forcing_scale[Solar]"].values.squeeze(), specie="Solar")
+    for name, arr in (extra_forcing or {}).items():
+        cur = f.forcing.sel(specie="Solar", scenario=name).values
+        fill(f.forcing, cur + arr, specie="Solar", scenario=name)
     f.fill_species_configs(SPECIES)
     f.override_defaults(PARAMS)
+    if not stochastic:
+        fill(f.climate_configs["stochastic_run"], False)
     initialise(f.concentration, f.species_configs["baseline_concentration"])
     initialise(f.forcing, 0)
     initialise(f.temperature, 0)
