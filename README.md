@@ -55,6 +55,10 @@ A second piece of work in this repository asks what the fastest path back to 1°
 
 What to know before using the numbers: the effort levels are this study's choices, not forecasts; random year-to-year variability is switched off so dates reflect the forced trend; sunlight reflection is a global dimming with no regional effects; FaIR has no tipping points; and no source has yet been checked by a second person. The write-up lists the rest.
 
+## The cost of doing nothing (model)
+
+`scripts/inaction.py` evaluates published damage, health, mental health, food and weather relationships along the same FaIR temperature paths, so the cost of staying on current policies sits beside the cost of acting. Run it after `run_pathway.py`. Sources are in `data/sources/inaction_sources.json` and results in `data/results/inaction/results.json`. It adds no damage estimates of its own; two rows (the highest economic estimate and temperature-related deaths) use this project's scaling of a published result and say so.
+
 ## Adding a lever
 
 Add it to `data/lever_options.json`, teach `scripts/levers.py` how it changes emissions, export its curve in `scripts/export.py`, and combine it in `web/model.js`. Each added setting multiplies the number of FaIR runs, so a larger lever set will need either a longer build or FaIR running live behind the page.
