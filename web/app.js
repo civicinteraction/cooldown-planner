@@ -1,0 +1,191 @@
+// Page behaviour. All numbers come from model.js, which reads data.js.
+(function () {
+  var D = window.MODEL_DATA, M = new window.ClimateModel(D), S = D.sources;
+  var $ = function (id) { return document.getElementById(id); };
+  var choice = D.levers.map(function () { return 0; });
+  var baseChoice = choice.slice();
+  var target = { temp: 1.5, year: 2100 };
+
+  // ---------- formatting ----------
+  var f1 = function (v) { return v.toFixed(1); };
+  var deg = function (v) { return f1(v) + "°C"; };
+  function big(v) {
+    var a = Math.abs(v);
+    if (a >= 1e12) return (v / 1e12).toFixed(a >= 1e13 ? 0 : 1) + " trillion";
+    if (a >= 1e9) return (v / 1e9).toFixed(a >= 1e10 ? 0 : 1) + " billion";
+    if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + " million";
+    return Math.round(v).toLocaleString("en-US");
+  }
+  function tile(k, v, r, kind, cls) {
+    return '<div class="tile ' + (cls || "") + '"><span class="k">' + k + '</span><span class="v">' + v + '</span><span class="r">' + (r || "") + '</span><span class="tag">' + kind + "</span></div>";
+  }
+
+  // ---------- levers ----------
+  var box = $("levers");
+  D.levers.forEach(function (l, i) {
+    var d = document.createElement("div"); d.className = "lever";
+    d.innerHTML = '<label for="lv-' + l.id + '"><span>' + l.name + '</span><output id="out-' + l.id + '"></output></label>' +
+      '<input type="range" id="lv-' + l.id + '" min="0" max="' + (l.options.length - 1) + '" step="1" value="0">' + "<p>" + l.what + "</p>";
+    box.appendChild(d);
+    var inp = d.querySelector("input");
+    inp.addEventListener("input", function () { choice[i] = +inp.value; render(); });
+  });
+  $("reset").addEventListener("click", function () {
+    choice = baseChoice.slice();
+    D.levers.forEach(function (l, i) { $("lv-" + l.id).value = 0; });
+    render();
+  });
+  var tt = $("target-temp"), ty = $("target-year");
+  [1.0, 1.2, 1.5, 1.7, 2.0, 2.5, 3.0].forEach(function (v) { tt.add(new Option(deg(v), v)); });
+  D.grid.years.filter(function (y) { return y >= 2050 && y % 10 === 0; }).forEach(function (y) { ty.add(new Option(y, y)); });
+  tt.value = target.temp; ty.value = target.year;
+  tt.addEventListener("change", function () { target.temp = +tt.value; render(); });
+  ty.addEventListener("change", function () { target.year = +ty.value; render(); });
+
+  // ---------- charts ----------
+  function chart(opts) {
+    var W = 760, H = opts.h, m = { l: 44, r: 14, t: 12, b: 28 };
+    var x = function (y) { return m.l + (y - 2000) / 200 * (W - m.l - m.r); };
+    var yv = function (v) { return m.t + (opts.max - v) / (opts.max - opts.min) * (H - m.t - m.b); };
+    var path = function (ys, vs) { return vs.map(function (v, i) { return (i ? "L" : "M") + x(ys[i]).toFixed(1) + " " + yv(v).toFixed(1); }).join(""); };
+    var band = function (ys, lo, hi) { return path(ys, hi) + lo.map(function (v, i) { var j = lo.length - 1 - i; return "L" + x(ys[j]).toFixed(1) + " " + yv(lo[j]).toFixed(1); }).join("") + "Z"; };
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + opts.label + '">';
+    for (var v = opts.min; v <= opts.max + 1e-9; v += opts.step) {
+      s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yv(v) + '" y2="' + yv(v) + '" stroke="var(--line)" stroke-width="' + (Math.abs(v) < 1e-9 ? 1.6 : 1) + '"/>';
+      s += '<text x="' + (m.l - 6) + '" y="' + (yv(v) + 4) + '" text-anchor="end">' + opts.fmt(v) + "</text>";
+    }
+    for (var yr = 2000; yr <= 2200; yr += 25) s += '<text x="' + x(yr) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>";
+    s += '<line x1="' + x(2026) + '" x2="' + x(2026) + '" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="var(--muted)" stroke-dasharray="2 4"/><text x="' + (x(2026) + 5) + '" y="' + (m.t + 11) + '">today</text>';
+    s += opts.draw(x, yv, path, band) + "</svg>";
+    return s;
+  }
+
+  function render() {
+    D.levers.forEach(function (l, i) { $("out-" + l.id).textContent = l.options[choice[i]].label; });
+    try { history.replaceState(null, "", "#plan-" + choice.join("") + "-" + Math.round(target.temp * 10) + "-" + target.year); } catch (err) { /* address not writable here */ }
+    var t = M.temperature(choice), tb = M.temperature(baseChoice), sm = M.summary(choice), sb = M.summary(baseChoice);
+    var same = choice.join() === baseChoice.join();
+
+    $("chart-temp").innerHTML = chart({ h: 380, min: 0, max: 6, step: 1, fmt: function (v) { return v + "°C"; },
+      label: "Modeled global temperature above 1850 to 1900, for your plan and for current policies",
+      draw: function (x, y, path, band) {
+        var cap = function (a) { return a.map(function (v) { return Math.min(v, 6); }); };
+        return '<path d="' + band(t.years, cap(t.p5), cap(t.p95)) + '" fill="var(--heat-softer)"/>' +
+          '<path d="' + band(t.years, cap(t.p17), cap(t.p83)) + '" fill="var(--heat-soft)"/>' +
+          '<path d="' + path(tb.years, tb.p50) + '" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/>' +
+          '<path d="' + path(t.years, t.p50) + '" fill="none" stroke="var(--heat)" stroke-width="2.6"/>' +
+          '<g stroke="var(--accent)" stroke-width="2"><line x1="' + (x(target.year) - 9) + '" x2="' + (x(target.year) + 9) + '" y1="' + y(target.temp) + '" y2="' + y(target.temp) + '"/><line x1="' + x(target.year) + '" x2="' + x(target.year) + '" y1="' + (y(target.temp) - 9) + '" y2="' + (y(target.temp) + 9) + '"/></g>';
+      } });
+
+    var a2100 = sm.at(2100), aT = sm.at(target.year), bT = sb.at(target.year);
+    var rng = function (o) { return "5th to 95th percentile: " + f1(o.low) + " to " + f1(o.high); };
+    $("tiles-temp").innerHTML =
+      tile(sm.peak.atEnd ? "Highest by 2200 (still rising)" : "Peak, around " + sm.peak.year, deg(sm.peak.mid), rng(sm.peak), "Modeled") +
+      tile("In 2100", deg(a2100.mid), rng(a2100), "Modeled") +
+      tile("In " + target.year + ", your target year", deg(aT.mid), rng(aT) + ". Your target: " + deg(target.temp), "Modeled") +
+      tile("Current policies in " + target.year, deg(bT.mid), rng(bT), "Modeled");
+
+    var e = M.imbalance(choice), eb = M.imbalance(baseChoice);
+    $("chart-eei").innerHTML = chart({ h: 220, min: -1, max: 2, step: 1, fmt: function (v) { return v.toFixed(0); },
+      label: "Modeled energy imbalance in watts per square metre",
+      draw: function (x, y, path, band) {
+        var cl = function (a) { return a.map(function (v) { return Math.max(-1, Math.min(2, v)); }); };
+        return '<path d="' + band(e.years, cl(e.p5), cl(e.p95)) + '" fill="var(--heat-softer)"/>' +
+          '<path d="' + path(eb.years, cl(eb.p50)) + '" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/>' +
+          '<path d="' + path(e.years, cl(e.p50)) + '" fill="none" stroke="var(--heat)" stroke-width="2.4"/>';
+      } });
+    $("tiles-eei").innerHTML =
+      tile("Planet stops gaining heat (middle estimate)", sm.imbalanceZeroYear ? "around " + sm.imbalanceZeroYear : "not by 2200", "Current policies: " + (sb.imbalanceZeroYear ? "around " + sb.imbalanceZeroYear : "not by 2200"), "Modeled") +
+      tile("Heat gain in 2050", e.p50[e.years.indexOf(2050)].toFixed(2) + " W/m²", "Current policies: " + eb.p50[eb.years.indexOf(2050)].toFixed(2) + " W/m²", "Modeled");
+
+    var h50 = M.health(choice, 2050), h100 = M.health(choice, 2100), rm = M.removal(choice, 2100);
+    var g = "";
+    g += tile("Less fossil-fuel air pollution in 2050 than under current policies", Math.round(h50.shareCutAtEnd * 100) + "%", "Follows the fall in fossil fuel burning", "Modeled", "gain");
+    g += tile("Years of life gained, 2026 to 2050", big(h50.lifeYears.mid), same ? "" : "Range: " + big(h50.lifeYears.low) + " to " + big(h50.lifeYears.high), "Modeled", "gain");
+    g += tile("Years of life gained, 2026 to 2100", big(h100.lifeYears.mid), same ? "" : "Range: " + big(h100.lifeYears.low) + " to " + big(h100.lifeYears.high), "Modeled", "gain");
+    g += tile("Added to average life expectancy by 2050", h50.lifeExpectancy.mid.toFixed(1) + " years", same ? "" : "Range: " + h50.lifeExpectancy.low.toFixed(1) + " to " + h50.lifeExpectancy.high.toFixed(1), "Modeled", "gain");
+    g += tile("CO2 taken up by forests and land by 2100, beyond current policies", Math.round(rm.landExtraGt) + " Gt", "Gt = billion tonnes", "Modeled", "gain");
+    g += tile("CO2 removed by engineered methods by 2100", Math.round(rm.engineeredGt) + " Gt", rm.fullRateGt ? "Cost at full rate: $" + big(rm.billPerYear.low) + " to $" + big(rm.billPerYear.high) + " a year" : "No engineered removal chosen", "Modeled");
+    $("tiles-gain").innerHTML = g;
+
+    var pk = sm.peak;
+    $("deg-note").textContent = "Your plan's middle estimate " + (pk.atEnd ? "is still rising in 2200, at " : "peaks at ") + deg(pk.mid) + " and is " + deg(a2100.mid) + " in 2100. Current policies reach " + deg(sb.at(2100).mid) + " in 2100. The table shows what the IPCC found at four levels of warming.";
+
+    // sheet
+    var rows = "<tr><th>Lever</th><th>My choice</th><th>Your choice</th></tr>";
+    D.levers.forEach(function (l, i) { rows += "<tr><td>" + l.name + "</td><td>" + l.options[choice[i]].label + '</td><td><div class="blank"></div></td></tr>'; });
+    rows += "<tr><td>Target</td><td>" + deg(target.temp) + " by " + target.year + '</td><td><div class="blank"></div></td></tr>';
+    rows += "<tr><td>Modeled peak (middle estimate, with 5th to 95th percentile)</td><td>" + deg(pk.mid) + (pk.atEnd ? ", still rising in 2200" : " around " + pk.year) + " (" + f1(pk.low) + " to " + f1(pk.high) + ')</td><td><div class="blank"></div></td></tr>';
+    rows += "<tr><td>Modeled temperature in " + target.year + "</td><td>" + deg(aT.mid) + " (" + f1(aT.low) + " to " + f1(aT.high) + ')</td><td><div class="blank"></div></td></tr>';
+    rows += "<tr><td>Modeled years of life gained by 2050 from cleaner air</td><td>" + big(h50.lifeYears.mid) + (same ? "" : " (" + big(h50.lifeYears.low) + " to " + big(h50.lifeYears.high) + ")") + '</td><td><div class="blank"></div></td></tr>';
+    $("sheet").innerHTML = rows;
+    sheetText = D.levers.map(function (l, i) { return l.name + ": " + l.options[choice[i]].label + "   |   yours: ________"; }).join("\n") +
+      "\nTarget: " + deg(target.temp) + " by " + target.year + "   |   yours: ________" +
+      "\nModeled peak: " + deg(pk.mid) + (pk.atEnd ? ", still rising in 2200" : " around " + pk.year) + " (5th to 95th percentile " + f1(pk.low) + " to " + f1(pk.high) + ")" +
+      "\nModeled temperature in " + target.year + ": " + deg(aT.mid) + " (" + f1(aT.low) + " to " + f1(aT.high) + ")" +
+      "\nModeled years of life gained by 2050 from cleaner air: " + big(h50.lifeYears.mid) +
+      "\n\nQuestions to talk over:\n" + Array.prototype.map.call(document.querySelectorAll(".sheet ol li"), function (li, i) { return (i + 1) + ". " + li.textContent; }).join("\n") +
+      "\n\n" + $("sheet-foot").textContent;
+  }
+  var sheetText = "";
+
+  // ---------- static, source-driven text ----------
+  $("members").textContent = D.grid.ensemble_members + " of the " + D.grid.ensemble_total;
+  $("src-bmj").href = S.air_pollution_fossil_deaths.url; $("src-cvr").href = S.life_expectancy_gain_no_fossil.url;
+  $("src-ieefa").href = S.removal_cost_future.url; $("src-ipcc").href = S.ipcc_spm6.url;
+  $("ypd").textContent = (S.air_pollution_all_yll_2015.value / S.air_pollution_all_deaths_2015.value).toFixed(1);
+  $("rc").textContent = "$" + S.removal_cost_future.low + " to $" + S.removal_cost_future.high;
+  $("dac").textContent = "$" + S.dac_cost_today.low + " to $" + S.dac_cost_today.high.toLocaleString("en-US");
+  var ft = S.fast_transition_saving;
+  $("energy-note").innerHTML = "This prototype does not yet work out what your energy choices cost or save. For reference, one published study (" + '<a href="' + ft.url + '">' + ft.who + "</a>) modeled a world with a nearly fossil-free energy system by about 2050 and estimated it would cost at least $" + big(ft.value) + " less than continuing today's fossil fuel use. Modeled; their scenario, not yours. It does not settle how costs fall on different countries or households.";
+  $("sheet-foot").textContent = "Temperatures are modeled with FaIR 2.2.5 (calibration 1.4.1), global average above 1850 to 1900. Life years are modeled by scaling Lelieveld and colleagues (BMJ 2023). Prototype figures, not yet checked by a second person.";
+  var sp = S.ipcc_spm6, tb = "<tr><th>Compared with 1850 to 1900</th>" + sp.levels.map(function (l) { return '<th class="n">at ' + deg(l) + "</th>"; }).join("") + "</tr>";
+  sp.rows.forEach(function (r) { tb += "<tr><td>" + r.label + "</td>" + r.values.map(function (v) { return '<td class="n">' + v + (r.unit === "%" ? "%" : r.unit === "°C" ? "°C" : " times") + "</td>"; }).join("") + "</tr>"; });
+  $("deg-table").innerHTML = tb;
+
+  var LINKS = [
+    ["En-ROADS", "https://en-roads.climateinteractive.org/", "Climate Interactive and MIT Sloan. The best-known lever simulator, with many more levers."],
+    ["C-ROADS", "https://www.climateinteractive.org/c-roads/", "Adds up country pledges; used in the World Climate role-play."],
+    ["Climate Action Tracker", "https://climateactiontracker.org/", "Where current policies and pledges are heading, country by country."],
+    ["FaIR", "https://github.com/OMS-NetZero/FAIR", "The open climate emulator behind this page."],
+    ["MAGICC", "https://live.magicc.org/", "The other emulator used by the IPCC; runs in the browser."],
+    ["IPCC Interactive Atlas", "https://interactive-atlas.ipcc.ch/", "Regional climate changes at each level of warming."],
+    ["IPCC AR6 Scenario Explorer", "https://data.ece.iiasa.ac.at/ar6/", "Thousands of expert pathways, hosted by IIASA."],
+    ["Global Carbon Budget", "https://globalcarbonbudget.org/", "Yearly count of CO2 emissions and sinks."],
+    ["Indicators of Global Climate Change", "https://www.igcc.earth/", "Yearly update of the IPCC's headline numbers."],
+    ["Climate TRACE", "https://climatetrace.org/", "Emissions tracked source by source from satellites and other data."],
+    ["Our World in Data", "https://ourworldindata.org/co2-and-greenhouse-gas-emissions", "Charts and downloadable data on emissions and energy."],
+    ["Project Drawdown", "https://drawdown.org/", "A catalogue of climate solutions and their potential."],
+    ["Energy Policy Simulator", "https://energypolicy.solutions/", "Energy Innovation. Open-source policy model for several large emitters."],
+    ["Princeton REPEAT", "https://repeatproject.org/", "Rapid analysis of US energy and climate policy."],
+    ["Net-Zero America", "https://netzeroamerica.princeton.edu/", "Princeton. State-level build-out, costs and jobs for US net-zero paths."],
+    ["State of Carbon Dioxide Removal", "https://www.stateofcdr.org/", "Independent tracker of how much CO2 is being removed and how."],
+    ["State of Global Air", "https://www.stateofglobalair.org/", "Air pollution and health, country by country."],
+    ["Lancet Countdown", "https://lancetcountdown.org/", "Yearly report on health and climate change."],
+    ["Global Tipping Points", "https://global-tipping-points.org/", "Assessment of climate tipping points, including positive ones."],
+    ["Yale Program on Climate Change Communication", "https://climatecommunication.yale.edu/", "Surveys of what people think and feel about climate."],
+    ["MEER", "https://www.meer.org/", "Nonprofit working on reflective surfaces for local cooling."],
+    ["Volts", "https://www.volts.wtf/", "David Roberts's interviews on clean energy and politics."]
+  ];
+  $("links").innerHTML = LINKS.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a><span>" + l[2] + "</span></li>"; }).join("");
+
+  $("print").addEventListener("click", function () {
+    try { window.print(); } catch (err) { /* fall through */ }
+    $("copied").textContent = "If no print window opened, use your browser's own Print command, or copy the sheet as text.";
+  });
+  $("copy").addEventListener("click", function () {
+    navigator.clipboard.writeText(sheetText).then(function () { $("copied").textContent = "Copied."; }, function () { $("copied").textContent = "Copying was blocked. Select the table and copy it by hand."; });
+  });
+  // A plan can be reopened from its code in the address, such as #plan-222213-15-2100
+  (function () {
+    var m = /^#plan-(\d+)-(\d+)-(\d{4})$/.exec(location.hash || "");
+    if (!m || m[1].length !== D.levers.length) return;
+    var ok = true, c = m[1].split("").map(Number);
+    c.forEach(function (v, i) { if (v >= D.levers[i].options.length) ok = false; });
+    if (!ok) return;
+    choice = c; c.forEach(function (v, i) { $("lv-" + D.levers[i].id).value = v; });
+    if (tt.querySelector('option[value="' + (+m[2] / 10) + '"]')) { target.temp = +m[2] / 10; tt.value = target.temp; }
+    if (ty.querySelector('option[value="' + m[3] + '"]')) { target.year = +m[3]; ty.value = m[3]; }
+  })();
+  render();
+})();

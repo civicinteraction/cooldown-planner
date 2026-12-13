@@ -1,0 +1,153 @@
+{
+ "_note": "Published figures used by the prototype, saved here so scripts read them instead of anyone typing them into the page. Each was read from the linked page on the 'retrieved' date and still needs a person to check it against the primary source.",
+ "air_pollution_fossil_deaths": {
+  "value": 5130000.0,
+  "low": 3630000.0,
+  "high": 6320000.0,
+  "unit": "deaths per year",
+  "who": "Lelieveld and colleagues, BMJ 2023",
+  "when": "2019 data, published 2023",
+  "kind": "modeled",
+  "model": "Atmospheric chemistry model with satellite data and relative-risk curves; scenario: all fossil fuel emissions removed",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10686100/",
+  "retrieved": "2026-12-13"
+ },
+ "air_pollution_all_deaths_2015": {
+  "value": 8800000.0,
+  "unit": "deaths per year",
+  "who": "Lelieveld and colleagues, Cardiovascular Research 2020",
+  "when": "2015 data, published 2020",
+  "kind": "modeled",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449554",
+  "retrieved": "2026-12-13"
+ },
+ "air_pollution_all_yll_2015": {
+  "value": 233000000.0,
+  "unit": "years of life lost per year",
+  "who": "Lelieveld and colleagues, Cardiovascular Research 2020",
+  "when": "2015 data, published 2020",
+  "kind": "modeled",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449554",
+  "retrieved": "2026-12-13"
+ },
+ "life_expectancy_gain_no_fossil": {
+  "value": 1.1,
+  "low": 0.9,
+  "high": 1.2,
+  "unit": "years of global average life expectancy",
+  "who": "Lelieveld and colleagues, Cardiovascular Research 2020",
+  "when": "2015 data, published 2020",
+  "kind": "modeled",
+  "model": "Global exposure-mortality model; scenario: all fossil fuel emissions removed",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7449554",
+  "retrieved": "2026-12-13"
+ },
+ "removal_cost_future": {
+  "low": 100,
+  "high": 300,
+  "unit": "US dollars per tonne of CO2",
+  "who": "IPCC AR6 central assumptions, as reported in the IEEFA carbon dioxide removal fact sheet",
+  "when": "2026",
+  "kind": "modeled",
+  "url": "https://ieefa.org/fact-sheet-carbon-dioxide-removal",
+  "retrieved": "2026-12-13"
+ },
+ "dac_cost_today": {
+  "low": 400,
+  "high": 2500,
+  "median_price_paid": 650,
+  "unit": "US dollars per tonne of CO2",
+  "who": "IEEFA carbon dioxide removal fact sheet",
+  "when": "2026",
+  "kind": "counted",
+  "url": "https://ieefa.org/fact-sheet-carbon-dioxide-removal",
+  "retrieved": "2026-12-13"
+ },
+ "fast_transition_saving": {
+  "value": 12000000000000.0,
+  "unit": "US dollars",
+  "who": "Way, Ives, Mealy and Farmer, Joule 2022 (University of Oxford)",
+  "when": "published September 2022",
+  "kind": "modeled",
+  "model": "Probabilistic technology cost forecasts; scenario: Fast Transition (near fossil-free energy by about 2050) compared with continuing today's fossil fuel use",
+  "url": "https://www.oxfordmartin.ox.ac.uk/news/decarbonise-energy-to-save-trillions/",
+  "doi": "10.1016/j.joule.2022.08.009",
+  "retrieved": "2026-12-13"
+ },
+ "ipcc_spm6": {
+  "who": "IPCC Sixth Assessment Report, Working Group I, Figure SPM.6",
+  "when": "2021",
+  "kind": "modeled",
+  "model": "CMIP6 climate models, median values; compared with 1850-1900",
+  "url": "https://www.ipcc.ch/report/ar6/wg1/figures/summary-for-policymakers/figure-spm-6",
+  "check": "Transcribed from the figure image, which could not be read by script. A person must check every value against the figure before this is shown publicly.",
+  "levels": [
+   1.0,
+   1.5,
+   2.0,
+   4.0
+  ],
+  "rows": [
+   {
+    "label": "A heatwave that came once a decade now comes",
+    "unit": "times a decade",
+    "values": [
+     2.8,
+     4.1,
+     5.6,
+     9.4
+    ]
+   },
+   {
+    "label": "and is hotter by",
+    "unit": "°C",
+    "values": [
+     1.2,
+     1.9,
+     2.6,
+     5.1
+    ]
+   },
+   {
+    "label": "A heatwave that came once in 50 years now comes",
+    "unit": "times in 50 years",
+    "values": [
+     4.8,
+     8.6,
+     13.9,
+     39.2
+    ]
+   },
+   {
+    "label": "A downpour that came once a decade now comes",
+    "unit": "times a decade",
+    "values": [
+     1.3,
+     1.5,
+     1.7,
+     2.7
+    ]
+   },
+   {
+    "label": "and is heavier by",
+    "unit": "%",
+    "values": [
+     6.7,
+     10.5,
+     14.0,
+     30.2
+    ]
+   },
+   {
+    "label": "A farm drought that came once a decade in drying regions now comes",
+    "unit": "times a decade",
+    "values": [
+     1.7,
+     2.0,
+     2.4,
+     4.1
+    ]
+   }
+  ]
+ }
+}

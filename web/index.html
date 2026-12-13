@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cool-down planner</title>
+<meta name="claude:search" content="An interactive climate model prototype. You set six levers, such as clean electricity, methane and carbon removal, and see the modeled global temperature through its peak and cool-down to 2200, with uncertainty bands from the FaIR climate emulator. It also shows health gains from cleaner air, carbon removal costs, a printable sheet to take to someone else, and links to related climate tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: levers in a left rail, results in a wide right column; one column on phones. */
+  --paper: #f4f6f5; --card: #ffffff; --ink: #14242b; --muted: #55676e; --line: #d5dddc;
+  --heat: #c2452d; --heat-soft: rgba(194,69,45,.16); --heat-softer: rgba(194,69,45,.09);
+  --gain: #0f7466; --gain-soft: rgba(15,116,102,.12); --base: #7b8a90; --accent: #1f5f8b;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049;
+    --heat: #f0795e; --heat-soft: rgba(240,121,94,.22); --heat-softer: rgba(240,121,94,.11);
+    --gain: #4cc4b0; --gain-soft: rgba(76,196,176,.14); --base: #8fa1a7; --accent: #7fb8e0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049;
+  --heat: #f0795e; --heat-soft: rgba(240,121,94,.22); --heat-softer: rgba(240,121,94,.11);
+  --gain: #4cc4b0; --gain-soft: rgba(76,196,176,.14); --base: #8fa1a7; --accent: #7fb8e0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1.05rem; font-family: var(--body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; display: flex; flex-direction: column; gap: 28px; }
+header p { max-width: 65ch; margin: 8px 0 0; color: var(--muted); }
+.proto { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--heat); margin-bottom: 6px; }
+.main { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.lever { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.lever:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.lever label { font-weight: 600; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.lever output { color: var(--accent); font-weight: 600; font-size: .92rem; text-align: right; }
+.lever p { margin: 0; font-size: .85rem; color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+select, button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
+button { cursor: pointer; font-weight: 600; } button:hover { border-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+.tile .k { font-size: .82rem; color: var(--muted); }
+.tile .v { font-family: var(--display); font-size: 1.6rem; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tile .r { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile.gain { background: var(--gain-soft); border-color: transparent; } .tile.gain .v { color: var(--gain); }
+.tag { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; color: var(--muted); align-self: flex-start; }
+details.about { font-size: .85rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+details.about summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details.about dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; }
+details.about dt { font-weight: 600; color: var(--ink); } details.about dd { margin: 0; }
+svg { display: block; width: 100%; height: auto; } svg text { font-family: var(--body); fill: var(--muted); font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 18px; height: 10px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { font-size: .88rem; color: var(--muted); max-width: 70ch; margin: 0; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 20px; padding: 0; margin: 0; list-style: none; font-size: .92rem; }
+.links span { display: block; color: var(--muted); font-size: .85rem; }
+.blank { min-width: 150px; height: 2.2em; }
+.sheet ol { margin: 0; padding-left: 1.2em; max-width: 65ch; }
+#copied { font-size: .85rem; color: var(--gain); }
+@media print {
+  body { background: #fff; color: #000; }
+  .wrap > *:not(#sheet-section) { display: none; }
+  #sheet-section { border: 0; padding: 0; } #sheet-section .row, .no-print { display: none; }
+  .blank { border-bottom: 1px solid #000; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="proto">Prototype, not yet checked by a second person</span>
+    <h1>Cool-down planner</h1>
+    <p>Set the six levers and see what the climate model returns: how high the temperature goes, when it turns, and how far it comes back down by 2200. Every number says whether it was counted or modeled, by whom, and what it leaves open. What to make of it is up to you.</p>
+  </header>
+
+  <div class="main">
+    <div class="col">
+      <section class="card" aria-labelledby="h-levers">
+        <h2 id="h-levers">Levers</h2>
+        <div id="levers"></div>
+        <div class="row"><button id="reset" type="button">Reset to current policies</button></div>
+        <details class="about"><summary>About these levers</summary>
+          <dl>
+            <dt>Who</dt><dd>This project. The lever shapes are our own simplifications, written down in <code>data/parameters.json</code>.</dd>
+            <dt>When</dt><dd>December 2026.</dd>
+            <dt>Kind</dt><dd>Modeled. Each lever lowers emissions along a smooth curve from 2026 to the year shown. The starting point for every lever is the "medium" pathway prepared for the next round of international climate model runs (CMIP7), which stands in here for current policies.</dd>
+            <dt>Leaves open</dt><dd>Whether the world can build this fast, what it costs country by country, and who pays. The split of fossil CO2 between electricity (40%), transport and buildings (30%) and industry (30%) is rounded and still needs a sourced figure.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-target">
+        <h2 id="h-target">Your target</h2>
+        <p class="note">Pick the temperature and year you want to aim for. It is drawn on the chart as a marker so you can compare it with what the model returns.</p>
+        <div class="row">
+          <label for="target-temp">Temperature</label>
+          <select id="target-temp"></select>
+          <label for="target-year">by</label>
+          <select id="target-year"></select>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="h-temp">
+        <h2 id="h-temp">Global temperature, 2000 to 2200</h2>
+        <div id="chart-temp"></div>
+        <div class="legend">
+          <span><i style="background:var(--heat)"></i>Your plan, middle estimate</span>
+          <span><i style="background:var(--heat-soft)"></i>Your plan, 5th to 95th percentile</span>
+          <span><i style="background:var(--base)"></i>Current policies, middle estimate</span>
+          <span><i style="background:var(--accent)"></i>Your target</span>
+        </div>
+        <div class="tiles" id="tiles-temp"></div>
+        <details class="about"><summary>About these temperatures</summary>
+          <dl>
+            <dt>Who</dt><dd>Computed by this project with <a href="https://github.com/OMS-NetZero/FAIR">FaIR 2.2.5</a>, the open climate emulator developed at the University of Leeds and used in the IPCC's Sixth Assessment.</dd>
+            <dt>When</dt><dd>Run in December 2026, using FaIR calibration 1.4.1.</dd>
+            <dt>Kind</dt><dd>Modeled. Model: FaIR. Scenario: your lever choices applied to the CMIP7 "medium" pathway. The band covers <span id="members"></span> versions of the model that all match the observed warming to date but differ in how sensitive the climate is.</dd>
+            <dt>Leaves open</dt><dd>Tipping points such as ice-sheet loss are not in FaIR. Temperatures are global averages against 1850 to 1900; land and cities warm more. A plan whose middle line comes down can still stay hot if the climate turns out to be at the sensitive end of the band.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-heat">
+        <h2 id="h-heat">Heat the planet is gaining</h2>
+        <p class="note">Earth's energy imbalance is the extra heat the planet takes in each second for every square metre of its surface. Above zero the planet is still heating up. Below zero it is shedding heat.</p>
+        <div id="chart-eei"></div>
+        <div class="tiles" id="tiles-eei"></div>
+        <details class="about"><summary>About this number</summary>
+          <dl>
+            <dt>Who</dt><dd>Computed by this project with FaIR 2.2.5.</dd><dt>When</dt><dd>December 2026.</dd>
+            <dt>Kind</dt><dd>Modeled. Model: FaIR. Scenario: your lever choices. Line: middle estimate. Band: 5th to 95th percentile.</dd>
+            <dt>Leaves open</dt><dd>Year-to-year swings from volcanoes and El Niño, and where the heat goes within the ocean.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-gain">
+        <h2 id="h-gain">What the plan adds, compared with current policies</h2>
+        <div class="tiles" id="tiles-gain"></div>
+        <details class="about"><summary>About the clean air and life figures</summary>
+          <dl>
+            <dt>Who</dt><dd>Published estimates by Lelieveld and colleagues (<a id="src-bmj">BMJ 2023</a>; <a id="src-cvr">Cardiovascular Research 2020</a>), scaled by this project to your plan.</dd>
+            <dt>When</dt><dd>Their data are for 2019 and 2015. Scaled December 2026.</dd>
+            <dt>Kind</dt><dd>Modeled. Their scenario is a world with all fossil fuel burning removed. We multiply their figures by the share of fossil burning your plan has removed in each year, and count <span id="ypd"></span> years of life for each early death avoided (their years of life lost divided by their deaths).</dd>
+            <dt>Leaves open</dt><dd>The same study found that cutting pollution by half saves fewer than half the lives, so partway plans are overstated here. Population growth, ageing, indoor smoke, heat deaths and which countries gain are not included. The range shown is the study's 95% interval only.</dd>
+          </dl>
+        </details>
+        <details class="about"><summary>About the carbon removal figures</summary>
+          <dl>
+            <dt>Who</dt><dd>Tonnes: this project, from your lever choices. Cost per tonne: IPCC central assumptions as reported by <a id="src-ieefa">IEEFA</a>.</dd>
+            <dt>When</dt><dd>2026.</dd>
+            <dt>Kind</dt><dd>Modeled. Tonnes removed multiplied by <span id="rc"></span> a tonne, which is an assumed future cost.</dd>
+            <dt>Leaves open</dt><dd>Whether costs fall that far. Direct air capture today costs <span id="dac"></span> a tonne (counted, IEEFA 2026). Storage that leaks, energy and land needs, and who pays are not included.</dd>
+          </dl>
+        </details>
+        <div>
+          <h3>Energy costs: not yet computed for your plan</h3>
+          <p class="note" id="energy-note"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="h-deg">
+    <h2 id="h-deg">What each level of warming means for weather</h2>
+    <p class="note" id="deg-note"></p>
+    <div class="scroll"><table id="deg-table"></table></div>
+    <details class="about"><summary>About this table</summary>
+      <dl>
+        <dt>Who</dt><dd><a id="src-ipcc">IPCC Sixth Assessment Report, Working Group I, Figure SPM.6</a>.</dd><dt>When</dt><dd>2021.</dd>
+        <dt>Kind</dt><dd>Modeled. Models: the CMIP6 group of climate models, middle values, compared with 1850 to 1900.</dd>
+        <dt>Leaves open</dt><dd>Local weather: these are averages over land worldwide, and each has a range not shown here. Sea level, fire, storms and crops are not in this table. <strong>These values were copied from the figure by hand and still need a person's check.</strong></dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="card sheet" id="sheet-section" aria-labelledby="h-sheet">
+    <h2 id="h-sheet">Print it, take it to someone</h2>
+    <p class="note no-print">Your choices are in the first column. The second is blank for another person's choices. They can try theirs on this page and you can compare.</p>
+    <div class="scroll"><table id="sheet"></table></div>
+    <h3>Questions to talk over</h3>
+    <ol>
+      <li>Which lever would you move first, and what would have to be true where you live for that to happen?</li>
+      <li>The band on the chart is wide. How much of a chance of a hotter outcome would you accept?</li>
+      <li>Which of these numbers would you want checked before you relied on it?</li>
+    </ol>
+    <p class="note" id="sheet-foot"></p>
+    <div class="row"><button id="print" type="button">Print this sheet</button><button id="copy" type="button">Copy as text</button><span id="copied" role="status"></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-links">
+    <h2 id="h-links">Other tools and sources to explore</h2>
+    <p class="note">Other groups cover parts of this in more depth. Listing a group here is a pointer, not an endorsement, and none has yet been through this project's funder check.</p>
+    <ul class="links" id="links"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-how">
+    <h2 id="h-how">How this was made, and what is missing</h2>
+    <p class="note">Every combination of lever settings was run through FaIR ahead of time, and this page looks up the result for the combination you pick. Nothing is estimated in between. The scripts and saved sources are in the project repository.</p>
+    <p class="note">Not in this prototype yet: the cost and savings of the energy transition itself, limits on how fast each lever can be built, tipping points, sea level, food and land, jobs, who pays and who is harmed, sunlight reflection, and politics. Clean air has one more effect that is included: the haze from burning coal and oil cools the planet a little, so cutting it shows up as slightly faster warming at first.</p>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

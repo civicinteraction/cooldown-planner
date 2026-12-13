@@ -1,0 +1,99 @@
+// Pure functions that turn lever choices into numbers. No typed figures:
+// everything comes from window.MODEL_DATA (written by scripts/export.py).
+(function (root) {
+  function decode16(b64) {
+    var bin = atob(b64), n = bin.length / 2, out = new Int16Array(n);
+    for (var i = 0; i < n; i++) out[i] = (bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8)) << 16 >> 16;
+    return out;
+  }
+  function Model(D) {
+    this.D = D; this.g = D.grid; this.c = D.components;
+    this.T = decode16(D.grid.T_int16_centi);
+    this.E = decode16(D.grid.EEI_int16_centi);
+    this.C = decode16(D.grid.CO2_int16_deci);
+    this.ny = D.grid.years.length;
+  }
+  // choice: array of option indexes, in the order of D.levers
+  Model.prototype.combo = function (choice) {
+    var k = 0, dims = this.g.dims;
+    for (var i = 0; i < dims.length; i++) k = k * dims[i] + choice[i];
+    return k;
+  };
+  // FaIR surface temperature above 1850-1900: {years, p5, p17, p50, p83, p95}
+  Model.prototype.temperature = function (choice) {
+    var k = this.combo(choice), ny = this.ny, out = { years: this.g.years }, names = ["p5", "p17", "p50", "p83", "p95"];
+    for (var p = 0; p < 5; p++) {
+      out[names[p]] = [];
+      for (var y = 0; y < ny; y++) out[names[p]].push(this.T[(k * 5 + p) * ny + y] / 100);
+    }
+    return out;
+  };
+  // FaIR top-of-atmosphere energy imbalance, W/m2: {years, p5, p50, p95}
+  Model.prototype.imbalance = function (choice) {
+    var k = this.combo(choice), ny = this.ny, out = { years: this.g.years }, names = ["p5", "p50", "p95"];
+    for (var p = 0; p < 3; p++) {
+      out[names[p]] = [];
+      for (var y = 0; y < ny; y++) out[names[p]].push(this.E[(k * 3 + p) * ny + y] / 100);
+    }
+    return out;
+  };
+  Model.prototype.co2ppm = function (choice) {
+    var k = this.combo(choice), out = [];
+    for (var y = 0; y < this.ny; y++) out.push(this.C[k * this.ny + y] / 10);
+    return out;
+  };
+  // Emissions the plan feeds to FaIR (same logic as scripts/levers.py), annual 2000-2200
+  Model.prototype.emissions = function (choice) {
+    var c = this.c, L = this.D.levers, P = this.D.parameters, idx = {};
+    L.forEach(function (l, i) { idx[l.id] = choice[i]; });
+    var sh = P.ffi_sector_shares, n = c.years.length;
+    var r = [], ffi = [], land = [], removal = [], ch4 = [], net = [];
+    for (var t = 0; t < n; t++) {
+      var rr = sh.power * c.sector.power[idx.power][t] + sh.electrify * c.sector.electrify[idx.electrify][t] + sh.industry * c.sector.industry[idx.industry][t];
+      r.push(rr);
+      removal.push(c.removal[idx.removal][t]);
+      ffi.push(c.ffi_base[t] * rr);
+      land.push(c.land[idx.land][t]);
+      net.push(c.ffi_base[t] * rr - c.removal[idx.removal][t] + c.land[idx.land][t]);
+      ch4.push(c.ch4_base[t] * (P.ch4_fossil_share * rr + 1 - P.ch4_fossil_share) * (1 - c.methane[idx.methane][t]));
+    }
+    return { years: c.years, fossilRemaining: r, fossilCO2: ffi, landCO2: land, removal: removal, netCO2: net, methane: ch4,
+             landBase: c.land[0], netBase: c.ffi_base.map(function (v, t) { return v + c.land[0][t]; }) };
+  };
+  function sum(arr, years, a, b, f) { var s = 0; for (var i = 0; i < years.length; i++) if (years[i] >= a && years[i] <= b) s += f ? f(arr[i], i) : arr[i]; return s; }
+  // Health gains from cleaner air, compared with current policies
+  Model.prototype.health = function (choice, endYear) {
+    var e = this.emissions(choice), S = this.D.sources, P = this.D.parameters;
+    var yearsPerDeath = S.air_pollution_all_yll_2015.value / S.air_pollution_all_deaths_2015.value;
+    var cut = function (r) { return 1 - r; };                       // share of fossil burning gone
+    var shareSum = sum(e.fossilRemaining, e.years, P.start_year, endYear, cut);
+    var d = S.air_pollution_fossil_deaths, le = S.life_expectancy_gain_no_fossil;
+    var iEnd = e.years.indexOf(endYear), cutEnd = 1 - e.fossilRemaining[iEnd];
+    return {
+      yearsPerDeath: yearsPerDeath, shareCutAtEnd: cutEnd,
+      lifeYears: { mid: d.value * yearsPerDeath * shareSum, low: d.low * yearsPerDeath * shareSum, high: d.high * yearsPerDeath * shareSum },
+      lifeExpectancy: { mid: le.value * cutEnd, low: le.low * cutEnd, high: le.high * cutEnd }
+    };
+  };
+  // Carbon taken out of the air and what engineered removal costs
+  Model.prototype.removal = function (choice, endYear) {
+    var e = this.emissions(choice), S = this.D.sources, P = this.D.parameters;
+    var eng = sum(e.removal, e.years, P.start_year, endYear);
+    var landExtra = sum(e.landCO2, e.years, P.start_year, endYear, function (v, i) { return e.landBase[i] - v; });
+    var rate = e.removal[e.years.indexOf(P.removal_full)];
+    return { engineeredGt: eng, landExtraGt: landExtra, fullRateGt: rate,
+             billPerYear: { low: rate * 1e9 * S.removal_cost_future.low, high: rate * 1e9 * S.removal_cost_future.high },
+             billTotal: { low: eng * 1e9 * S.removal_cost_future.low, high: eng * 1e9 * S.removal_cost_future.high } };
+  };
+  // Summary read straight off the FaIR series
+  Model.prototype.summary = function (choice) {
+    var t = this.temperature(choice), e = this.imbalance(choice), ip = 0;
+    for (var i = 0; i < t.years.length; i++) if (t.years[i] >= 2025 && t.p50[i] > t.p50[ip]) ip = i;
+    var zero = null;
+    for (var j = 0; j < e.years.length; j++) if (e.years[j] > 2025 && e.p50[j] <= 0) { zero = e.years[j]; break; }
+    return { peak: { year: t.years[ip], mid: t.p50[ip], low: t.p5[ip], high: t.p95[ip], atEnd: ip === t.years.length - 1 }, imbalanceZeroYear: zero,
+             at: function (year) { var k = t.years.indexOf(year); return { year: year, mid: t.p50[k], low: t.p5[k], high: t.p95[k], likelyLow: t.p17[k], likelyHigh: t.p83[k] }; } };
+  };
+  root.ClimateModel = Model;
+  if (typeof module !== "undefined") module.exports = Model;
+})(typeof window !== "undefined" ? window : globalThis);
