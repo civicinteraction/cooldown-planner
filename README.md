@@ -28,6 +28,12 @@ Borrowed from Civic Interaction: every figure is labeled counted or modeled, wit
     scripts/validate.py           checks the browser arithmetic against the Python
     web/                          the page (index.html, app.js, model.js, data.js)
 
+## The United States view
+
+`web/leadership.html` is a second page for conversations about the United States' part. Two dials set the pace of the United States and of the rest of the world separately; the page does not assume one moves the other. `scripts/leadership.py` splits the baseline's fossil CO2 between the two (counted 2025 US emissions from Our World in Data, then the midpoint of Rhodium Group's Taking Stock 2026 range to 2040, held level afterwards as our assumption) and runs FaIR for all 40 pairings with the full 841-member ensemble. Published figures it uses are in `data/sources/leadership_sources.json`. Run `python leadership.py --rerun` to repeat the FaIR runs (about 8 minutes); without the flag it reuses saved runs and refreshes the counted figures.
+
+Not built yet: recorded votes by party on climate and energy bills, and the split between what markets are expected to do and what incentives or rules add.
+
 ## Rebuild
 
     pip install fair==2.2.5

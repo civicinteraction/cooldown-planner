@@ -1,0 +1,152 @@
+{
+ "_note": "Published figures used by the US leadership view, saved here so scripts read them instead of anyone typing them into the page. Each was read from the linked page by an automated reader on the 'retrieved' date and still needs a person to check it against the primary source.",
+ "owid": {
+  "who": "Our World in Data, from the Global Carbon Project (CO2) and Jones and colleagues (greenhouse gases, share of warming)",
+  "when": "data to 2025 for CO2, 2024 for other gases; file downloaded 2026-12-13",
+  "kind": "counted",
+  "file": "data/sources/owid/owid-co2-data.csv",
+  "url": "https://github.com/owid/co2-data",
+  "not_settled": "Counts emissions where fuel is burned, not where goods are used. Land-use figures are far less certain than fossil figures."
+ },
+ "us_trajectory": {
+  "low_cut_2040_vs_2025": 0.12,
+  "high_cut_2040_vs_2025": 0.29,
+  "who": "Rhodium Group, Taking Stock 2026",
+  "when": "published 2026-07-29",
+  "kind": "modeled",
+  "model": "Rhodium Group's US energy system model (RHG-NEMS); scenario: policies on the books in mid 2026, low to high emissions cases",
+  "url": "https://rhg.com/research/taking-stock-2026/",
+  "retrieved": "2026-12-13",
+  "not_settled": "Covers all greenhouse gases, net of land; we apply the midpoint to fossil CO2. Says nothing about policy after 2026."
+ },
+ "cat_usa": {
+  "cut_2035_vs_2005_low": 0.24,
+  "cut_2035_vs_2005_high": 0.3,
+  "who": "Climate Action Tracker",
+  "when": "assessment updated 2026-10-13",
+  "kind": "counted and modeled",
+  "model": "Climate Action Tracker current-policy projection for the United States",
+  "url": "https://climateactiontracker.org/countries/usa/2026-10-13/policies-action/",
+  "retrieved": "2026-12-13",
+  "not_settled": "A second, independent projection shown as a cross-check; it excludes land.",
+  "finding": "The United States has given notice that it will leave the UN climate convention and the IPCC. Climate Action Tracker gives February 2027 as the date this takes effect, and rates current US policies as leading to emissions 24 to 30% below 2005 in 2035."
+ },
+ "carbonbrief_cumulative": {
+  "us_gt": 542,
+  "world_gt": 2651,
+  "china_gt": 336,
+  "who": "Carbon Brief",
+  "when": "1850 to 2025, published 2026-01-08",
+  "kind": "counted",
+  "url": "https://www.carbonbrief.org/analysis-worlds-biggest-historic-polluter-the-us-is-pulling-out-of-un-climate-treaty/",
+  "retrieved": "2026-12-13",
+  "not_settled": "Includes land-use change, which is uncertain. A second count beside Our World in Data's."
+ },
+ "iea_2025": {
+  "solar_additions_gw": 600,
+  "solar_cumulative_gw": 2800,
+  "us_renewable_additions_gw": 49,
+  "china_solar_additions_gw": 370,
+  "who": "International Energy Agency, Global Energy Review 2026",
+  "when": "2025 data, published 2026",
+  "kind": "counted",
+  "url": "https://www.iea.org/reports/global-energy-review-2026/technology-solar-pv-and-wind",
+  "retrieved": "2026-12-13",
+  "not_settled": "The US figure is all renewables, so the US solar share is somewhat lower than computed here. Figures are rounded ('around', 'surpassing')."
+ },
+ "solar_learning_rate": {
+  "value": 0.2,
+  "who": "Way and colleagues, Joule 2022",
+  "when": "published 2022",
+  "kind": "modeled",
+  "model": "Wright's law fitted to historical solar module costs: cost falls by about a fifth for each doubling of cumulative production",
+  "url": "https://www.cell.com/joule/fulltext/S2542-4351(22)00410-X",
+  "retrieved": "2026-12-13",
+  "not_settled": "A historical regularity, not a law of nature; whether it holds at today's low prices is debated."
+ },
+ "sparkman_2022": {
+  "actual_low": 66,
+  "actual_high": 80,
+  "perceived_low": 37,
+  "perceived_high": 43,
+  "n": 6119,
+  "items": [
+   [
+    "Carbon tax",
+    67,
+    36.6
+   ],
+   [
+    "Renewable energy on public lands",
+    80,
+    43.4
+   ],
+   [
+    "100% renewable electricity mandate",
+    66,
+    39.5
+   ],
+   [
+    "Green New Deal",
+    66,
+    37.9
+   ]
+  ],
+  "who": "Sparkman, Geiger and Weber, Nature Communications 2022",
+  "when": "survey of 6,119 US adults, April to May 2021",
+  "kind": "counted",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9399177",
+  "retrieved": "2026-12-13",
+  "not_settled": "A 2021 survey; feelings may have moved since. How many people support a policy says nothing about whether the policy is right."
+ },
+ "broockman_skovron_2018": {
+  "n": 3765,
+  "who": "Broockman and Skovron, American Political Science Review 2018",
+  "when": "surveys of 3,765 state legislative politicians, 2012 and 2014",
+  "kind": "counted",
+  "finding": "Politicians of both parties believed their constituents were more conservative than they were, on nine issues.",
+  "url": "https://www.cambridge.org/core/journals/american-political-science-review/article/abs/bias-in-perceptions-of-public-opinion-among-political-elites/2EF080E04D3AAE6AC1C894F52642E706",
+  "retrieved": "2026-12-13",
+  "not_settled": "State-level politicians a decade ago; climate was not one of the nine issues as far as we could read."
+ },
+ "bergan_cole_2015": {
+  "effect_low_points": 11,
+  "effect_high_points": 12,
+  "who": "Bergan and Cole, Political Behavior 2015",
+  "when": "randomized experiment, Michigan legislature, 2011",
+  "kind": "counted",
+  "finding": "Legislators randomly chosen to receive constituents' phone calls were 11 to 12 percentage points more likely to vote for the bill.",
+  "url": "https://link.springer.com/article/10.1007/s11109-014-9277-1",
+  "retrieved": "2026-12-13",
+  "not_settled": "One state, one low-profile bill (school bullying). The authors expect smaller effects on polarizing issues."
+ },
+ "butler_nickerson_2011": {
+  "n_surveyed": 10690,
+  "who": "Butler and Nickerson, Quarterly Journal of Political Science 2011",
+  "when": "randomized experiment, New Mexico legislature, 2008",
+  "kind": "counted",
+  "finding": "Legislators randomly chosen to be sent a poll of their own district voted more in line with their district's opinion.",
+  "url": "https://isps.yale.edu/research/publications/isps11-016",
+  "retrieved": "2026-12-13",
+  "not_settled": "One state, one budget vote. We could not read the size of the effect from the summary page."
+ },
+ "saelen_2020": {
+  "who": "Sælen and colleagues, Environmental Science and Policy 2020",
+  "when": "published 2020",
+  "kind": "modeled",
+  "model": "Agent-based model of countries setting pledges under the Paris Agreement; scenario: US emissions flat for one or two presidential terms",
+  "finding": "In the model, other countries answer a stalled United States with weaker pledges; the authors describe a delay in global cuts of about a decade.",
+  "url": "https://carbonbrief.org/four-more-years-of-donald-trump-could-delay-global-emissions-cuts-by-10-years",
+  "retrieved": "2026-12-13",
+  "not_settled": "The authors call these scenarios, not predictions. Critics note the model leaves out states, cities and domestic politics."
+ },
+ "adb_2024": {
+  "who": "te Kaat, Raabe and Tian, Asian Development Bank working paper 754",
+  "when": "published 2024-11-25",
+  "kind": "counted",
+  "finding": "Sustainable investment funds worldwide received more money after the 2022 US Inflation Reduction Act was announced, most of all in countries better prepared for climate change.",
+  "url": "https://www.adb.org/node/1012146",
+  "retrieved": "2026-12-13",
+  "not_settled": "A working paper; we could not read the size of the effect from the summary page."
+ }
+}
