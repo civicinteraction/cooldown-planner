@@ -50,7 +50,17 @@
     1.37,
     1.6
    ],
-   "warming_c_current_policies": 1.37
+   "warming_c_current_policies": 1.37,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": {
+    "year": 2026,
+    "clean_twh_added": 849,
+    "multiple_of_2025_record": 1.0,
+    "gw": 473,
+    "multiple_of_2025_gw": 0.6,
+    "generation_and_battery_usd_tn": 0.39,
+    "solar_wind_jobs_m": 7.5
+   }
   },
   {
    "year": 2027,
@@ -101,7 +111,17 @@
     1.39,
     1.63
    ],
-   "warming_c_current_policies": 1.39
+   "warming_c_current_policies": 1.39,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": {
+    "year": 2027,
+    "clean_twh_added": 849,
+    "multiple_of_2025_record": 1.0,
+    "gw": 473,
+    "multiple_of_2025_gw": 0.6,
+    "generation_and_battery_usd_tn": 0.39,
+    "solar_wind_jobs_m": 7.5
+   }
   },
   {
    "year": 2028,
@@ -152,7 +172,17 @@
     1.41,
     1.65
    ],
-   "warming_c_current_policies": 1.41
+   "warming_c_current_policies": 1.41,
+   "gw_by_capacity_factor_no_extra_demand": 600,
+   "with_electrification_middle": {
+    "year": 2028,
+    "clean_twh_added": 849,
+    "multiple_of_2025_record": 1.0,
+    "gw": 473,
+    "multiple_of_2025_gw": 0.6,
+    "generation_and_battery_usd_tn": 0.39,
+    "solar_wind_jobs_m": 7.5
+   }
   },
   {
    "year": 2029,
@@ -203,7 +233,17 @@
     1.43,
     1.68
    ],
-   "warming_c_current_policies": 1.43
+   "warming_c_current_policies": 1.43,
+   "gw_by_capacity_factor_no_extra_demand": 877,
+   "with_electrification_middle": {
+    "year": 2029,
+    "clean_twh_added": 2485,
+    "multiple_of_2025_record": 3.0,
+    "gw": 1384,
+    "multiple_of_2025_gw": 1.7,
+    "generation_and_battery_usd_tn": 1.14,
+    "solar_wind_jobs_m": 21.9
+   }
   },
   {
    "year": 2030,
@@ -254,7 +294,17 @@
     1.44,
     1.7
    ],
-   "warming_c_current_policies": 1.44
+   "warming_c_current_policies": 1.44,
+   "gw_by_capacity_factor_no_extra_demand": 1154,
+   "with_electrification_middle": {
+    "year": 2030,
+    "clean_twh_added": 4549,
+    "multiple_of_2025_record": 5.4,
+    "gw": 2535,
+    "multiple_of_2025_gw": 3.1,
+    "generation_and_battery_usd_tn": 2.08,
+    "solar_wind_jobs_m": 40.1
+   }
   },
   {
    "year": 2031,
@@ -305,7 +355,17 @@
     1.46,
     1.74
    ],
-   "warming_c_current_policies": 1.46
+   "warming_c_current_policies": 1.46,
+   "gw_by_capacity_factor_no_extra_demand": 1281,
+   "with_electrification_middle": {
+    "year": 2031,
+    "clean_twh_added": 6238,
+    "multiple_of_2025_record": 7.4,
+    "gw": 3476,
+    "multiple_of_2025_gw": 4.3,
+    "generation_and_battery_usd_tn": 2.86,
+    "solar_wind_jobs_m": 54.9
+   }
   },
   {
    "year": 2032,
@@ -356,7 +416,17 @@
     1.48,
     1.77
    ],
-   "warming_c_current_policies": 1.48
+   "warming_c_current_policies": 1.48,
+   "gw_by_capacity_factor_no_extra_demand": 1281,
+   "with_electrification_middle": {
+    "year": 2032,
+    "clean_twh_added": 7173,
+    "multiple_of_2025_record": 8.5,
+    "gw": 3997,
+    "multiple_of_2025_gw": 4.9,
+    "generation_and_battery_usd_tn": 3.28,
+    "solar_wind_jobs_m": 63.2
+   }
   },
   {
    "year": 2033,
@@ -407,7 +477,17 @@
     1.5,
     1.8
    ],
-   "warming_c_current_policies": 1.5
+   "warming_c_current_policies": 1.5,
+   "gw_by_capacity_factor_no_extra_demand": 1281,
+   "with_electrification_middle": {
+    "year": 2033,
+    "clean_twh_added": 7656,
+    "multiple_of_2025_record": 9.1,
+    "gw": 4266,
+    "multiple_of_2025_gw": 5.2,
+    "generation_and_battery_usd_tn": 3.51,
+    "solar_wind_jobs_m": 67.4
+   }
   },
   {
    "year": 2034,
@@ -458,7 +538,17 @@
     1.52,
     1.83
    ],
-   "warming_c_current_policies": 1.53
+   "warming_c_current_policies": 1.53,
+   "gw_by_capacity_factor_no_extra_demand": 1281,
+   "with_electrification_middle": {
+    "year": 2034,
+    "clean_twh_added": 7999,
+    "multiple_of_2025_record": 9.5,
+    "gw": 4457,
+    "multiple_of_2025_gw": 5.5,
+    "generation_and_battery_usd_tn": 3.66,
+    "solar_wind_jobs_m": 70.5
+   }
   },
   {
    "year": 2035,
@@ -509,7 +599,17 @@
     1.55,
     1.87
    ],
-   "warming_c_current_policies": 1.56
+   "warming_c_current_policies": 1.56,
+   "gw_by_capacity_factor_no_extra_demand": 1281,
+   "with_electrification_middle": {
+    "year": 2035,
+    "clean_twh_added": 8128,
+    "multiple_of_2025_record": 9.7,
+    "gw": 4529,
+    "multiple_of_2025_gw": 5.6,
+    "generation_and_battery_usd_tn": 3.72,
+    "solar_wind_jobs_m": 71.6
+   }
   },
   {
    "year": 2036,
@@ -560,7 +660,17 @@
     1.58,
     1.91
    ],
-   "warming_c_current_policies": 1.58
+   "warming_c_current_policies": 1.58,
+   "gw_by_capacity_factor_no_extra_demand": 1281,
+   "with_electrification_middle": {
+    "year": 2036,
+    "clean_twh_added": 8128,
+    "multiple_of_2025_record": 9.7,
+    "gw": 4529,
+    "multiple_of_2025_gw": 5.6,
+    "generation_and_battery_usd_tn": 3.72,
+    "solar_wind_jobs_m": 71.6
+   }
   },
   {
    "year": 2040,
@@ -611,7 +721,17 @@
     1.64,
     2.03
    ],
-   "warming_c_current_policies": 1.67
+   "warming_c_current_policies": 1.67,
+   "gw_by_capacity_factor_no_extra_demand": 1200,
+   "with_electrification_middle": {
+    "year": 2040,
+    "clean_twh_added": 6869,
+    "multiple_of_2025_record": 8.2,
+    "gw": 3827,
+    "multiple_of_2025_gw": 4.7,
+    "generation_and_battery_usd_tn": 3.15,
+    "solar_wind_jobs_m": 60.5
+   }
   },
   {
    "year": 2045,
@@ -662,7 +782,9 @@
     1.66,
     2.1
    ],
-   "warming_c_current_policies": 1.77
+   "warming_c_current_policies": 1.77,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   },
   {
    "year": 2050,
@@ -713,7 +835,9 @@
     1.67,
     2.16
    ],
-   "warming_c_current_policies": 1.9
+   "warming_c_current_policies": 1.9,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   },
   {
    "year": 2055,
@@ -764,7 +888,9 @@
     1.62,
     2.14
    ],
-   "warming_c_current_policies": 1.98
+   "warming_c_current_policies": 1.98,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   },
   {
    "year": 2060,
@@ -815,7 +941,9 @@
     1.61,
     2.18
    ],
-   "warming_c_current_policies": 2.1
+   "warming_c_current_policies": 2.1,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   },
   {
    "year": 2070,
@@ -866,7 +994,9 @@
     1.55,
     2.18
    ],
-   "warming_c_current_policies": 2.28
+   "warming_c_current_policies": 2.28,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   },
   {
    "year": 2080,
@@ -917,7 +1047,9 @@
     1.5,
     2.15
    ],
-   "warming_c_current_policies": 2.45
+   "warming_c_current_policies": 2.45,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   },
   {
    "year": 2100,
@@ -968,7 +1100,9 @@
     1.44,
     2.18
    ],
-   "warming_c_current_policies": 2.78
+   "warming_c_current_policies": 2.78,
+   "gw_by_capacity_factor_no_extra_demand": 473,
+   "with_electrification_middle": null
   }
  ],
  "milestones": [
@@ -1054,7 +1188,8 @@
    "twh_a_year_added_at_that_rate": 258,
    "that_as_pct_of_the_paths_peak_yearly_need": 11,
    "under_construction_gw": 82,
-   "under_construction_twh_when_running": 601
+   "under_construction_twh_when_running": 601,
+   "tripling_rate_as_pct_of_peak_need_with_electrification_middle": 3
   },
   "geothermal": {
    "iea_potential_twh_2050": 6000,
@@ -1088,5 +1223,634 @@
   "demand_growth_twh_2025": 849,
   "solar_plus_wind_gw_added_2025": 814,
   "solar_plus_wind_jobs_2024": 9200000.0
+ },
+ "fuller_estimate": {
+  "basis": {
+   "twh_per_gw_of_2025_mix": 1.79,
+   "usd_per_kw_of_2025_mix": 763,
+   "battery_gwh_per_gw": 0.31,
+   "jobs_per_gw_built": 15808,
+   "fossil_use_down_95pct_by": 2044,
+   "method": "Clean electricity needed each year = fossil power replaced that year + the electricity that newly electrified vehicles, heat and industry need. The second part spreads the gap between 2025 world electricity and the ETC's modeled demand for a fully electrified economy (low, middle, high) over the years in proportion to how much fossil equipment the path replaces. Gigawatts use IRENA's counted 2024 capacity factors and 2025's solar-to-wind mix. Generation and battery cost use IRENA's counted 2024 costs held flat. Jobs use 2024 solar and wind jobs per gigawatt added."
+  },
+  "cases": {
+   "low": {
+    "electricity_demand_when_done_twh": 90000,
+    "that_vs_2025": 2.8,
+    "schedule": [
+     {
+      "year": 2026,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2027,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2028,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2029,
+      "clean_twh_added": 2035,
+      "multiple_of_2025_record": 2.4,
+      "gw": 1134,
+      "multiple_of_2025_gw": 1.4,
+      "generation_and_battery_usd_tn": 0.93,
+      "solar_wind_jobs_m": 17.9
+     },
+     {
+      "year": 2030,
+      "clean_twh_added": 3699,
+      "multiple_of_2025_record": 4.4,
+      "gw": 2061,
+      "multiple_of_2025_gw": 2.5,
+      "generation_and_battery_usd_tn": 1.69,
+      "solar_wind_jobs_m": 32.6
+     },
+     {
+      "year": 2031,
+      "clean_twh_added": 5014,
+      "multiple_of_2025_record": 6.0,
+      "gw": 2794,
+      "multiple_of_2025_gw": 3.4,
+      "generation_and_battery_usd_tn": 2.3,
+      "solar_wind_jobs_m": 44.2
+     },
+     {
+      "year": 2032,
+      "clean_twh_added": 5710,
+      "multiple_of_2025_record": 6.8,
+      "gw": 3182,
+      "multiple_of_2025_gw": 3.9,
+      "generation_and_battery_usd_tn": 2.61,
+      "solar_wind_jobs_m": 50.3
+     },
+     {
+      "year": 2033,
+      "clean_twh_added": 6070,
+      "multiple_of_2025_record": 7.2,
+      "gw": 3382,
+      "multiple_of_2025_gw": 4.2,
+      "generation_and_battery_usd_tn": 2.78,
+      "solar_wind_jobs_m": 53.5
+     },
+     {
+      "year": 2034,
+      "clean_twh_added": 6325,
+      "multiple_of_2025_record": 7.5,
+      "gw": 3524,
+      "multiple_of_2025_gw": 4.3,
+      "generation_and_battery_usd_tn": 2.9,
+      "solar_wind_jobs_m": 55.7
+     },
+     {
+      "year": 2035,
+      "clean_twh_added": 6421,
+      "multiple_of_2025_record": 7.6,
+      "gw": 3578,
+      "multiple_of_2025_gw": 4.4,
+      "generation_and_battery_usd_tn": 2.94,
+      "solar_wind_jobs_m": 56.6
+     },
+     {
+      "year": 2036,
+      "clean_twh_added": 6421,
+      "multiple_of_2025_record": 7.6,
+      "gw": 3578,
+      "multiple_of_2025_gw": 4.4,
+      "generation_and_battery_usd_tn": 2.94,
+      "solar_wind_jobs_m": 56.6
+     },
+     {
+      "year": 2037,
+      "clean_twh_added": 6421,
+      "multiple_of_2025_record": 7.6,
+      "gw": 3578,
+      "multiple_of_2025_gw": 4.4,
+      "generation_and_battery_usd_tn": 2.94,
+      "solar_wind_jobs_m": 56.6
+     },
+     {
+      "year": 2038,
+      "clean_twh_added": 6421,
+      "multiple_of_2025_record": 7.6,
+      "gw": 3578,
+      "multiple_of_2025_gw": 4.4,
+      "generation_and_battery_usd_tn": 2.94,
+      "solar_wind_jobs_m": 56.6
+     },
+     {
+      "year": 2039,
+      "clean_twh_added": 6421,
+      "multiple_of_2025_record": 7.6,
+      "gw": 3578,
+      "multiple_of_2025_gw": 4.4,
+      "generation_and_battery_usd_tn": 2.94,
+      "solar_wind_jobs_m": 56.6
+     },
+     {
+      "year": 2040,
+      "clean_twh_added": 5447,
+      "multiple_of_2025_record": 6.5,
+      "gw": 3035,
+      "multiple_of_2025_gw": 3.7,
+      "generation_and_battery_usd_tn": 2.49,
+      "solar_wind_jobs_m": 48.0
+     },
+     {
+      "year": 2041,
+      "clean_twh_added": 2248,
+      "multiple_of_2025_record": 2.7,
+      "gw": 1253,
+      "multiple_of_2025_gw": 1.5,
+      "generation_and_battery_usd_tn": 1.03,
+      "solar_wind_jobs_m": 19.8
+     },
+     {
+      "year": 2042,
+      "clean_twh_added": 2248,
+      "multiple_of_2025_record": 2.7,
+      "gw": 1253,
+      "multiple_of_2025_gw": 1.5,
+      "generation_and_battery_usd_tn": 1.03,
+      "solar_wind_jobs_m": 19.8
+     },
+     {
+      "year": 2043,
+      "clean_twh_added": 2248,
+      "multiple_of_2025_record": 2.7,
+      "gw": 1253,
+      "multiple_of_2025_gw": 1.5,
+      "generation_and_battery_usd_tn": 1.03,
+      "solar_wind_jobs_m": 19.8
+     },
+     {
+      "year": 2044,
+      "clean_twh_added": 1022,
+      "multiple_of_2025_record": 1.2,
+      "gw": 569,
+      "multiple_of_2025_gw": 0.7,
+      "generation_and_battery_usd_tn": 0.47,
+      "solar_wind_jobs_m": 9.0
+     }
+    ],
+    "peak": {
+     "year": 2035,
+     "clean_twh_added": 6421,
+     "multiple_of_2025_record": 7.6,
+     "gw": 3578,
+     "multiple_of_2025_gw": 4.4,
+     "generation_and_battery_usd_tn": 2.94,
+     "solar_wind_jobs_m": 56.6
+    },
+    "total_gw_2026_to_done": 42749,
+    "generation_and_battery_usd_tn_total": 35.1,
+    "etc_power_system_total_spread_over_build_years_usd_tn_a_year": 3.9
+   },
+   "middle": {
+    "electricity_demand_when_done_twh": 110000,
+    "that_vs_2025": 3.5,
+    "schedule": [
+     {
+      "year": 2026,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2027,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2028,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2029,
+      "clean_twh_added": 2485,
+      "multiple_of_2025_record": 3.0,
+      "gw": 1384,
+      "multiple_of_2025_gw": 1.7,
+      "generation_and_battery_usd_tn": 1.14,
+      "solar_wind_jobs_m": 21.9
+     },
+     {
+      "year": 2030,
+      "clean_twh_added": 4549,
+      "multiple_of_2025_record": 5.4,
+      "gw": 2535,
+      "multiple_of_2025_gw": 3.1,
+      "generation_and_battery_usd_tn": 2.08,
+      "solar_wind_jobs_m": 40.1
+     },
+     {
+      "year": 2031,
+      "clean_twh_added": 6238,
+      "multiple_of_2025_record": 7.4,
+      "gw": 3476,
+      "multiple_of_2025_gw": 4.3,
+      "generation_and_battery_usd_tn": 2.86,
+      "solar_wind_jobs_m": 54.9
+     },
+     {
+      "year": 2032,
+      "clean_twh_added": 7173,
+      "multiple_of_2025_record": 8.5,
+      "gw": 3997,
+      "multiple_of_2025_gw": 4.9,
+      "generation_and_battery_usd_tn": 3.28,
+      "solar_wind_jobs_m": 63.2
+     },
+     {
+      "year": 2033,
+      "clean_twh_added": 7656,
+      "multiple_of_2025_record": 9.1,
+      "gw": 4266,
+      "multiple_of_2025_gw": 5.2,
+      "generation_and_battery_usd_tn": 3.51,
+      "solar_wind_jobs_m": 67.4
+     },
+     {
+      "year": 2034,
+      "clean_twh_added": 7999,
+      "multiple_of_2025_record": 9.5,
+      "gw": 4457,
+      "multiple_of_2025_gw": 5.5,
+      "generation_and_battery_usd_tn": 3.66,
+      "solar_wind_jobs_m": 70.5
+     },
+     {
+      "year": 2035,
+      "clean_twh_added": 8128,
+      "multiple_of_2025_record": 9.7,
+      "gw": 4529,
+      "multiple_of_2025_gw": 5.6,
+      "generation_and_battery_usd_tn": 3.72,
+      "solar_wind_jobs_m": 71.6
+     },
+     {
+      "year": 2036,
+      "clean_twh_added": 8128,
+      "multiple_of_2025_record": 9.7,
+      "gw": 4529,
+      "multiple_of_2025_gw": 5.6,
+      "generation_and_battery_usd_tn": 3.72,
+      "solar_wind_jobs_m": 71.6
+     },
+     {
+      "year": 2037,
+      "clean_twh_added": 8128,
+      "multiple_of_2025_record": 9.7,
+      "gw": 4529,
+      "multiple_of_2025_gw": 5.6,
+      "generation_and_battery_usd_tn": 3.72,
+      "solar_wind_jobs_m": 71.6
+     },
+     {
+      "year": 2038,
+      "clean_twh_added": 8128,
+      "multiple_of_2025_record": 9.7,
+      "gw": 4529,
+      "multiple_of_2025_gw": 5.6,
+      "generation_and_battery_usd_tn": 3.72,
+      "solar_wind_jobs_m": 71.6
+     },
+     {
+      "year": 2039,
+      "clean_twh_added": 8128,
+      "multiple_of_2025_record": 9.7,
+      "gw": 4529,
+      "multiple_of_2025_gw": 5.6,
+      "generation_and_battery_usd_tn": 3.72,
+      "solar_wind_jobs_m": 71.6
+     },
+     {
+      "year": 2040,
+      "clean_twh_added": 6869,
+      "multiple_of_2025_record": 8.2,
+      "gw": 3827,
+      "multiple_of_2025_gw": 4.7,
+      "generation_and_battery_usd_tn": 3.15,
+      "solar_wind_jobs_m": 60.5
+     },
+     {
+      "year": 2041,
+      "clean_twh_added": 3020,
+      "multiple_of_2025_record": 3.6,
+      "gw": 1683,
+      "multiple_of_2025_gw": 2.1,
+      "generation_and_battery_usd_tn": 1.38,
+      "solar_wind_jobs_m": 26.6
+     },
+     {
+      "year": 2042,
+      "clean_twh_added": 3020,
+      "multiple_of_2025_record": 3.6,
+      "gw": 1683,
+      "multiple_of_2025_gw": 2.1,
+      "generation_and_battery_usd_tn": 1.38,
+      "solar_wind_jobs_m": 26.6
+     },
+     {
+      "year": 2043,
+      "clean_twh_added": 3020,
+      "multiple_of_2025_record": 3.6,
+      "gw": 1683,
+      "multiple_of_2025_gw": 2.1,
+      "generation_and_battery_usd_tn": 1.38,
+      "solar_wind_jobs_m": 26.6
+     },
+     {
+      "year": 2044,
+      "clean_twh_added": 1373,
+      "multiple_of_2025_record": 1.6,
+      "gw": 765,
+      "multiple_of_2025_gw": 0.9,
+      "generation_and_battery_usd_tn": 0.63,
+      "solar_wind_jobs_m": 12.1
+     }
+    ],
+    "peak": {
+     "year": 2035,
+     "clean_twh_added": 8128,
+     "multiple_of_2025_record": 9.7,
+     "gw": 4529,
+     "multiple_of_2025_gw": 5.6,
+     "generation_and_battery_usd_tn": 3.72,
+     "solar_wind_jobs_m": 71.6
+    },
+    "total_gw_2026_to_done": 53820,
+    "generation_and_battery_usd_tn_total": 44.2,
+    "etc_power_system_total_spread_over_build_years_usd_tn_a_year": 4.7
+   },
+   "high": {
+    "electricity_demand_when_done_twh": 130000,
+    "that_vs_2025": 4.1,
+    "schedule": [
+     {
+      "year": 2026,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2027,
+      "clean_twh_added": 849,
+      "multiple_of_2025_record": 1.0,
+      "gw": 473,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.39,
+      "solar_wind_jobs_m": 7.5
+     },
+     {
+      "year": 2028,
+      "clean_twh_added": 867,
+      "multiple_of_2025_record": 1.0,
+      "gw": 483,
+      "multiple_of_2025_gw": 0.6,
+      "generation_and_battery_usd_tn": 0.4,
+      "solar_wind_jobs_m": 7.6
+     },
+     {
+      "year": 2029,
+      "clean_twh_added": 2934,
+      "multiple_of_2025_record": 3.5,
+      "gw": 1635,
+      "multiple_of_2025_gw": 2.0,
+      "generation_and_battery_usd_tn": 1.34,
+      "solar_wind_jobs_m": 25.8
+     },
+     {
+      "year": 2030,
+      "clean_twh_added": 5400,
+      "multiple_of_2025_record": 6.4,
+      "gw": 3009,
+      "multiple_of_2025_gw": 3.7,
+      "generation_and_battery_usd_tn": 2.47,
+      "solar_wind_jobs_m": 47.6
+     },
+     {
+      "year": 2031,
+      "clean_twh_added": 7461,
+      "multiple_of_2025_record": 8.9,
+      "gw": 4157,
+      "multiple_of_2025_gw": 5.1,
+      "generation_and_battery_usd_tn": 3.42,
+      "solar_wind_jobs_m": 65.7
+     },
+     {
+      "year": 2032,
+      "clean_twh_added": 8635,
+      "multiple_of_2025_record": 10.3,
+      "gw": 4812,
+      "multiple_of_2025_gw": 5.9,
+      "generation_and_battery_usd_tn": 3.95,
+      "solar_wind_jobs_m": 76.1
+     },
+     {
+      "year": 2033,
+      "clean_twh_added": 9243,
+      "multiple_of_2025_record": 11.0,
+      "gw": 5150,
+      "multiple_of_2025_gw": 6.3,
+      "generation_and_battery_usd_tn": 4.23,
+      "solar_wind_jobs_m": 81.4
+     },
+     {
+      "year": 2034,
+      "clean_twh_added": 9672,
+      "multiple_of_2025_record": 11.5,
+      "gw": 5389,
+      "multiple_of_2025_gw": 6.6,
+      "generation_and_battery_usd_tn": 4.43,
+      "solar_wind_jobs_m": 85.2
+     },
+     {
+      "year": 2035,
+      "clean_twh_added": 9835,
+      "multiple_of_2025_record": 11.7,
+      "gw": 5480,
+      "multiple_of_2025_gw": 6.7,
+      "generation_and_battery_usd_tn": 4.5,
+      "solar_wind_jobs_m": 86.6
+     },
+     {
+      "year": 2036,
+      "clean_twh_added": 9835,
+      "multiple_of_2025_record": 11.7,
+      "gw": 5480,
+      "multiple_of_2025_gw": 6.7,
+      "generation_and_battery_usd_tn": 4.5,
+      "solar_wind_jobs_m": 86.6
+     },
+     {
+      "year": 2037,
+      "clean_twh_added": 9835,
+      "multiple_of_2025_record": 11.7,
+      "gw": 5480,
+      "multiple_of_2025_gw": 6.7,
+      "generation_and_battery_usd_tn": 4.5,
+      "solar_wind_jobs_m": 86.6
+     },
+     {
+      "year": 2038,
+      "clean_twh_added": 9835,
+      "multiple_of_2025_record": 11.7,
+      "gw": 5480,
+      "multiple_of_2025_gw": 6.7,
+      "generation_and_battery_usd_tn": 4.5,
+      "solar_wind_jobs_m": 86.6
+     },
+     {
+      "year": 2039,
+      "clean_twh_added": 9835,
+      "multiple_of_2025_record": 11.7,
+      "gw": 5480,
+      "multiple_of_2025_gw": 6.7,
+      "generation_and_battery_usd_tn": 4.5,
+      "solar_wind_jobs_m": 86.6
+     },
+     {
+      "year": 2040,
+      "clean_twh_added": 8291,
+      "multiple_of_2025_record": 9.9,
+      "gw": 4620,
+      "multiple_of_2025_gw": 5.7,
+      "generation_and_battery_usd_tn": 3.8,
+      "solar_wind_jobs_m": 73.0
+     },
+     {
+      "year": 2041,
+      "clean_twh_added": 3792,
+      "multiple_of_2025_record": 4.5,
+      "gw": 2113,
+      "multiple_of_2025_gw": 2.6,
+      "generation_and_battery_usd_tn": 1.74,
+      "solar_wind_jobs_m": 33.4
+     },
+     {
+      "year": 2042,
+      "clean_twh_added": 3792,
+      "multiple_of_2025_record": 4.5,
+      "gw": 2113,
+      "multiple_of_2025_gw": 2.6,
+      "generation_and_battery_usd_tn": 1.74,
+      "solar_wind_jobs_m": 33.4
+     },
+     {
+      "year": 2043,
+      "clean_twh_added": 3792,
+      "multiple_of_2025_record": 4.5,
+      "gw": 2113,
+      "multiple_of_2025_gw": 2.6,
+      "generation_and_battery_usd_tn": 1.74,
+      "solar_wind_jobs_m": 33.4
+     },
+     {
+      "year": 2044,
+      "clean_twh_added": 1724,
+      "multiple_of_2025_record": 2.0,
+      "gw": 960,
+      "multiple_of_2025_gw": 1.2,
+      "generation_and_battery_usd_tn": 0.79,
+      "solar_wind_jobs_m": 15.2
+     }
+    ],
+    "peak": {
+     "year": 2035,
+     "clean_twh_added": 9835,
+     "multiple_of_2025_record": 11.7,
+     "gw": 5480,
+     "multiple_of_2025_gw": 6.7,
+     "generation_and_battery_usd_tn": 4.5,
+     "solar_wind_jobs_m": 86.6
+    },
+    "total_gw_2026_to_done": 64901,
+    "generation_and_battery_usd_tn_total": 53.3,
+    "etc_power_system_total_spread_over_build_years_usd_tn_a_year": 5.6
+   }
+  },
+  "no_extra_demand": {
+   "peak_twh": 2299,
+   "peak_gw": 1281,
+   "peak_jobs_m": 20.2
+  },
+  "published_for_comparison": {
+   "etc_wind_plus_solar_gw_a_year_2040s": [
+    2100,
+    2800
+   ],
+   "etc_power_system_usd_tn_a_year": 2,
+   "iea_grid_usd_bn_today_and_2030": [
+    300,
+    600
+   ],
+   "iea_energy_jobs_2024_m": 76,
+   "iea_net_zero_extra_jobs_2035_m": 15,
+   "clean_investment_2026_usd_tn": 2.2,
+   "iea_net_zero_need_usd_tn": 4.5,
+   "gw_added_2025": 814
+  },
+  "cases_peak_summary": {
+   "low": {
+    "year": 2035,
+    "clean_twh_added": 6421,
+    "multiple_of_2025_record": 7.6,
+    "gw": 3578,
+    "multiple_of_2025_gw": 4.4,
+    "generation_and_battery_usd_tn": 2.94,
+    "solar_wind_jobs_m": 56.6
+   },
+   "middle": {
+    "year": 2035,
+    "clean_twh_added": 8128,
+    "multiple_of_2025_record": 9.7,
+    "gw": 4529,
+    "multiple_of_2025_gw": 5.6,
+    "generation_and_battery_usd_tn": 3.72,
+    "solar_wind_jobs_m": 71.6
+   },
+   "high": {
+    "year": 2035,
+    "clean_twh_added": 9835,
+    "multiple_of_2025_record": 11.7,
+    "gw": 5480,
+    "multiple_of_2025_gw": 6.7,
+    "generation_and_battery_usd_tn": 4.5,
+    "solar_wind_jobs_m": 86.6
+   }
+  }
  }
 }

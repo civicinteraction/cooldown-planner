@@ -117,3 +117,54 @@ with open(os.path.join(out, "schedule.csv"), "w", newline="") as f:
 print(open(os.path.join(out, "schedule.csv")).read())
 print(json.dumps(ms)); print(json.dumps(tech)); print(json.dumps(mirrors))
 for r in rows: print(r["year"], r["clean_share_of_new_sales_pct"], r["fossil_equipment_replaced_this_year_pct_of_2025"], r["methane_vs_current_policies_pct"], r["land_co2_gt"], r["removal_bill_usd_bn"]["central"], r["rough_solar_wind_jobs_m_if_jobs_follow_build"], r["warming_c_central_removal"], r["warming_c_current_policies"], r["fossil_co2_current_policies_gt"])
+
+# === Fuller estimate: electrification demand, gigawatts from capacity factors, investment, jobs ===
+ir, etc, grid, emp = S["irena_costs_2024"], S["etc_power_2021"], S["iea_grids_2023"], S["iea_employment_2025"]
+sol_gw, wind_gw, batt_gwh = em["solar_added_gw_dc"], em["wind_added_gw"], em["battery_added_gwh"]
+mix = sol_gw + wind_gw
+twh_per_gw = 8.76 * (sol_gw * ir["solar"]["capacity_factor"] + wind_gw * ir["onshore_wind"]["capacity_factor"]) / mix
+usd_per_kw = (sol_gw * ir["solar"]["usd_per_kw"] + wind_gw * ir["onshore_wind"]["usd_per_kw"]) / mix
+batt_per_gw = batt_gwh / mix                                   # GWh of batteries per GW, as built in 2025
+jobs_per_gw = jobs_sw / ir["renewables_added_gw_2024"]         # 2024 solar and wind jobs per GW of renewables added that year
+w_e, w_i = sh["electrify"] / (sh["electrify"] + sh["industry"]), sh["industry"] / (sh["electrify"] + sh["industry"])
+done = int(Y[np.where(info["fossil_remaining"] <= 0.0501)[0][0]])
+full = {"basis": {"twh_per_gw_of_2025_mix": r2(twh_per_gw), "usd_per_kw_of_2025_mix": r0(usd_per_kw), "battery_gwh_per_gw": r2(batt_per_gw), "jobs_per_gw_built": r0(jobs_per_gw),
+                  "fossil_use_down_95pct_by": done,
+                  "method": "Clean electricity needed each year = fossil power replaced that year + the electricity that newly electrified vehicles, heat and industry need. The second part spreads the gap between 2025 world electricity and the ETC's modeled demand for a fully electrified economy (low, middle, high) over the years in proportion to how much fossil equipment the path replaces. Gigawatts use IRENA's counted 2024 capacity factors and 2025's solar-to-wind mix. Generation and battery cost use IRENA's counted 2024 costs held flat. Jobs use 2024 solar and wind jobs per gigawatt added."},
+        "cases": {}}
+for name, target in zip(("low", "middle", "high"), etc["demand_2050_twh"]):
+    gap = target - world_twh; sched = []; cum_gw = 0; cum_usd = 0
+    for y in range(2026, done + 1):
+        i = yr(y); j = i - 1
+        prog = w_e * (sec["electrify"][j] - sec["electrify"][i]) + w_i * (sec["industry"][j] - sec["industry"][i])
+        twh = max(demand_growth, (sec["power"][j] - sec["power"][i]) * fossil_twh + gap * prog / (1 - (1 - P["max_sector_cut"])))   # never below 2025's counted demand growth
+        gw = twh / twh_per_gw; usd = gw * usd_per_kw * 1e6 + gw * batt_per_gw * 1e6 * ir["battery_usd_per_kwh"]
+        cum_gw += gw; cum_usd += usd
+        sched.append({"year": y, "clean_twh_added": r0(twh), "multiple_of_2025_record": r1(twh / sw_growth), "gw": r0(gw), "multiple_of_2025_gw": r1(gw / mix),
+                      "generation_and_battery_usd_tn": r2(usd / 1e12), "solar_wind_jobs_m": r1(gw * jobs_per_gw / 1e6)})
+    pk = max(sched, key=lambda r: r["gw"])
+    full["cases"][name] = {"electricity_demand_when_done_twh": target, "that_vs_2025": r1(target / world_twh), "schedule": sched, "peak": pk,
+                           "total_gw_2026_to_done": r0(cum_gw), "generation_and_battery_usd_tn_total": r1(cum_usd / 1e12),
+                           "etc_power_system_total_spread_over_build_years_usd_tn_a_year": r1(etc["power_system_investment_usd_tn_30_years"] * target / etc["demand_2050_twh"][1] / (done - 2027))}
+base_pk = max(rows, key=lambda r: r["clean_electricity_added_twh"])
+full["no_extra_demand"] = {"peak_twh": base_pk["clean_electricity_added_twh"], "peak_gw": r0(base_pk["clean_electricity_added_twh"] / twh_per_gw),
+                           "peak_jobs_m": r1(base_pk["clean_electricity_added_twh"] / twh_per_gw * jobs_per_gw / 1e6)}
+full["published_for_comparison"] = {"etc_wind_plus_solar_gw_a_year_2040s": [etc["wind_gw_per_year_2040s"][0] + etc["solar_gw_per_year_2040s"][0], etc["wind_gw_per_year_2040s"][1] + etc["solar_gw_per_year_2040s"][1]],
+                                    "etc_power_system_usd_tn_a_year": etc["power_system_investment_usd_tn_per_year"], "iea_grid_usd_bn_today_and_2030": [grid["investment_today_usd_bn"], grid["investment_needed_2030_usd_bn"]],
+                                    "iea_energy_jobs_2024_m": emp["energy_jobs_2024_m"], "iea_net_zero_extra_jobs_2035_m": emp["net_zero_extra_jobs_by_2035_m"], "clean_investment_2026_usd_tn": PS["iea_wei_2026"]["clean_investment_2026_usd"] / 1e12,
+                                    "iea_net_zero_need_usd_tn": PS["iea_nze_2023"]["clean_investment_needed_usd_per_year"] / 1e12, "gw_added_2025": mix}
+res["fuller_estimate"] = full
+tech["nuclear"]["tripling_rate_as_pct_of_peak_need_with_electrification_middle"] = r0(100 * tech["nuclear"]["twh_a_year_added_at_that_rate"] / full["cases"]["middle"]["peak"]["clean_twh_added"])
+full["cases_peak_summary"] = {k: c["peak"] for k, c in full["cases"].items()}
+for r in rows:
+    r["gw_by_capacity_factor_no_extra_demand"] = r0(r["clean_electricity_added_twh"] / twh_per_gw)
+    m = [x for x in full["cases"]["middle"]["schedule"] if x["year"] == r["year"]]
+    r["with_electrification_middle"] = m[0] if m else None
+json.dump(res, open(os.path.join(out, "results.json"), "w"), indent=1, ensure_ascii=False)
+print("=====FULL"); print(json.dumps(full["basis"])); print(json.dumps(full["no_extra_demand"])); print(json.dumps(full["published_for_comparison"]))
+for k, c in full["cases"].items(): print(k, {x: c[x] for x in c if x != "schedule"})
+print("| Year | New sales clean | Fossil CO2 | TWh | x | GW | invest | jobs | removal | warming |")
+for r in rows:
+    m = r["with_electrification_middle"]; cs = r["clean_share_of_new_sales_pct"]; rg = r["removal_gt"]
+    if m: print("| %d | %d / %d / %d %% | %.1f | %s | %.1f | %s | $%.1f tn | %d | %s / %s / %s | %.2f |" % (r["year"], cs["power"], cs["electrify"], cs["industry"], r["fossil_co2_gt"], format(m["clean_twh_added"], ","), m["multiple_of_2025_record"], format(m["gw"], ","), m["generation_and_battery_usd_tn"], round(m["solar_wind_jobs_m"]), rg["dac_fails"], rg["central"], rg["high"], r["warming_c_central_removal"][1]))
+    else: print("| %d | all 100 %% | %.1f | n/a | | | | | %s / %s / %s | %.2f |" % (r["year"], r["fossil_co2_gt"], rg["dac_fails"], rg["central"], rg["high"], r["warming_c_central_removal"][1]))

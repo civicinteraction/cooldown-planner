@@ -1,59 +1,391 @@
 {
  "_note": "Published figures used by scripts/buildout.py and the technology and comparable-plans sections of the write-up, read from the linked pages on the retrieved date by an automated reader. Each needs a person to check it against the primary source.",
- "nuclear_wna_2025": {"who": "World Nuclear Association, World Nuclear Outlook Report, as reported by World Nuclear News", "when": "2026 (2025 data)", "kind": "counted (2025) and modeled (2050)",
-  "url": "https://world-nuclear-news.org/articles/fresh-record-set-for-nuclear-generation-in-2025", "retrieved": "2026-12-14",
-  "generation_twh_2025": 2702, "capacity_factor_2025": 0.837, "operating_gw": 423, "under_construction_gw": 82, "construction_starts_2025": 11, "capacity_2050_if_all_national_targets_met_gw": 1457},
- "nuclear_iea_2025": {"who": "International Energy Agency, The Path to a New Era for Nuclear Energy", "when": "January 2025", "kind": "counted (fleet) and modeled (scenarios)",
-  "url": "https://www.iea.org/reports/the-path-to-a-new-era-for-nuclear-energy/executive-summary", "retrieved": "2026-12-14",
-  "reactors_under_construction": 63, "under_construction_gw": 70, "share_of_construction_in_china": 0.5, "investment_usd_bn": 60, "investment_rapid_growth_2030_usd_bn": 120,
-  "smr_gw_2050_today_policies": 40, "smr_gw_2050_rapid": 120, "first_commercial_smr": 2030, "breakeven_years_large_reactor": [20, 30], "russia_share_of_enrichment": 0.4, "tripling_pledge_year": 2050},
- "geothermal_iea_2024": {"who": "International Energy Agency, The Future of Geothermal Energy", "when": "December 2024", "kind": "modeled",
-  "url": "https://www.iea.org/reports/the-future-of-geothermal-energy/executive-summary", "retrieved": "2026-12-14",
-  "potential_gw_2050": 800, "potential_twh": 6000, "share_of_demand_growth_to_2050": 0.15, "cost_usd_mwh_2035": 50, "cost_fall_by_2035": 0.8, "jobs_today": 145000, "oil_gas_skill_overlap": 0.8},
- "ldes_woodmac_2026": {"who": "Wood Mackenzie, as reported by Utility Dive", "when": "March 2026 (2025 data)", "kind": "counted",
-  "url": "https://www.utilitydive.com/news/long-duration-energy-storage-deployments-rose-49-in-2025-woodmac/814336/", "retrieved": "2026-12-14",
-  "deployed_gwh_2025": 15, "growth_2025": 0.49, "china_share_cumulative": 0.93, "share_of_all_storage": 0.06, "funding_change_2025": -0.3},
- "iron_air_2026": {"who": "MIT Technology Review, on Form Energy", "when": "October 2026", "kind": "counted (company-reported)",
-  "url": "https://www.technologyreview.com/2026/10/06/1145020/2026-climate-tech-companies-to-watch-form-energy-iron-batteries/", "retrieved": "2026-12-14",
-  "duration_hours": 100, "factory_gwh_per_year": 2, "first_project_mwh": 150, "first_project_year": 2027, "agreements_gwh": 80, "cost_goal_usd_kwh": 20},
- "green_steel_leadit_2026": {"who": "Leadership Group for Industry Transition, Green Steel Tracker (Stockholm Environment Institute)", "when": "February 2026", "kind": "counted",
-  "url": "https://www.industrytransition.org/analysis/slowing-momentum-and-persistent-barriers-set-up-a-critical-year-for-green-steel-in-2026/", "retrieved": "2026-12-14",
-  "operating_green_steel_t": 60000, "operating_green_iron_t": 270000, "planned_green_steel_mt": 28, "planned_green_iron_mt": 18, "world_steel_mt": 1800, "new_announcements_2021": 15, "new_announcements_2025": 2},
- "steel_gem_2026": {"who": "Global Energy Monitor, Pedal to the Metal 2026", "when": "May 2026", "kind": "counted",
-  "url": "https://globalenergymonitor.org/research/pedal-metal-2026", "retrieved": "2026-12-14",
-  "eaf_share_operating": 0.34, "eaf_share_developing": 0.5, "blast_furnace_developing_mtpa": 319, "steel_share_of_global_co2": 0.11, "green_h2_share_of_operating_dri": 0.02},
- "cement_brevik_2025": {"who": "Heidelberg Materials press release", "when": "June 2025", "kind": "counted (company-reported)",
-  "url": "https://www.heidelbergmaterials.com/en/pr-2025-06-18", "retrieved": "2026-12-14", "captured_t_per_year": 400000, "share_of_plant_emissions": 0.5},
- "fusion_cfs_2026": {"who": "American Nuclear Society Nuclear Newswire, on Commonwealth Fusion Systems", "when": "February 2026", "kind": "counted (company plan)",
-  "url": "https://www.ans.org/news/2026-02-27/article-7708/from-sparc-to-arc-cfs-prepares-for-a-firstofakind-fusion-plant/", "retrieved": "2026-12-14", "first_plant_mwe": 400, "first_plant_when": "early 2030s"},
- "iea_nze_2023_milestones": {"who": "International Energy Agency, Net Zero Roadmap 2023 update", "when": "2023", "kind": "modeled",
-  "url": "https://www.iea.org/reports/net-zero-roadmap-a-global-pathway-to-keep-the-15-0c-goal-in-reach/executive-summary", "retrieved": "2026-12-14",
-  "renewable_capacity_2030_gw": 11000, "ev_share_of_car_sales_2030": 0.667, "grid_km_per_year": 2000000, "energy_methane_cut_2030": 0.75, "share_of_2050_cuts_from_tech_not_on_market": 0.35, "energy_co2_cut_2030": 0.35},
- "princeton_nza_2020": {"who": "Princeton University, Net-Zero America", "when": "December 2020", "kind": "modeled",
-  "url": "https://www.princeton.edu/news/2020/12/15/big-affordable-effort-needed-america-reach-net-zero-emissions-2050-princeton-study", "retrieved": "2026-12-14",
-  "pathways": 5, "transmission_growth_2030": 0.6, "jobs_2020s": [500000, 1000000], "deaths_avoided_by_midcentury": 100000, "extra_spending_2020s_usd_bn": 300, "funders_named_on_page": "BP and ExxonMobil"},
- "jacobson_2022": {"who": "Jacobson and colleagues, Energy & Environmental Science 2022", "when": "2022", "kind": "modeled",
-  "url": "https://pubs.rsc.org/doi/d2ee00722c", "retrieved": "2026-12-14",
-  "countries": 145, "upfront_usd_tn": 61.5, "payback_years_energy_savings": 5.5, "private_energy_cost_usd_tn": [17.8, 6.6], "net_jobs_m": 28.4, "end_use_energy_cut": 0.564, "target": "80% by 2030, 100% by 2035 to 2050"},
- "ipcc_ar6_overshoot": {"who": "IPCC AR6 Working Group III, scenario categories C1 and C2, as tabulated by Carbon Brief", "when": "2022", "kind": "modeled",
-  "url": "https://www.carbonbrief.org/analysis-what-the-new-ipcc-report-says-about-how-to-limit-warming-to-1-5c-or-2c/", "retrieved": "2026-12-14",
-  "C1": {"scenarios": 97, "peak": [1.4, 1.6, 1.6], "t2100": [1.1, 1.3, 1.5], "net_negative_gt": [20, 220, 660]},
-  "C2": {"scenarios": 133, "peak": [1.5, 1.7, 1.8], "t2100": [1.2, 1.4, 1.5], "net_negative_gt": [60, 360, 680]},
-  "note": "The table does not print units for net-negative emissions; taken as GtCO2, which a person should confirm."},
- "schleussner_2024": {"who": "Schleussner and colleagues, Nature 2024, Overconfidence in climate overshoot (press summary)", "when": "2024", "kind": "modeled",
-  "url": "https://www.eurekalert.org/news-releases/1060725", "paper_url": "https://link.springer.com/10.1038/s41586-024-08020-9", "retrieved": "2026-12-14", "sea_level_cm_lower_in_2300_if_reversed": 40, "preventive_removal": "several hundred gigatons"},
- "hansen_2017": {"who": "Hansen and colleagues, Earth System Dynamics 2017, Young people's burden", "when": "2017", "kind": "modeled",
-  "url": "https://esd.copernicus.org/articles/8/577/2017", "retrieved": "2026-12-14", "target_ppm": 350, "extraction_cost_usd_tn_this_century": [89, 535]},
- "overshoot_commission_2023": {"who": "Climate Overshoot Commission, as summarized in The Conversation", "when": "September 2023", "kind": "recommendations, not a model",
-  "url": "https://theconversation.com/we-are-poised-to-pass-1-5-of-global-warming-world-leaders-offer-4-ways-to-manage-this-dangerous-time-213649", "retrieved": "2026-12-14"},
- "albedo_irvine_2011": {"who": "Irvine, Ridgwell and Lunt, Journal of Geophysical Research 2011", "when": "2011", "kind": "modeled", "model": "HadCM3 climate model; surface albedo raised over urban areas, crops or deserts, at doubled CO2",
-  "url": "https://pjirvine.github.io/files/Irvine_et_al_JGR_2011.pdf", "retrieved": "2026-12-14",
-  "desert": {"share_of_earth_surface": 0.0178, "albedo": 0.8, "cooling_c": 1.12, "indian_rain_change": -0.37},
-  "urban": {"share_of_earth_surface": 0.00556, "cooling_c": [0.05, 0.06, 0.11]}, "crops": {"share_of_earth_surface": 0.0308, "cooling_c": [0.05, 0.14, 0.23]}},
- "cool_roofs_lbnl": {"who": "Lawrence Berkeley National Laboratory Heat Island Group, citing Menon and colleagues, Environmental Research Letters 2010", "when": "2010", "kind": "modeled",
-  "url": "https://heatisland.lbl.gov/coolscience/global-cooling", "retrieved": "2026-12-14", "co2_offset_gt": 57},
- "meer": {"who": "MEER (Mirrors for Earth's Energy Rebalancing)", "when": "2019 poster; website read December 2026", "kind": "proposal",
-  "url": "https://www.meer.org", "poster_url": "https://drawdown.psu.edu/poster/mirrors-earths-energy-rebalancing-meerreflection-resource-driven-engineering-leveraging", "retrieved": "2026-12-14",
-  "note": "No mirror area or global cooling figure was found on the pages read. The website today describes reflective roofs and canopies with partners in Freetown, Sierra Leone."},
- "earth_surface_km2": {"who": "Standard reference value", "kind": "counted", "value": 510e6}
+ "nuclear_wna_2025": {
+  "who": "World Nuclear Association, World Nuclear Outlook Report, as reported by World Nuclear News",
+  "when": "2026 (2025 data)",
+  "kind": "counted (2025) and modeled (2050)",
+  "url": "https://world-nuclear-news.org/articles/fresh-record-set-for-nuclear-generation-in-2025",
+  "retrieved": "2026-12-14",
+  "generation_twh_2025": 2702,
+  "capacity_factor_2025": 0.837,
+  "operating_gw": 423,
+  "under_construction_gw": 82,
+  "construction_starts_2025": 11,
+  "capacity_2050_if_all_national_targets_met_gw": 1457
+ },
+ "nuclear_iea_2025": {
+  "who": "International Energy Agency, The Path to a New Era for Nuclear Energy",
+  "when": "January 2025",
+  "kind": "counted (fleet) and modeled (scenarios)",
+  "url": "https://www.iea.org/reports/the-path-to-a-new-era-for-nuclear-energy/executive-summary",
+  "retrieved": "2026-12-14",
+  "reactors_under_construction": 63,
+  "under_construction_gw": 70,
+  "share_of_construction_in_china": 0.5,
+  "investment_usd_bn": 60,
+  "investment_rapid_growth_2030_usd_bn": 120,
+  "smr_gw_2050_today_policies": 40,
+  "smr_gw_2050_rapid": 120,
+  "first_commercial_smr": 2030,
+  "breakeven_years_large_reactor": [
+   20,
+   30
+  ],
+  "russia_share_of_enrichment": 0.4,
+  "tripling_pledge_year": 2050
+ },
+ "geothermal_iea_2024": {
+  "who": "International Energy Agency, The Future of Geothermal Energy",
+  "when": "December 2024",
+  "kind": "modeled",
+  "url": "https://www.iea.org/reports/the-future-of-geothermal-energy/executive-summary",
+  "retrieved": "2026-12-14",
+  "potential_gw_2050": 800,
+  "potential_twh": 6000,
+  "share_of_demand_growth_to_2050": 0.15,
+  "cost_usd_mwh_2035": 50,
+  "cost_fall_by_2035": 0.8,
+  "jobs_today": 145000,
+  "oil_gas_skill_overlap": 0.8
+ },
+ "ldes_woodmac_2026": {
+  "who": "Wood Mackenzie, as reported by Utility Dive",
+  "when": "March 2026 (2025 data)",
+  "kind": "counted",
+  "url": "https://www.utilitydive.com/news/long-duration-energy-storage-deployments-rose-49-in-2025-woodmac/814336/",
+  "retrieved": "2026-12-14",
+  "deployed_gwh_2025": 15,
+  "growth_2025": 0.49,
+  "china_share_cumulative": 0.93,
+  "share_of_all_storage": 0.06,
+  "funding_change_2025": -0.3
+ },
+ "iron_air_2026": {
+  "who": "MIT Technology Review, on Form Energy",
+  "when": "October 2026",
+  "kind": "counted (company-reported)",
+  "url": "https://www.technologyreview.com/2026/10/06/1145020/2026-climate-tech-companies-to-watch-form-energy-iron-batteries/",
+  "retrieved": "2026-12-14",
+  "duration_hours": 100,
+  "factory_gwh_per_year": 2,
+  "first_project_mwh": 150,
+  "first_project_year": 2027,
+  "agreements_gwh": 80,
+  "cost_goal_usd_kwh": 20
+ },
+ "green_steel_leadit_2026": {
+  "who": "Leadership Group for Industry Transition, Green Steel Tracker (Stockholm Environment Institute)",
+  "when": "February 2026",
+  "kind": "counted",
+  "url": "https://www.industrytransition.org/analysis/slowing-momentum-and-persistent-barriers-set-up-a-critical-year-for-green-steel-in-2026/",
+  "retrieved": "2026-12-14",
+  "operating_green_steel_t": 60000,
+  "operating_green_iron_t": 270000,
+  "planned_green_steel_mt": 28,
+  "planned_green_iron_mt": 18,
+  "world_steel_mt": 1800,
+  "new_announcements_2021": 15,
+  "new_announcements_2025": 2
+ },
+ "steel_gem_2026": {
+  "who": "Global Energy Monitor, Pedal to the Metal 2026",
+  "when": "May 2026",
+  "kind": "counted",
+  "url": "https://globalenergymonitor.org/research/pedal-metal-2026",
+  "retrieved": "2026-12-14",
+  "eaf_share_operating": 0.34,
+  "eaf_share_developing": 0.5,
+  "blast_furnace_developing_mtpa": 319,
+  "steel_share_of_global_co2": 0.11,
+  "green_h2_share_of_operating_dri": 0.02
+ },
+ "cement_brevik_2025": {
+  "who": "Heidelberg Materials press release",
+  "when": "June 2025",
+  "kind": "counted (company-reported)",
+  "url": "https://www.heidelbergmaterials.com/en/pr-2025-06-18",
+  "retrieved": "2026-12-14",
+  "captured_t_per_year": 400000,
+  "share_of_plant_emissions": 0.5
+ },
+ "fusion_cfs_2026": {
+  "who": "American Nuclear Society Nuclear Newswire, on Commonwealth Fusion Systems",
+  "when": "February 2026",
+  "kind": "counted (company plan)",
+  "url": "https://www.ans.org/news/2026-02-27/article-7708/from-sparc-to-arc-cfs-prepares-for-a-firstofakind-fusion-plant/",
+  "retrieved": "2026-12-14",
+  "first_plant_mwe": 400,
+  "first_plant_when": "early 2030s"
+ },
+ "iea_nze_2023_milestones": {
+  "who": "International Energy Agency, Net Zero Roadmap 2023 update",
+  "when": "2023",
+  "kind": "modeled",
+  "url": "https://www.iea.org/reports/net-zero-roadmap-a-global-pathway-to-keep-the-15-0c-goal-in-reach/executive-summary",
+  "retrieved": "2026-12-14",
+  "renewable_capacity_2030_gw": 11000,
+  "ev_share_of_car_sales_2030": 0.667,
+  "grid_km_per_year": 2000000,
+  "energy_methane_cut_2030": 0.75,
+  "share_of_2050_cuts_from_tech_not_on_market": 0.35,
+  "energy_co2_cut_2030": 0.35
+ },
+ "princeton_nza_2020": {
+  "who": "Princeton University, Net-Zero America",
+  "when": "December 2020",
+  "kind": "modeled",
+  "url": "https://www.princeton.edu/news/2020/12/15/big-affordable-effort-needed-america-reach-net-zero-emissions-2050-princeton-study",
+  "retrieved": "2026-12-14",
+  "pathways": 5,
+  "transmission_growth_2030": 0.6,
+  "jobs_2020s": [
+   500000,
+   1000000
+  ],
+  "deaths_avoided_by_midcentury": 100000,
+  "extra_spending_2020s_usd_bn": 300,
+  "funders_named_on_page": "BP and ExxonMobil"
+ },
+ "jacobson_2022": {
+  "who": "Jacobson and colleagues, Energy & Environmental Science 2022",
+  "when": "2022",
+  "kind": "modeled",
+  "url": "https://pubs.rsc.org/doi/d2ee00722c",
+  "retrieved": "2026-12-14",
+  "countries": 145,
+  "upfront_usd_tn": 61.5,
+  "payback_years_energy_savings": 5.5,
+  "private_energy_cost_usd_tn": [
+   17.8,
+   6.6
+  ],
+  "net_jobs_m": 28.4,
+  "end_use_energy_cut": 0.564,
+  "target": "80% by 2030, 100% by 2035 to 2050"
+ },
+ "ipcc_ar6_overshoot": {
+  "who": "IPCC AR6 Working Group III, scenario categories C1 and C2, as tabulated by Carbon Brief",
+  "when": "2022",
+  "kind": "modeled",
+  "url": "https://www.carbonbrief.org/analysis-what-the-new-ipcc-report-says-about-how-to-limit-warming-to-1-5c-or-2c/",
+  "retrieved": "2026-12-14",
+  "C1": {
+   "scenarios": 97,
+   "peak": [
+    1.4,
+    1.6,
+    1.6
+   ],
+   "t2100": [
+    1.1,
+    1.3,
+    1.5
+   ],
+   "net_negative_gt": [
+    20,
+    220,
+    660
+   ]
+  },
+  "C2": {
+   "scenarios": 133,
+   "peak": [
+    1.5,
+    1.7,
+    1.8
+   ],
+   "t2100": [
+    1.2,
+    1.4,
+    1.5
+   ],
+   "net_negative_gt": [
+    60,
+    360,
+    680
+   ]
+  },
+  "note": "The table does not print units for net-negative emissions; taken as GtCO2, which a person should confirm."
+ },
+ "schleussner_2024": {
+  "who": "Schleussner and colleagues, Nature 2024, Overconfidence in climate overshoot (press summary)",
+  "when": "2024",
+  "kind": "modeled",
+  "url": "https://www.eurekalert.org/news-releases/1060725",
+  "paper_url": "https://link.springer.com/10.1038/s41586-024-08020-9",
+  "retrieved": "2026-12-14",
+  "sea_level_cm_lower_in_2300_if_reversed": 40,
+  "preventive_removal": "several hundred gigatons"
+ },
+ "hansen_2017": {
+  "who": "Hansen and colleagues, Earth System Dynamics 2017, Young people's burden",
+  "when": "2017",
+  "kind": "modeled",
+  "url": "https://esd.copernicus.org/articles/8/577/2017",
+  "retrieved": "2026-12-14",
+  "target_ppm": 350,
+  "extraction_cost_usd_tn_this_century": [
+   89,
+   535
+  ]
+ },
+ "overshoot_commission_2023": {
+  "who": "Climate Overshoot Commission, as summarized in The Conversation",
+  "when": "September 2023",
+  "kind": "recommendations, not a model",
+  "url": "https://theconversation.com/we-are-poised-to-pass-1-5-of-global-warming-world-leaders-offer-4-ways-to-manage-this-dangerous-time-213649",
+  "retrieved": "2026-12-14"
+ },
+ "albedo_irvine_2011": {
+  "who": "Irvine, Ridgwell and Lunt, Journal of Geophysical Research 2011",
+  "when": "2011",
+  "kind": "modeled",
+  "model": "HadCM3 climate model; surface albedo raised over urban areas, crops or deserts, at doubled CO2",
+  "url": "https://pjirvine.github.io/files/Irvine_et_al_JGR_2011.pdf",
+  "retrieved": "2026-12-14",
+  "desert": {
+   "share_of_earth_surface": 0.0178,
+   "albedo": 0.8,
+   "cooling_c": 1.12,
+   "indian_rain_change": -0.37
+  },
+  "urban": {
+   "share_of_earth_surface": 0.00556,
+   "cooling_c": [
+    0.05,
+    0.06,
+    0.11
+   ]
+  },
+  "crops": {
+   "share_of_earth_surface": 0.0308,
+   "cooling_c": [
+    0.05,
+    0.14,
+    0.23
+   ]
+  }
+ },
+ "cool_roofs_lbnl": {
+  "who": "Lawrence Berkeley National Laboratory Heat Island Group, citing Menon and colleagues, Environmental Research Letters 2010",
+  "when": "2010",
+  "kind": "modeled",
+  "url": "https://heatisland.lbl.gov/coolscience/global-cooling",
+  "retrieved": "2026-12-14",
+  "co2_offset_gt": 57
+ },
+ "meer": {
+  "who": "MEER (Mirrors for Earth's Energy Rebalancing)",
+  "when": "2019 poster; website read December 2026",
+  "kind": "proposal",
+  "url": "https://www.meer.org",
+  "poster_url": "https://drawdown.psu.edu/poster/mirrors-earths-energy-rebalancing-meerreflection-resource-driven-engineering-leveraging",
+  "retrieved": "2026-12-14",
+  "note": "No mirror area or global cooling figure was found on the pages read. The website today describes reflective roofs and canopies with partners in Freetown, Sierra Leone."
+ },
+ "earth_surface_km2": {
+  "who": "Standard reference value",
+  "kind": "counted",
+  "value": 510000000.0
+ },
+ "irena_costs_2024": {
+  "who": "International Renewable Energy Agency, Renewable Power Generation Costs in 2024 (Table S1)",
+  "when": "July 2025 (2024 data)",
+  "kind": "counted (global weighted averages of commissioned projects)",
+  "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf",
+  "retrieved": "2026-12-14",
+  "solar": {
+   "usd_per_kw": 691,
+   "capacity_factor": 0.17
+  },
+  "onshore_wind": {
+   "usd_per_kw": 1041,
+   "capacity_factor": 0.34
+  },
+  "offshore_wind": {
+   "usd_per_kw": 2852,
+   "capacity_factor": 0.42
+  },
+  "battery_usd_per_kwh": 192,
+  "renewables_added_gw_2024": 582
+ },
+ "etc_power_2021": {
+  "who": "Energy Transitions Commission, Making Clean Electrification Possible",
+  "when": "April 2021",
+  "kind": "modeled",
+  "url": "https://www.energy-transitions.org/wp-content/uploads/2021/04/ETC-Global-Power-Report-Executive-Summary.pdf",
+  "retrieved": "2026-12-14",
+  "demand_2050_twh": [
+   90000,
+   110000,
+   130000
+  ],
+  "electricity_share_of_final_energy_2050": 0.6,
+  "wind_gw_per_year_2040s": [
+   700,
+   800
+  ],
+  "solar_gw_per_year_2040s": [
+   1400,
+   2000
+  ],
+  "power_system_investment_usd_tn_30_years": 80,
+  "power_system_investment_usd_tn_per_year": 2,
+  "pct_of_gdp": 1.5,
+  "land_pct_for_100000_twh_solar": [
+   1,
+   1.2
+  ],
+  "fossil_fuel_spending_usd_tn_per_year": 1,
+  "demand_today_twh": 27000
+ },
+ "iea_grids_2023": {
+  "who": "International Energy Agency, Electricity Grids and Secure Energy Transitions",
+  "when": "October 2023",
+  "kind": "counted (today) and modeled (needs)",
+  "url": "https://www.iea.org/reports/electricity-grids-and-secure-energy-transitions/executive-summary",
+  "retrieved": "2026-12-14",
+  "investment_today_usd_bn": 300,
+  "investment_needed_2030_usd_bn": 600,
+  "km_to_add_or_refurbish_by_2040": 80000000,
+  "queue_gw": 3000,
+  "grid_lead_time_years": [
+   5,
+   15
+  ]
+ },
+ "iea_employment_2025": {
+  "who": "International Energy Agency, World Energy Employment 2025",
+  "when": "December 2025 (2024 data)",
+  "kind": "counted (2024) and modeled (2035)",
+  "url": "https://www.iea.org/reports/world-energy-employment-2025/executive-summary",
+  "retrieved": "2026-12-14",
+  "energy_jobs_2024_m": 76,
+  "net_zero_extra_jobs_by_2035_m": 15,
+  "share_of_firms_reporting_shortages": 0.6
+ },
+ "drawdown_2025": {
+  "who": "Project Drawdown, Drawdown Explorer primer",
+  "when": "September 2025",
+  "kind": "assessment framework",
+  "url": "https://drawdown.org/explorer/primer",
+  "retrieved": "2026-12-14",
+  "highly_recommended_solutions": 70,
+  "cost_bar_usd_per_t": [
+   100,
+   300
+  ],
+  "impact_bar_gt_per_year": 0.1
+ },
+ "rewiring_america_2020": {
+  "who": "Rewiring America, Mobilizing for a Zero Carbon America (Griffith, Calisch and Laskey)",
+  "when": "July 2020",
+  "kind": "modeled",
+  "url": "https://rewiringamerica.org/jobs-report",
+  "retrieved": "2026-12-14",
+  "us_jobs_peak_m": 25,
+  "us_jobs_sustained_m": 5,
+  "years": 15,
+  "public_share_of_investment_max": 0.1
+ }
 }
