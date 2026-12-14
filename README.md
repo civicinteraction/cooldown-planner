@@ -70,3 +70,7 @@ Energy costs and savings, build-speed limits, tipping points, sea level, food an
 ## The full price of a kilogram of CO2
 
 `scripts/carbon_price.py` adds up, from the published figures in `data/sources/carbon_price_sources.json`, what a kilogram of fossil CO2 costs beyond the price of the fuel: health harm from fossil air pollution, climate damage (published social cost of carbon estimates), and the cost of removing it later. Results are in `data/results/carbon_price/results.json`, per tonne, per kilogram and for everyday amounts (a litre of petrol, a kilowatt-hour of coal power, 1,000 km of flying). Climate damage and removal are shown as alternatives, not added. The health-per-tonne scaling is this study's own and is labeled as such.
+
+## Year-by-year schedule and technology comparisons
+
+`scripts/buildout.py` turns the Mobilization settings into a year-by-year schedule (clean share of new sales, fossil CO2, clean electricity to add, removal under the 3, 6 and 10 Gt ceilings, FaIR warming) and works out comparisons for nuclear, geothermal and surface reflection from the published figures in `data/sources/buildout_sources.json`. Results: `data/results/buildout/`. Needs the FaIR runs from `run_pathway.py` in `build/pathway`. Gigawatt and jobs columns are rough conversions and labeled as such.
