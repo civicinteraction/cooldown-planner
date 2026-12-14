@@ -1,0 +1,21 @@
+{
+ "_note": "Figures used by scripts/buyout.py. Read from the linked pages on 2026-12-14 by an automated reader; each needs a person's check against the primary source.",
+ "reserves": {"oil_bn_barrels": 1732.4, "gas_tn_m3": 188.1, "coal_bn_tons": 1054.8, "who": "BP Statistical Review (end of 2020) and BGR via BP, as tabled by Wikipedia", "kind": "counted (proved reserves as reported by governments and companies)",
+  "urls": ["https://en.wikipedia.org/wiki/List_of_countries_by_proven_oil_reserves", "https://en.wikipedia.org/wiki/List_of_countries_by_natural_gas_proven_reserves", "https://en.wikipedia.org/wiki/List_of_countries_by_coal_reserves"]},
+ "brent_usd": {"2025": 69, "2026": 91, "2027": 79, "who": "World Bank Commodity Markets Outlook", "when": "October 2026", "kind": "2025 counted; 2026 and 2027 forecast",
+  "url": "https://www.worldbank.org/en/news/press-release/2026/10/28/commodity-markets-outlook-october-2026"},
+ "carbon_ask": {"bau_usd_tn": 295, "with_2c_usd_tn": 110, "forgone_usd_tn": 185, "forgone_at_private_rate_usd_tn": 25.9, "forgone_25yr_usd_tn": 38.6, "by_fuel_forgone": {"oil": 127.5, "gas": 33.8, "coal": 23.8},
+  "who": "Linquiti and Cogswell, Journal of Environmental Studies and Sciences", "when": "2016", "kind": "modeled: present value of revenue 2016-2115 in 2014 dollars, 3% for government-owned and 9.42% for private resources",
+  "url": "https://link.springer.com/article/10.1007/s13412-016-0397-2"},
+ "loss_estimates_usd_tn": [
+  {"id": "semieniuk", "low": 1.4, "high": 1.4, "what": "Discounted lost profits on oil and gas fields", "who": "Semieniuk and colleagues, Nature Climate Change", "when": "2022", "url": "https://news-archive.exeter.ac.uk/2022/may/articles/newstudymapsfinancialowne.html"},
+  {"id": "mercure", "low": 1, "high": 4, "what": "Discounted global wealth loss from stranded fossil fuel assets", "who": "Mercure and colleagues, Nature Climate Change", "when": "2018", "url": "https://ideas.repec.org/a/nat/natcli/v8y2018i7d10.1038_s41558-018-0182-1.html"},
+  {"id": "pellegrini", "low": 5.4, "high": 5.4, "what": "Unburnable oil and gas reserves priced at the Yasuni offer of $4.20 a barrel", "who": "Global Environmental Politics article on compensation for rights holders", "when": "2022", "url": "https://direct.mit.edu/glep/article/22/4/15/113510/Unburnable-Fossil-Fuels-and-Climate-Finance"},
+  {"id": "hansen", "low": 13, "high": 17, "what": "Fall in the value of fossil fuel reserves as firms would value them, 1.8 and 1.5 degree paths", "who": "Renewable and Sustainable Energy Reviews, vol. 158", "when": "2022", "url": "https://orbit.dtu.dk/en/publications/stranded-assets-and-reduced-profits-analyzing-the-economic-underp/"}
+ ],
+ "gdp_usd_mn_2026": {"who": "IMF estimates for 2026 as tabled by Wikipedia", "kind": "estimated", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)", "world": 126295331,
+  "top30": {"United States": 32383920, "China": 20851593, "Germany": 5452858, "Japan": 4379253, "United Kingdom": 4264794, "India": 4153191, "France": 3596094, "Italy": 2738164, "Russia": 2656452, "Brazil": 2635912, "Canada": 2507340, "Australia": 2123963, "Mexico": 2120855, "Spain": 2091222, "South Korea": 1931008, "Turkey": 1640223, "Indonesia": 1539872, "Netherlands": 1449704, "Saudi Arabia": 1388676, "Switzerland": 1146911, "Poland": 1134248, "Taiwan": 976719, "Ireland": 779381, "Belgium": 776730, "Sweden": 760481, "Israel": 719848, "Argentina": 688378, "Singapore": 659572, "Austria": 623719, "United Arab Emirates": 621546}},
+ "us_budget_fy2026_usd_bn": {"Total federal outlays": 7396, "Social Security benefits": 1654, "Net interest on the debt": 1142, "Medicare": 1069, "Defense Department, military": 917, "Medicaid": 723,
+  "who": "Congressional Budget Office, Monthly Budget Review: Summary for Fiscal Year 2026", "when": "November 2026", "kind": "counted", "url": "https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf"},
+ "years": 20
+}
