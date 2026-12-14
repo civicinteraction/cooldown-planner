@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cool-down planner</title>
-<meta name="claude:search" content="An interactive climate model prototype. You set six levers, such as clean electricity, methane and carbon removal, and see the modeled global temperature through its peak and cool-down to 2200, with uncertainty bands from the FaIR climate emulator. It also shows health gains from cleaner air, carbon removal costs, a printable sheet to take to someone else, and links to related climate tools.">
+<meta name="claude:search" content="An interactive climate model prototype. You set six levers, such as clean electricity, methane and carbon removal, toward faster action or rolled back, and see the modeled global temperature through its peak and cool-down to 2200, with uncertainty bands from the FaIR climate emulator. It also shows health gains from cleaner air, carbon removal costs, a printable sheet to take to someone else, and links to related climate tools.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,8 @@ header p { max-width: 65ch; margin: 8px 0 0; color: var(--muted); }
 .lever output { color: var(--accent); font-weight: 600; font-size: .92rem; text-align: right; }
 .lever p { margin: 0; font-size: .85rem; color: var(--muted); }
 input[type=range] { width: 100%; accent-color: var(--accent); margin: 4px 0; }
+.scale { position: relative; height: 1.3em; margin: -2px 8px 2px; font-size: .72rem; color: var(--muted); }
+.scale span { position: absolute; transform: translateX(-6px); white-space: nowrap; }
 input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 select, button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; }
 button { cursor: pointer; font-weight: 600; } button:hover { border-color: var(--accent); }
@@ -93,7 +95,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
   <header>
     <span class="proto">Prototype, not yet checked by a second person</span>
     <h1>Cool-down planner</h1>
-    <p>Set the six levers and see what the climate model returns: how high the temperature goes, when it turns, how far it comes back down by 2200, and how much of that depends on cutting emissions and how much on taking carbon back out. Every number says whether it was counted or modeled, by whom, and what it leaves open. What to make of it is up to you.</p>
+    <p>Each lever can move both ways from current policies: toward faster action, or rolled back. Set the six levers and see what the climate model returns: how high the temperature goes, when it turns, how far it comes back down by 2200, and how much of that depends on cutting emissions and how much on taking carbon back out. Every number says whether it was counted or modeled, by whom, and what it leaves open. What to make of it is up to you.</p>
   </header>
 
   <div class="main">
@@ -106,8 +108,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
           <dl>
             <dt>Who</dt><dd>This project. The lever shapes are our own simplifications, written down in <code>data/parameters.json</code>.</dd>
             <dt>When</dt><dd>December 2026.</dd>
-            <dt>Kind</dt><dd>Modeled. Each lever lowers emissions along a smooth curve from 2026 to the year shown. The starting point for every lever is the "medium" pathway prepared for the next round of international climate model runs (CMIP7), which stands in here for current policies.</dd>
-            <dt>Leaves open</dt><dd>Whether the world can build this fast, what it costs country by country, and who pays. The split of fossil CO2 between electricity (40%), transport and buildings (30%) and industry (30%) is rounded and still needs a sourced figure.</dd>
+            <dt>Kind</dt><dd>Modeled. Each lever lowers emissions along a smooth curve from 2026 to the year shown, or, rolled back, raises them over ten years onto a higher published pathway. <span id="scen-note"></span> Both come from the scenarios prepared for the next round of international climate model runs (<a id="src-scen">described here</a>).</dd>
+            <dt>Leaves open</dt><dd>Whether the world can build this fast, what it costs country by country, and who pays. Rolled back is one published high pathway, not a forecast of any particular law or proposal, and its authors say the current-policies pathway should not be read as the most likely future. The split of fossil CO2 between electricity (40%), transport and buildings (30%) and industry (30%) is rounded and still needs a sourced figure.</dd>
           </dl>
         </details>
       </section>
@@ -135,6 +137,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
           <span><i style="background:var(--accent)"></i>Your target</span>
         </div>
         <div class="tiles" id="tiles-temp"></div>
+        <h3>Near term and long term</h3>
+        <div class="scroll"><table id="timescales"></table></div>
         <details class="about"><summary>About these temperatures</summary>
           <dl>
             <dt>Who</dt><dd>Computed by this project with <a href="https://github.com/OMS-NetZero/FAIR">FaIR 2.2.5</a>, the open climate emulator developed at the University of Leeds and used in the IPCC's Sixth Assessment.</dd>
@@ -203,14 +207,14 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
       </section>
 
       <section class="card" aria-labelledby="h-gain">
-        <h2 id="h-gain">What the plan adds, compared with current policies</h2>
+        <h2 id="h-gain">What the plan adds or takes away, compared with current policies</h2>
         <div class="tiles" id="tiles-gain"></div>
         <details class="about"><summary>About the clean air and life figures</summary>
           <dl>
             <dt>Who</dt><dd>Published estimates by Lelieveld and colleagues (<a id="src-bmj">BMJ 2023</a>; <a id="src-cvr">Cardiovascular Research 2020</a>), scaled by this project to your plan.</dd>
             <dt>When</dt><dd>Their data are for 2019 and 2015. Scaled December 2026.</dd>
             <dt>Kind</dt><dd>Modeled. Their scenario is a world with all fossil fuel burning removed. We multiply their figures by the share of fossil burning your plan has removed in each year, and count <span id="ypd"></span> years of life for each early death avoided (their years of life lost divided by their deaths).</dd>
-            <dt>Leaves open</dt><dd>The same study found that cutting pollution by half saves fewer than half the lives, so partway plans are overstated here. Population growth, ageing, indoor smoke, heat deaths and which countries gain are not included. The range shown is the study's 95% interval only.</dd>
+            <dt>Leaves open</dt><dd>The same study found that cutting pollution by half saves fewer than half the lives, so partway plans are overstated here. For plans that burn more fossil fuel than current policies, the figures are an extension of the study beyond what it examined. Population growth, ageing, indoor smoke, heat deaths and which countries gain are not included. The range shown is the study's 95% interval only.</dd>
           </dl>
         </details>
         <div>

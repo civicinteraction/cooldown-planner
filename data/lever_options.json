@@ -3,8 +3,12 @@
   {
    "id": "power",
    "name": "Clean electricity",
-   "what": "The year by which 95% of electricity comes from sources that emit no CO2 (wind, solar, hydro, nuclear, geothermal, storage).",
+   "what": "The year by which 95% of electricity comes from sources that emit no CO2 (wind, solar, hydro, nuclear, geothermal, storage). Rolled back means this lever's emissions rise along the high pathway instead: more coal and gas power.",
    "options": [
+    {
+     "label": "Rolled back",
+     "value": "rollback"
+    },
     {
      "label": "Current policies",
      "value": null
@@ -21,13 +25,18 @@
      "label": "Clean by 2040",
      "value": 2040
     }
-   ]
+   ],
+   "default": 1
   },
   {
    "id": "electrify",
    "name": "Electric transport and buildings",
-   "what": "The year by which 95% of the fuel burned in vehicles and buildings has been replaced, mostly by electricity.",
+   "what": "The year by which 95% of the fuel burned in vehicles and buildings has been replaced, mostly by electricity. Rolled back means this lever's emissions rise along the high pathway instead: more fuel burned in vehicles and buildings.",
    "options": [
+    {
+     "label": "Rolled back",
+     "value": "rollback"
+    },
     {
      "label": "Current policies",
      "value": null
@@ -44,13 +53,18 @@
      "label": "Done by 2045",
      "value": 2045
     }
-   ]
+   ],
+   "default": 1
   },
   {
    "id": "industry",
    "name": "Clean industry",
-   "what": "The year by which 95% of CO2 from steel, cement, chemicals, shipping, aviation and other fuel use has been eliminated.",
+   "what": "The year by which 95% of CO2 from steel, cement, chemicals, shipping, aviation and other fuel use has been eliminated. Rolled back means this lever's emissions rise along the high pathway instead: more fossil fuel in industry.",
    "options": [
+    {
+     "label": "Rolled back",
+     "value": "rollback"
+    },
     {
      "label": "Current policies",
      "value": null
@@ -67,13 +81,18 @@
      "label": "Done by 2050",
      "value": 2050
     }
-   ]
+   ],
+   "default": 1
   },
   {
    "id": "methane",
    "name": "Methane",
-   "what": "The cut, reached by 2040, in methane from farming, waste and leaks, on top of the methane that disappears as fossil fuel use falls.",
+   "what": "The cut, reached by 2040, in methane from farming, waste and leaks, on top of the methane that disappears as fossil fuel use falls. Rolled back means this lever's emissions rise along the high pathway instead: more methane.",
    "options": [
+    {
+     "label": "Rolled back",
+     "value": "rollback"
+    },
     {
      "label": "Current policies",
      "value": 0
@@ -90,13 +109,18 @@
      "label": "Cut 45%",
      "value": 0.45
     }
-   ]
+   ],
+   "default": 1
   },
   {
    "id": "land",
    "name": "Forests and land",
-   "what": "Net CO2 from land use by 2050. Zero means deforestation is balanced by regrowth; below zero means forests and soils take up more than is lost.",
+   "what": "Net CO2 from land use by 2050. Zero means deforestation is balanced by regrowth; below zero means forests and soils take up more than is lost. Rolled back means this lever's emissions rise along the high pathway instead: more forest loss.",
    "options": [
+    {
+     "label": "Rolled back",
+     "value": "rollback"
+    },
     {
      "label": "Current policies",
      "value": null
@@ -109,7 +133,8 @@
      "label": "Absorb 3 Gt a year",
      "value": -3
     }
-   ]
+   ],
+   "default": 1
   },
   {
    "id": "removal",
@@ -144,7 +169,9 @@
       "growth": 0.35
      }
     }
-   ]
+   ],
+   "default": 0
   }
- ]
+ ],
+ "_rollback_note": "The 'Rolled back' setting moves a lever's emissions from the CMIP7 Medium pathway (current policies frozen at 2025) to the CMIP7 High pathway (emissions as high as plausible, with current policies rolled back), blending over rollback_blend_years. See data/sources/scenarios.json."
 }

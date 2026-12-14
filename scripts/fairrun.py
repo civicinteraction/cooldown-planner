@@ -28,6 +28,15 @@ def base_series(var):
     return BASE_EMIS.loc[var, YEARS_COLS].astype(float).values.copy()
 
 
+HIGH = "high-extension"
+HIGH_EMIS = _emis[_emis.scenario == HIGH].set_index("variable")
+
+
+def high_series(var):
+    """The CMIP7 High pathway, used for the levers' 'Rolled back' setting."""
+    return HIGH_EMIS.loc[var, YEARS_COLS].astype(float).values.copy()
+
+
 def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
     """scenarios: dict name -> dict var -> full emissions array (same length as YEARS).
     Unlisted variables come from the baseline. Returns FAIR object."""

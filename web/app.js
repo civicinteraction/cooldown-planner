@@ -2,7 +2,7 @@
 (function () {
   var D = window.MODEL_DATA, M = new window.ClimateModel(D), S = D.sources;
   var $ = function (id) { return document.getElementById(id); };
-  var choice = D.levers.map(function () { return 0; });
+  var choice = M.defaults();
   var baseChoice = choice.slice();
   var target = { temp: 1.5, year: 2100 };
 
@@ -26,14 +26,15 @@
   D.levers.forEach(function (l, i) {
     var d = document.createElement("div"); d.className = "lever";
     d.innerHTML = '<label for="lv-' + l.id + '"><span>' + l.name + '</span><output id="out-' + l.id + '"></output></label>' +
-      '<input type="range" id="lv-' + l.id + '" min="0" max="' + (l.options.length - 1) + '" step="1" value="0">' + "<p>" + l.what + "</p>";
+      '<input type="range" id="lv-' + l.id + '" min="0" max="' + (l.options.length - 1) + '" step="1" value="' + choice[i] + '">' +
+      (l.default ? '<div class="scale"><span style="left:' + (l.default / (l.options.length - 1) * 100) + '%">▲ current policies</span></div>' : "") + "<p>" + l.what + "</p>";
     box.appendChild(d);
     var inp = d.querySelector("input");
     inp.addEventListener("input", function () { choice[i] = +inp.value; render(); });
   });
   $("reset").addEventListener("click", function () {
     choice = baseChoice.slice();
-    D.levers.forEach(function (l, i) { $("lv-" + l.id).value = 0; });
+    D.levers.forEach(function (l, i) { $("lv-" + l.id).value = choice[i]; });
     render();
   });
   var tt = $("target-temp"), ty = $("target-year");
@@ -63,14 +64,14 @@
 
   function render() {
     D.levers.forEach(function (l, i) { $("out-" + l.id).textContent = l.options[choice[i]].label; });
-    try { history.replaceState(null, "", "#plan-" + choice.join("") + "-" + Math.round(target.temp * 10) + "-" + target.year); } catch (err) { /* address not writable here */ }
+    try { history.replaceState(null, "", "#p2-" + choice.join("") + "-" + Math.round(target.temp * 10) + "-" + target.year); } catch (err) { /* address not writable here */ }
     var t = M.temperature(choice), tb = M.temperature(baseChoice), sm = M.summary(choice), sb = M.summary(baseChoice);
     var same = choice.join() === baseChoice.join();
 
-    $("chart-temp").innerHTML = chart({ h: 380, min: 0, max: 6, step: 1, fmt: function (v) { return v + "°C"; },
+    $("chart-temp").innerHTML = chart({ h: 400, min: 0, max: 8, step: 1, fmt: function (v) { return v + "°C"; },
       label: "Modeled global temperature above 1850 to 1900, for your plan and for current policies",
       draw: function (x, y, path, band) {
-        var cap = function (a) { return a.map(function (v) { return Math.min(v, 6); }); };
+        var cap = function (a) { return a.map(function (v) { return Math.min(v, 8); }); };
         return '<path d="' + band(t.years, cap(t.p5), cap(t.p95)) + '" fill="var(--heat-softer)"/>' +
           '<path d="' + band(t.years, cap(t.p17), cap(t.p83)) + '" fill="var(--heat-soft)"/>' +
           '<path d="' + path(tb.years, tb.p50) + '" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/>' +
@@ -86,11 +87,18 @@
       tile("In " + target.year + ", your target year", deg(aT.mid), rng(aT) + ". Your target: " + deg(target.temp), "Modeled") +
       tile("Current policies in " + target.year, deg(bT.mid), rng(bT), "Modeled");
 
+    var TS = [2035, 2050, 2100, 2200], sgn = function (v) { return (v > 0.004 ? "+" : v < -0.004 ? "−" : "") + Math.abs(v).toFixed(2) + "°C"; };
+    var tsCell = function (o) { return '<td class="n">' + o.mid.toFixed(2) + "°C (" + f1(o.low) + " to " + f1(o.high) + ")</td>"; };
+    $("timescales").innerHTML = '<tr><th style="min-width:11em">Middle estimate (5th to 95th percentile)</th>' + TS.map(function (y) { return '<th class="n">' + y + "</th>"; }).join("") + "</tr>" +
+      "<tr><td>Current policies</td>" + TS.map(function (y) { return tsCell(sb.at(y)); }).join("") + "</tr>" +
+      "<tr><td>Your plan</td>" + TS.map(function (y) { return tsCell(sm.at(y)); }).join("") + "</tr>" +
+      "<tr><td>Difference between the middle estimates</td>" + TS.map(function (y) { return '<td class="n">' + sgn(sm.at(y).mid - sb.at(y).mid) + "</td>"; }).join("") + "</tr>";
+
     var e = M.imbalance(choice), eb = M.imbalance(baseChoice);
-    $("chart-eei").innerHTML = chart({ h: 220, min: -1, max: 2, step: 1, fmt: function (v) { return v.toFixed(0); },
+    $("chart-eei").innerHTML = chart({ h: 240, min: -1, max: 3, step: 1, fmt: function (v) { return v.toFixed(0); },
       label: "Modeled energy imbalance in watts per square metre",
       draw: function (x, y, path, band) {
-        var cl = function (a) { return a.map(function (v) { return Math.max(-1, Math.min(2, v)); }); };
+        var cl = function (a) { return a.map(function (v) { return Math.max(-1, Math.min(3, v)); }); };
         return '<path d="' + band(e.years, cl(e.p5), cl(e.p95)) + '" fill="var(--heat-softer)"/>' +
           '<path d="' + path(eb.years, cl(eb.p50)) + '" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/>' +
           '<path d="' + path(e.years, cl(e.p50)) + '" fill="none" stroke="var(--heat)" stroke-width="2.4"/>';
@@ -100,12 +108,15 @@
       tile("Heat gain in 2050", e.p50[e.years.indexOf(2050)].toFixed(2) + " W/m²", "Current policies: " + eb.p50[eb.years.indexOf(2050)].toFixed(2) + " W/m²", "Modeled");
 
     var h50 = M.health(choice, 2050), h100 = M.health(choice, 2100), rm = M.removal(choice, 2100);
-    var g = "";
-    g += tile("Less fossil-fuel air pollution in 2050 than under current policies", Math.round(h50.shareCutAtEnd * 100) + "%", "Follows the fall in fossil fuel burning", "Modeled", "gain");
-    g += tile("Years of life gained, 2026 to 2050", big(h50.lifeYears.mid), same ? "" : "Range: " + big(h50.lifeYears.low) + " to " + big(h50.lifeYears.high), "Modeled", "gain");
-    g += tile("Years of life gained, 2026 to 2100", big(h100.lifeYears.mid), same ? "" : "Range: " + big(h100.lifeYears.low) + " to " + big(h100.lifeYears.high), "Modeled", "gain");
-    g += tile("Added to average life expectancy by 2050", h50.lifeExpectancy.mid.toFixed(1) + " years", same ? "" : "Range: " + h50.lifeExpectancy.low.toFixed(1) + " to " + h50.lifeExpectancy.high.toFixed(1), "Modeled", "gain");
-    g += tile("CO2 taken up by forests and land by 2100, beyond current policies", Math.round(rm.landExtraGt) + " Gt", "Gt = billion tonnes", "Modeled", "gain");
+    var g = "", worse = h100.lifeYears.mid < 0, gc = worse ? "" : "gain", ab = Math.abs;
+    var rgn = function (o) { return same ? "" : "Range: " + big(Math.min(ab(o.low), ab(o.high))) + " to " + big(Math.max(ab(o.low), ab(o.high))); };
+    var c50 = h50.shareCutAtEnd;
+    g += tile((c50 < 0 ? "More" : "Less") + " fossil-fuel air pollution in 2050 than under current policies", Math.round(ab(c50) * 100) + "%", "Follows fossil fuel burning", "Modeled", c50 < 0 ? "" : "gain");
+    g += tile("Years of life " + (h50.lifeYears.mid < 0 ? "lost" : "gained") + ", 2026 to 2050", big(ab(h50.lifeYears.mid)), rgn(h50.lifeYears), "Modeled", h50.lifeYears.mid < 0 ? "" : "gain");
+    g += tile("Years of life " + (worse ? "lost" : "gained") + ", 2026 to 2100", big(ab(h100.lifeYears.mid)), rgn(h100.lifeYears), "Modeled", gc);
+    g += tile((h50.lifeExpectancy.mid < 0 ? "Taken from" : "Added to") + " average life expectancy by 2050", ab(h50.lifeExpectancy.mid).toFixed(1) + " years", same ? "" : "Range: " + Math.min(ab(h50.lifeExpectancy.low), ab(h50.lifeExpectancy.high)).toFixed(1) + " to " + Math.max(ab(h50.lifeExpectancy.low), ab(h50.lifeExpectancy.high)).toFixed(1), "Modeled", h50.lifeExpectancy.mid < 0 ? "" : "gain");
+    g += rm.landExtraGt < 0 ? tile("CO2 added by forest loss by 2100, beyond current policies", Math.round(-rm.landExtraGt) + " Gt", "Gt = billion tonnes", "Modeled")
+                            : tile("CO2 taken up by forests and land by 2100, beyond current policies", Math.round(rm.landExtraGt) + " Gt", "Gt = billion tonnes", "Modeled", "gain");
     $("tiles-gain").innerHTML = g;
 
     // ---- taking carbon back out ----
@@ -130,10 +141,12 @@
         return "<tr><td>" + o.label + (i === choice[li] ? " <strong>(your setting)</strong>" : "") + "</td>" + pkTxt(x.peak) + cell(x.at(2100)) + cell(x.at(2150)) + cell(x.at(2200)) + "</tr>"; }).join("");
     $("tiles-carbon").innerHTML =
       tile("CO2 put into the air under your plan", Math.round(cb.emittedGt).toLocaleString("en-US") + " Gt", "Current policies: " + Math.round(cb.baseGt).toLocaleString("en-US") + " Gt", "Modeled") +
-      tile("Kept out of the air by cutting emissions", Math.round(cb.keptOutGt).toLocaleString("en-US") + " Gt", "Compared with current policies", "Modeled", "gain") +
+      (cb.keptOutGt < 0 ? tile("Added to the air beyond current policies", Math.round(-cb.keptOutGt).toLocaleString("en-US") + " Gt", "From the levers set to rolled back", "Modeled")
+                        : tile("Kept out of the air by cutting emissions", Math.round(cb.keptOutGt).toLocaleString("en-US") + " Gt", "Compared with current policies", "Modeled", "gain")) +
       tile("Taken back out by engineered removal", Math.round(cb.removedGt).toLocaleString("en-US") + " Gt", rm.cap ? "Equal to " + (cb.removedShare === null ? "more than all" : Math.round(cb.removedShare * 100) + "%") + " of what your plan emits. Cost: $" + big(rm.billTotal.low) + " to $" + big(rm.billTotal.high) : "No engineered removal chosen", "Modeled");
     var cc = D.removal.cases.central;
     $("instead-note").textContent = same ? "Every tonne emitted stays in the model's accounts until something takes it out. Under current policies " + Math.round(cb.baseGt).toLocaleString("en-US") + " Gt are emitted by 2100. Removing that much at the central case's ceiling of " + cc.cap + " Gt a year would take " + Math.round(cb.baseGt / cc.cap) + " years (modeled, our arithmetic)."
+      : cb.keptOutGt < 0 ? "Your plan puts " + Math.round(-cb.keptOutGt).toLocaleString("en-US") + " Gt more CO2 into the air by 2100 than current policies. Removing that much would take " + Math.round(-cb.insteadYears) + " years at the central case's ceiling of " + cc.cap + " Gt a year, and cost $" + big(-cb.insteadCost.low) + " to $" + big(-cb.insteadCost.high) + " at $" + cc.usd_per_tonne[0] + " to $" + cc.usd_per_tonne[1] + " a tonne (modeled, our arithmetic)."
       : "A tonne that is never emitted never has to be removed. Removing the " + Math.round(cb.keptOutGt).toLocaleString("en-US") + " Gt your plan keeps out of the air would instead take " + Math.round(cb.insteadYears) + " years at the central case's ceiling of " + cc.cap + " Gt a year, and cost $" + big(cb.insteadCost.low) + " to $" + big(cb.insteadCost.high) + " at $" + cc.usd_per_tonne[0] + " to $" + cc.usd_per_tonne[1] + " a tonne (modeled, our arithmetic).";
 
     var pk = sm.peak;
@@ -158,6 +171,9 @@
   var sheetText = "";
 
   // ---------- static, source-driven text ----------
+  var SC = D.scenarios;
+  $("src-scen").href = SC.url;
+  $("scen-note").textContent = "Current policies here is the " + SC.medium.name + " pathway, described by its authors as \"" + SC.medium.described_as.toLowerCase() + "\". Rolled back moves a lever to the " + SC.high.name + " pathway, described as \"" + SC.high.described_as.toLowerCase() + "\".";
   $("members").textContent = D.grid.ensemble_members + " of the " + D.grid.ensemble_total;
   $("src-bmj").href = S.air_pollution_fossil_deaths.url; $("src-cvr").href = S.life_expectancy_gain_no_fossil.url;
   $("src-ipcc").href = S.ipcc_spm6.url; $("src-cdr").href = D.removal.delivered.url; $("src-eth").href = D.removal.dac_cost.url;
@@ -215,9 +231,9 @@
   $("copy").addEventListener("click", function () {
     navigator.clipboard.writeText(sheetText).then(function () { $("copied").textContent = "Copied."; }, function () { $("copied").textContent = "Copying was blocked. Select the table and copy it by hand."; });
   });
-  // A plan can be reopened from its code in the address, such as #plan-222213-15-2100
+  // A plan can be reopened from its code in the address, such as #p2-333322-15-2100
   (function () {
-    var m = /^#plan-(\d+)-(\d+)-(\d{4})$/.exec(location.hash || "");
+    var m = /^#p2-(\d+)-(\d+)-(\d{4})$/.exec(location.hash || "");
     if (!m || m[1].length !== D.levers.length) return;
     var ok = true, c = m[1].split("").map(Number);
     c.forEach(function (v, i) { if (v >= D.levers[i].options.length) ok = false; });

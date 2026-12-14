@@ -1,0 +1,29 @@
+{
+ "_note": "The two published pathways the levers are anchored to. Read from the linked page on the retrieved date by an automated reader; needs a person's check against the paper.",
+ "medium": {
+  "name": "CMIP7 ScenarioMIP Medium (extension)",
+  "file_key": "medium-extension",
+  "described_as": "Current policies frozen at 2025 levels",
+  "warming_2100": [
+   2.9,
+   2.2,
+   3.9
+  ]
+ },
+ "high": {
+  "name": "CMIP7 ScenarioMIP High (extension)",
+  "file_key": "high-extension",
+  "described_as": "Emissions as high as plausible with policy rollback",
+  "warming_2100": [
+   3.3,
+   2.6,
+   4.4
+  ]
+ },
+ "who": "van Vuuren and colleagues, Geoscientific Model Development 2026 (ScenarioMIP for CMIP7), as described by Carbon Brief",
+ "when": "April 2026",
+ "kind": "modeled",
+ "url": "https://www.carbonbrief.org/explainer-the-cmip7-emissions-scenarios-and-how-they-explore-future-climate-change",
+ "doi": "10.5194/gmd-19-2627-2026",
+ "retrieved": "2026-12-14"
+}

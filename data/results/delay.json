@@ -9,14 +9,7 @@
  "plans": {
   "steady": {
    "label": "A steady plan",
-   "choice": [
-    2,
-    2,
-    2,
-    2,
-    1,
-    2
-   ],
+   "choice": [3, 3, 3, 3, 2, 2],
    "settings": [
     "Clean by 2050",
     "Done by 2060",
@@ -86,14 +79,7 @@
   },
   "fastest": {
    "label": "Every lever at its fastest",
-   "choice": [
-    3,
-    3,
-    3,
-    3,
-    2,
-    3
-   ],
+   "choice": [4, 4, 4, 4, 3, 3],
    "settings": [
     "Clean by 2040",
     "Done by 2045",

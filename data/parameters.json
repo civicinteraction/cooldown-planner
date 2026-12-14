@@ -19,5 +19,6 @@
   },
   "removal_start_gt": 0.002,
   "_removal_note": "Engineered removal follows an S-curve: removal_start_gt (the novel removal counted today, see data/sources/removal.json) in removal_start_year, compounding at the case's yearly growth rate until it levels off at the case's ceiling.",
-  "removal_start_year": 2025
+  "removal_start_year": 2025,
+  "rollback_blend_years": 10
 }

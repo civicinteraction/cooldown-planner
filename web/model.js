@@ -44,22 +44,23 @@
   };
   // Emissions the plan feeds to FaIR (same logic as scripts/levers.py), annual 2000-2200
   Model.prototype.emissions = function (choice) {
-    var c = this.c, L = this.D.levers, P = this.D.parameters, idx = {};
+    var c = this.c, L = this.D.levers, idx = {};
     L.forEach(function (l, i) { idx[l.id] = choice[i]; });
-    var sh = P.ffi_sector_shares, n = c.years.length;
-    var r = [], ffi = [], land = [], removal = [], ch4 = [], net = [];
+    var n = c.years.length, r = [], ffi = [], land = [], removal = [], ch4 = [], net = [], S = ["power", "electrify", "industry"];
     for (var t = 0; t < n; t++) {
-      var rr = sh.power * c.sector.power[idx.power][t] + sh.electrify * c.sector.electrify[idx.electrify][t] + sh.industry * c.sector.industry[idx.industry][t];
-      r.push(rr);
+      var f = 0, m = 0;
+      for (var k = 0; k < 3; k++) { f += c.sector[S[k]][idx[S[k]]][t]; m += c.ch4_fossil[S[k]][idx[S[k]]][t]; }
+      ffi.push(f);
+      r.push(c.ffi_base[t] > 1 ? f / c.ffi_base[t] : 1);      // fossil CO2 as a share of current policies
       removal.push(c.removal[idx.removal][t]);
-      ffi.push(c.ffi_base[t] * rr);
       land.push(c.land[idx.land][t]);
-      net.push(c.ffi_base[t] * rr - c.removal[idx.removal][t] + c.land[idx.land][t]);
-      ch4.push(c.ch4_base[t] * (P.ch4_fossil_share * rr + 1 - P.ch4_fossil_share) * (1 - c.methane[idx.methane][t]));
+      net.push(f - c.removal[idx.removal][t] + c.land[idx.land][t]);
+      ch4.push(m * c.methane_keep[idx.methane][t] + c.ch4_other[idx.methane][t]);
     }
     return { years: c.years, fossilRemaining: r, fossilCO2: ffi, landCO2: land, removal: removal, netCO2: net, methane: ch4,
-             landBase: c.land[0], netBase: c.ffi_base.map(function (v, t) { return v + c.land[0][t]; }) };
+             landBase: c.land_base, netBase: c.ffi_base.map(function (v, t) { return v + c.land_base[t]; }) };
   };
+  Model.prototype.defaults = function () { return this.D.levers.map(function (l) { return l.default || 0; }); };
   function sum(arr, years, a, b, f) { var s = 0; for (var i = 0; i < years.length; i++) if (years[i] >= a && years[i] <= b) s += f ? f(arr[i], i) : arr[i]; return s; }
   // Health gains from cleaner air, compared with current policies
   Model.prototype.health = function (choice, endYear) {

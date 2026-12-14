@@ -12,21 +12,27 @@ yrs = np.arange(2000, 2201)
 sl = slice(2000 - 1750, 2201 - 1750)
 P, OPT = lv.P, grid.OPT
 
-# --- per-option component curves (annual, 2000-2200) -------------------------
+# --- per-option component curves (annual, 2000-2200), in absolute units so the page only adds them up ---
+NONE = {"power": None, "electrify": None, "industry": None, "methane": 0, "removal": None, "land": None}
+fs, sh = P["ch4_fossil_share"], P["ffi_sector_shares"]
 comp = {"years": yrs.tolist(), "ffi_base": fr.base_series("CO2 FFI")[sl].round(3).tolist(),
-        "ch4_base": fr.base_series("CH4")[sl].round(2).tolist(), "sector": {}, "removal": [], "land": [], "methane": []}
+        "land_base": fr.base_series("CO2 AFOLU")[sl].round(3).tolist(),
+        "sector": {}, "ch4_fossil": {}, "removal": [], "land": [], "methane_keep": [], "ch4_other": []}
 for l in OPT["levers"]:
     for o in l["options"]:
-        v = o["value"]
-        if l["id"] in ("power", "electrify", "industry"):
-            comp["sector"].setdefault(l["id"], []).append(lv.sector_remaining(v)[sl].round(4).tolist())
-        elif l["id"] == "removal":
+        v, lid = o["value"], l["id"]
+        if lid in sh:      # this lever's own share of fossil CO2 (Gt) and of fossil-linked methane (Mt), before the methane lever
+            path = lambda var: lv.toward_high(var) if v == "rollback" else fr.base_series(var) * lv.sector_remaining(v)
+            comp["sector"].setdefault(lid, []).append((sh[lid] * path("CO2 FFI"))[sl].round(4).tolist())
+            comp["ch4_fossil"].setdefault(lid, []).append((fs * sh[lid] * path("CH4"))[sl].round(3).tolist())
+        elif lid == "removal":
             comp["removal"].append(lv.removal_curve(v)[sl].round(4).tolist())
-        elif l["id"] == "methane":
-            comp["methane"].append((v * lv.smoothstep(lv.Y, lv.T0, P["methane_full"]))[sl].round(4).tolist())
-        elif l["id"] == "land":
-            s = {"power": None, "electrify": None, "industry": None, "methane": 0, "removal": None, "land": v}
-            comp["land"].append(lv.emissions(s)[0]["CO2 AFOLU"][sl].round(3).tolist())
+        elif lid == "methane":
+            p0, p1 = lv.parts(dict(NONE)), lv.parts(dict(NONE, methane=v))
+            comp["methane_keep"].append(np.divide(p1["ch4_fossil"], p0["ch4_fossil"])[sl].round(5).tolist())
+            comp["ch4_other"].append(p1["ch4_other"][sl].round(3).tolist())
+        elif lid == "land":
+            comp["land"].append(lv.parts(dict(NONE, land=v))["land"][sl].round(3).tolist())
 
 # --- FaIR grid ---------------------------------------------------------------
 files = sorted(glob.glob(os.path.join(ROOT, "build", "parts", "*.npz")))
@@ -46,6 +52,7 @@ b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 data = {
     "levers": OPT["levers"], "parameters": P,
     "sources": json.load(open(os.path.join(ROOT, "data", "sources", "published_figures.json"))),
+    "scenarios": json.load(open(os.path.join(ROOT, "data", "sources", "scenarios.json"))),
     "removal": json.load(open(os.path.join(ROOT, "data", "sources", "removal.json"))),
     "delay": json.load(open(os.path.join(ROOT, "data", "results", "delay.json"))),
     "components": comp,

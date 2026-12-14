@@ -6,8 +6,8 @@ Status: first prototype. The figures have not yet been checked by a second perso
 
 ## What is real and what is simplified
 
-- **Temperatures and energy imbalance are real FaIR output.** Every one of the 3,072 lever combinations was run through [FaIR 2.2.5](https://github.com/OMS-NetZero/FAIR) with calibration 1.4.1. The page looks results up; it does not interpolate. To keep the build near 90 minutes on four cores, the prototype uses every fourth member of the 841-member calibrated ensemble (211 members). In spot checks this moved percentiles by up to about 0.05°C.
-- **The levers are our simplification.** Each lever lowers emissions along a smooth curve starting in 2026. The shapes and shares live in `data/parameters.json` and `data/lever_options.json`. The baseline ("current policies") is the CMIP7 ScenarioMIP `medium-extension` pathway shipped with FaIR's examples.
+- **Temperatures and energy imbalance are real FaIR output.** Every one of the 10,000 lever combinations was run through [FaIR 2.2.5](https://github.com/OMS-NetZero/FAIR) with calibration 1.4.1. The page looks results up; it does not interpolate. To keep the build to a few hours on four cores, the prototype uses every fourth member of the 841-member calibrated ensemble (211 members). In spot checks this moved percentiles by up to about 0.05°C.
+- **The levers move both ways from current policies.** Each lever lowers emissions along a smooth curve starting in 2026, or, set to "Rolled back", raises them over ten years onto the CMIP7 ScenarioMIP High pathway (`high-extension`, described by its authors as emissions as high as plausible with policy rollback; see `data/sources/scenarios.json`). The page shows each plan at 2035, 2050, 2100 and 2200 beside current policies. The shapes and shares live in `data/parameters.json` and `data/lever_options.json`. The baseline ("current policies") is the CMIP7 ScenarioMIP `medium-extension` pathway shipped with FaIR's examples.
 - **Health gains are scaled from published studies**, not from an air-quality model. See the "About" notes in the page for what that leaves open.
 - **Engineered carbon removal is capped at three evidence-based cases** (ceilings of 3, 6 and 10 Gt a year; the 3 Gt case assumes direct air capture fails). Each starts from the 2 million tonnes a year delivered today and compounds at 25 to 35% a year. The cases and their prices are planning assumptions in `data/sources/removal.json`. The page shows what removal changes in the user's plan, the tonnes cut versus removed, and two worked examples of starting one to three decades late (`scripts/delay.py`).
 - **Energy transition costs are not computed yet.** Only the carbon removal bill is.
@@ -34,7 +34,7 @@ Borrowed from Civic Interaction: every figure is labeled counted or modeled, wit
 
     pip install fair==2.2.5
     cd scripts
-    for i in 0 1 2 3; do python grid.py $i 4 & done; wait   # about 90 minutes; safe to stop and rerun, finished batches are kept
+    for i in 0 1 2 3; do python grid.py $i 4 & done; wait   # about three and a half hours; safe to stop and rerun, finished batches are kept
     python delay.py
     python export.py
     python validate.py

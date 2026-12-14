@@ -25,6 +25,21 @@ def sector_remaining(year_clean, delay=0):
     return 1 - P["max_sector_cut"] * smoothstep(Y - delay, T0, year_clean)
 
 
+def toward_high(var):
+    """A variable's path under 'Rolled back': the current-policies pathway blending into the CMIP7 High pathway."""
+    b, h = fr.base_series(var), fr.high_series(var)
+    return b + (h - b) * smoothstep(Y, T0, T0 + P["rollback_blend_years"])
+
+
+def fossil_linked(var, s, delay=0):
+    """The part of a variable tied to fossil fuel burning, summed over the three energy levers, in the variable's own units
+    per unit of fossil share. Each lever either scales the current-policies path or, rolled back, follows the High path."""
+    sh, b, total = P["ffi_sector_shares"], fr.base_series(var), 0
+    for k in ("power", "electrify", "industry"):
+        total = total + sh[k] * (toward_high(var) if s[k] == "rollback" else b * sector_remaining(s[k], delay))
+    return total
+
+
 def removal_curve(case, delay=0):
     """Engineered removal, GtCO2 a year: S-curve from today's counted amount to the case's ceiling."""
     if not case:
@@ -35,31 +50,36 @@ def removal_curve(case, delay=0):
     return np.where(Y - delay < T0, 0.0, curve)
 
 
-def emissions(s, delay=0):
-    """s: dict of lever settings (see data/lever_options.json). Returns (dict var->array, fossil share remaining).
-    delay: years the whole plan starts late; current policies continue until then."""
-    sh = P["ffi_sector_shares"]
-    r = (sh["power"] * sector_remaining(s["power"], delay) +
-         sh["electrify"] * sector_remaining(s["electrify"], delay) +
-         sh["industry"] * sector_remaining(s["industry"], delay))
-    ffi_b = fr.base_series("CO2 FFI")
-    removal = removal_curve(s["removal"], delay)
-    ffi = ffi_b * r - removal
-    # Forests and land: net land-use CO2 moves toward a target, never above baseline
+def parts(s, delay=0):
+    """The pieces the page adds up: gross fossil CO2, engineered removal, land CO2, fossil-linked and other methane."""
+    fs = P["ch4_fossil_share"]
+    ch4_b = fr.base_series("CH4")
+    if s["methane"] == "rollback":
+        keep, ch4_other = 1.0, (1 - fs) * toward_high("CH4")
+    else:   # the lever's cut applies to all remaining methane, including leaks from the fossil fuel still in use
+        keep = 1 - s["methane"] * smoothstep(Y - delay, T0, P["methane_full"])
+        ch4_other = (1 - fs) * ch4_b * keep
     afolu_b = fr.base_series("CO2 AFOLU")
     if s["land"] is None:
         afolu = afolu_b
-    else:
+    elif s["land"] == "rollback":
+        afolu = toward_high("CO2 AFOLU")
+    else:   # net land-use CO2 moves toward a target, never above baseline
         a0 = afolu_b[int(T0 + delay - 1750)]
         path = a0 + (s["land"] - a0) * smoothstep(Y - delay, T0, P["land_full"])
         afolu = np.where(Y - delay < T0, afolu_b, np.minimum(afolu_b, path))
-    # Methane: fossil-linked share falls with fossil use; the lever cuts the rest
-    ch4_b = fr.base_series("CH4")
-    fs = P["ch4_fossil_share"]
-    m = s["methane"] * smoothstep(Y - delay, T0, P["methane_full"])
-    ch4 = ch4_b * (fs * r + (1 - fs)) * (1 - m)
-    out = {"CO2 FFI": ffi, "CO2 AFOLU": afolu, "CH4": ch4}
-    # Clean-air side effect: co-pollutants from fossil combustion fall with fossil use
+    return {"fossil": fossil_linked("CO2 FFI", s, delay), "removal": removal_curve(s["removal"], delay), "land": afolu,
+            "ch4_fossil": fs * fossil_linked("CH4", s, delay) * keep, "ch4_other": ch4_other}
+
+
+def emissions(s, delay=0):
+    """s: dict of lever settings (see data/lever_options.json). Returns (dict var->array, fossil CO2 as a share of current policies).
+    delay: years the whole plan starts late; current policies continue until then (not used with 'rollback')."""
+    p = parts(s, delay)
+    out = {"CO2 FFI": p["fossil"] - p["removal"], "CO2 AFOLU": p["land"], "CH4": p["ch4_fossil"] + p["ch4_other"]}
+    # Clean-air side effect: co-pollutants from fossil combustion move with fossil use
     for var, phi in P["copollutant_fossil_share"].items():
-        out[var] = fr.base_series(var) * (phi * r + (1 - phi))
+        out[var] = (1 - phi) * fr.base_series(var) + phi * fossil_linked(var, s, delay)
+    ffi_b = fr.base_series("CO2 FFI")
+    r = np.divide(p["fossil"], ffi_b, out=np.ones_like(ffi_b), where=ffi_b > 1)
     return out, r

@@ -8,8 +8,8 @@ import json, os, numpy as np
 import fairrun as fr, levers as lv, grid
 
 PLANS = {
-    "steady": {"label": "A steady plan", "choice": [2, 2, 2, 2, 1, 2]},
-    "fastest": {"label": "Every lever at its fastest", "choice": [3, 3, 3, 3, 2, 3]},
+    "steady": {"label": "A steady plan", "choice": [3, 3, 3, 3, 2, 2]},
+    "fastest": {"label": "Every lever at its fastest", "choice": [4, 4, 4, 4, 3, 3]},
 }
 DELAYS = [0, 10, 20, 30]
 scen, meta = {}, {}
