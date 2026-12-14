@@ -1,0 +1,151 @@
+{
+ "_note": "Assumptions behind the 'fastest path to 1°C' scenarios. Each value is a modelling choice made for this study; 'basis' says what it leans on. None has been checked by a second person. Change a value here and rerun scripts/run_pathway.py.",
+ "start_year": 2026,
+ "end_year": 2300,
+ "max_sector_cut": 0.95,
+ "tiers": {
+  "ambitious": {
+   "label": "Ambitious",
+   "what": "Published net-zero roadmaps met in full, starting now.",
+   "sectors": {
+    "power": {
+     "lifetime": 30,
+     "ramp": 8,
+     "early_retirement": 0.02
+    },
+    "electrify": {
+     "lifetime": 17,
+     "ramp": 10,
+     "early_retirement": 0.0
+    },
+    "industry": {
+     "lifetime": 30,
+     "ramp": 15,
+     "early_retirement": 0.01
+    }
+   },
+   "methane_nonfossil_cut": 0.3,
+   "methane_full": 2040,
+   "n2o_cut": 0.2,
+   "n2o_full": 2050,
+   "hfc_cut": 0.85,
+   "hfc_full": 2047,
+   "land_zero_year": 2035,
+   "land_sink": -3.0,
+   "land_sink_year": 2050,
+   "removal_cap": 10.0,
+   "removal_growth": 0.4
+  },
+  "mobilization": {
+   "label": "Mobilization",
+   "what": "Wartime-style effort: the upper end of published potentials, with working equipment retired early.",
+   "sectors": {
+    "power": {
+     "lifetime": 30,
+     "ramp": 4,
+     "early_retirement": 0.05
+    },
+    "electrify": {
+     "lifetime": 17,
+     "ramp": 5,
+     "early_retirement": 0.03
+    },
+    "industry": {
+     "lifetime": 30,
+     "ramp": 8,
+     "early_retirement": 0.04
+    }
+   },
+   "methane_nonfossil_cut": 0.45,
+   "methane_full": 2035,
+   "n2o_cut": 0.4,
+   "n2o_full": 2050,
+   "hfc_cut": 0.95,
+   "hfc_full": 2040,
+   "land_zero_year": 2030,
+   "land_sink": -5.0,
+   "land_sink_year": 2050,
+   "removal_cap": 20.0,
+   "removal_growth": 0.4
+  }
+ },
+ "basis": {
+  "sectors": "Stock turnover. Each year a share of fossil-burning equipment equal to 1/lifetime, plus the early-retirement rate, is replaced by clean equipment once clean options take all new sales ('ramp' years from 2026). Lifetimes are round numbers for power plants, vehicles and heating, and industrial plant. Compare: IEA Net Zero Roadmap (2023) reaches net-zero energy CO2 in 2050 from a 2023 start.",
+  "methane": "UNEP/CCAC Global Methane Status Report 2025: maximum technically feasible reduction 32% below 2020 by 2030 and 37% by 2050 for all human-caused methane. Here fossil-linked methane falls with fossil use and the rest is cut by the stated share; the 45% in Mobilization assumes diet and food-waste change beyond technical measures.",
+  "n2o": "Round values; UNEP/FAO Global Nitrous Oxide Assessment (2024) is the reference to check them against.",
+  "hfc": "Kigali Amendment schedule (80-85% phase-down by the late 2040s) met in full; Mobilization goes faster and further.",
+  "land": "Roe et al. 2021: 8-13.8 GtCO2e a year of cost-effective land-based mitigation 2020-2050 (includes avoided emissions and farming). The land sink is assumed to saturate: it tapers to zero between 2100 and 2150.",
+  "removal": "Engineered removal starts from the 2 MtCO2 a year of novel removal counted in the State of CDR 2026 and grows along an S-curve at the stated starting growth rate (40% a year is the growth that report records) to the cap. Caps compare with that report's scenario totals for 2100: 15.3 GtCO2 (highest ambition) and 23.6 GtCO2 (delayed ambition), which include land."
+ },
+ "removal_start_gt": 0.002,
+ "removal_stretch_cap": 40.0,
+ "removal_stretch_growth": 0.5,
+ "land_taper": [
+  2100,
+  2150
+ ],
+ "ch4_fossil_share": 0.35,
+ "copollutant_fossil_share": {
+  "Sulfur": 0.9,
+  "NOx": 0.85,
+  "BC": 0.4,
+  "OC": 0.2,
+  "CO": 0.4,
+  "VOC": 0.5
+ },
+ "ffi_sector_shares": {
+  "power": 0.4,
+  "electrify": 0.3,
+  "industry": 0.3
+ },
+ "reflection": {
+  "start_year": 2035,
+  "ramp_years": 15,
+  "target": 1.0,
+  "termination_year": 2070,
+  "aerosol_efold_years": 1.0,
+  "basis": "Start year follows Smith 2020 (first deployment 2035 after aircraft development). Reflection is modelled as a global forcing with efficacy 1, adjusted in each ensemble member to hold the target; regional effects are not modelled. Aerosol lifetime from Parker and Irvine 2018."
+ },
+ "removal_cases": {
+  "_basis": "From the project's carbon removal scout (https://claude.ai/artifact/KENtUL4kgggFvTaj7Nq5nm). Engineered, long-lived removal only; planning assumptions, not forecasts. Applied on the Mobilization settings for every other lever.",
+  "dac_fails": {
+   "label": "Air capture fails",
+   "cap": 3.0,
+   "growth": 0.25,
+   "cap_range": [
+    1.5,
+    6
+   ],
+   "usd_per_tonne": [
+    100,
+    350
+   ]
+  },
+  "central": {
+   "label": "Central",
+   "cap": 6.0,
+   "growth": 0.3,
+   "cap_range": [
+    3,
+    10
+   ],
+   "usd_per_tonne": [
+    200,
+    550
+   ]
+  },
+  "high": {
+   "label": "High",
+   "cap": 10.0,
+   "growth": 0.35,
+   "cap_range": [
+    6,
+    15
+   ],
+   "usd_per_tonne": [
+    150,
+    400
+   ]
+  }
+ }
+}
