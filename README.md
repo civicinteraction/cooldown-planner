@@ -74,3 +74,7 @@ Energy costs and savings, build-speed limits, tipping points, sea level, food an
 ## Year-by-year schedule and technology comparisons
 
 `scripts/buildout.py` turns the Mobilization settings into a year-by-year schedule (clean share of new sales, fossil CO2, clean electricity to add, removal under the 3, 6 and 10 Gt ceilings, FaIR warming) and works out comparisons for nuclear, geothermal and surface reflection from the published figures in `data/sources/buildout_sources.json`. Results: `data/results/buildout/`. Needs the FaIR runs from `run_pathway.py` in `build/pathway`. It also estimates electricity demand from electrification (Energy Transitions Commission range), gigawatts from counted capacity factors, generation and battery investment from counted costs (IRENA), and jobs. Grids and demand-side equipment are not costed.
+
+## Cost ledger
+
+`scripts/costs.py` builds a 2026-2050 ledger for the Mobilization path: spending by line (generation, grids, storage, buildings, transport, industry, hydrogen, early plant closure, land, methane, removal), cash savings (fuel and fossil investment), and the net, by year (`data/results/costs/ledger.csv`). Health and avoided climate damage are reported beside the ledger, not netted. Run after `buildout.py`, `carbon_price.py` and `inaction.py`.

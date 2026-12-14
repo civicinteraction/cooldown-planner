@@ -128,7 +128,8 @@
   "grid_km_per_year": 2000000,
   "energy_methane_cut_2030": 0.75,
   "share_of_2050_cuts_from_tech_not_on_market": 0.35,
-  "energy_co2_cut_2030": 0.35
+  "energy_co2_cut_2030": 0.35,
+  "energy_methane_spending_to_2030_usd_bn": 75
  },
  "princeton_nza_2020": {
   "who": "Princeton University, Net-Zero America",
@@ -387,5 +388,127 @@
   "us_jobs_sustained_m": 5,
   "years": 15,
   "public_share_of_investment_max": 0.1
+ },
+ "etc_finance_2023": {
+  "who": "Energy Transitions Commission, Financing the Transition",
+  "when": "March 2023",
+  "kind": "modeled",
+  "model": "Net zero by 2050; capital investment 2021-2050, nominal, excluding cost of finance",
+  "url": "https://www.energy-transitions.org/wp-content/uploads/2023/03/ETC-Financing-the-Transition-ExecutiveSummary-compressed.pdf",
+  "retrieved": "2026-12-14",
+  "years": 30,
+  "usd_bn_per_year": {
+   "power_generation": 1300,
+   "power_networks": 900,
+   "power_flexibility_storage": 200,
+   "building_retrofits": 230,
+   "renewable_heating": 130,
+   "heat_pumps": 150,
+   "charging_and_refuelling": 130,
+   "sustainable_aviation": 70,
+   "shipping": 40,
+   "removals": 135,
+   "hydrogen": 80,
+   "industry": 70
+  },
+  "gross_usd_tn_per_year": 3.5,
+  "fossil_investment_avoided_usd_tn_per_year": 0.5,
+  "fuel_savings_usd_tn_per_year_average": [
+   0.4,
+   0.8
+  ],
+  "fuel_savings_usd_tn_per_year_by_2050": [
+   2,
+   3
+  ],
+  "ending_deforestation_usd_bn_per_year": 130,
+  "natural_removals_usd_bn_per_year": 100,
+  "early_coal_phaseout_payments_usd_bn_per_year": [
+   25,
+   50
+  ]
+ },
+ "ldes_council_2021": {
+  "who": "LDES Council with McKinsey, Net-zero power: Long-duration energy storage for a renewable grid",
+  "when": "November 2021",
+  "kind": "modeled",
+  "url": "https://www.mckinsey.com/capabilities/sustainability/our-insights/Net-zero-power-Long-duration-energy-storage-for-a-renewable-grid",
+  "retrieved": "2026-12-14",
+  "investment_usd_tn_by_2040": [
+   1.5,
+   3
+  ],
+  "twh_by_2040": [
+   85,
+   140
+  ]
+ },
+ "mckinsey_2022": {
+  "who": "McKinsey Global Institute, The net-zero transition",
+  "when": "January 2022",
+  "kind": "modeled",
+  "model": "NGFS Net Zero 2050 scenario; all spending on physical assets, including what would be spent anyway",
+  "url": "https://www.mckinsey.com/capabilities/sustainability/our-insights/the-economic-transformation-what-would-change-in-the-net-zero-transition",
+  "retrieved": "2026-12-14",
+  "total_usd_tn_2021_2050": 275,
+  "per_year_usd_tn": 9.2,
+  "increase_per_year_usd_tn": 3.5,
+  "stranded_power_assets_usd_tn": 2.1,
+  "jobs_gained_m": 202,
+  "jobs_lost_m": 187
+ },
+ "bnef_neo_2026": {
+  "who": "BloombergNEF, New Energy Outlook 2026",
+  "when": "May 2026",
+  "kind": "counted (2025) and modeled",
+  "url": "https://assets.bbhub.io/professional/sites/44/BNEF_20260515_NEO26-Exec-Sum.pdf",
+  "retrieved": "2026-12-14",
+  "investment_2025_usd_tn": 2.3,
+  "net_zero_2026_2030_usd_tn_per_year": 4.8,
+  "net_zero_2031_2035_usd_tn_per_year": 7.7,
+  "note": "Includes purchases of electric vehicles."
+ },
+ "bnef_grids_2024": {
+  "who": "BloombergNEF, Readying the Global Power Grid for Net Zero",
+  "when": "October 2024",
+  "kind": "modeled",
+  "url": "https://about.bnef.com/insights/clean-energy/readying-the-global-power-grid-for-net-zero/",
+  "retrieved": "2026-12-14",
+  "net_zero_grid_usd_bn_per_year_2030": 811
+ },
+ "imf_coal_2022": {
+  "who": "International Monetary Fund, The Great Carbon Arbitrage (Adrian, Bolton and Kleinnijenhuis)",
+  "when": "June 2022",
+  "kind": "modeled",
+  "url": "https://www.imf.org/en/blogs/articles/2022/06/08/how-replacing-coal-with-renewable-energy-could-pay-for-itself",
+  "retrieved": "2026-12-14",
+  "cost_usd_tn_present_value": 29,
+  "net_gain_usd_tn": 78,
+  "note": "Cost covers replacement renewables and compensation to coal companies; compensation to workers is excluded."
+ },
+ "heat_pumps_iea_2022": {
+  "who": "International Energy Agency, The Future of Heat Pumps",
+  "when": "November 2022",
+  "kind": "modeled",
+  "url": "https://www.iea.org/reports/the-future-of-heat-pumps/executive-summary",
+  "retrieved": "2026-12-14",
+  "extra_upfront_usd_bn_per_year_2030": 160,
+  "household_saving_usd_per_year": [
+   300,
+   900
+  ]
+ },
+ "ev_iea_2026": {
+  "who": "International Energy Agency, Global EV Outlook 2026",
+  "when": "May 2026",
+  "kind": "counted",
+  "url": "https://www.iea.org/reports/global-ev-outlook-2026/executive-summary",
+  "retrieved": "2026-12-14",
+  "ev_sales_2025_m": 20,
+  "share_of_bevs_in_china_cheaper_than_average_conventional_car": 0.7,
+  "electric_truck_price_multiple_of_diesel": [
+   2,
+   3
+  ]
  }
 }
