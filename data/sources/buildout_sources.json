@@ -510,5 +510,87 @@
    2,
    3
   ]
+ },
+ "meer_volts_2022": {
+  "who": "MEER's founder, interviewed on the Volts podcast (transcript)",
+  "when": "June 2022",
+  "kind": "claims by the proposer, not independently verified",
+  "url": "https://www.volts.wtf/p/volts-podcast-dr-ye-tao-on-a-grand",
+  "retrieved": "2026-12-15",
+  "share_of_agricultural_land": [
+   0.1,
+   0.15
+  ],
+  "albedo_gain_at_20pct_coverage": 0.1,
+  "all_glass_share_of_global_annual_energy": 0.03,
+  "glass_output_multiple_needed": 10,
+  "landfilled_pet_mt_per_year": 20,
+  "landfilled_glass_mt_per_year": 150,
+  "ground_cooling_under_test_mirror_c": 10,
+  "film_must_last_years": 5,
+  "note": "The founder said a full economic analysis had not been done."
+ },
+ "meer_site_2026": {
+  "who": "MEER website",
+  "when": "read December 2026",
+  "kind": "organization's own account",
+  "url": "https://www.meer.org/projects",
+  "agriculture_url": "https://meer.org/agriculture",
+  "retrieved": "2026-12-15",
+  "freetown_households": 55,
+  "indoor_cooling_c": [
+   3,
+   6
+  ],
+  "note": "The agriculture page says temperature reductions alone do not establish improvements in yield or water savings; crop work is at prototype or concept stage."
+ },
+ "shade_crops_laub_2022": {
+  "who": "Laub and colleagues, Agronomy for Sustainable Development 2022",
+  "when": "2022",
+  "kind": "counted (meta-analysis of 58 field studies, 38 crops)",
+  "url": "https://link.springer.com/article/10.1007/s13593-022-00783-7",
+  "retrieved": "2026-12-15",
+  "yield_pct_at_20pct_shade": {
+   "berries": 114,
+   "fruits": 114,
+   "fruity vegetables": 108,
+   "forages": 103
+  },
+  "yield_pct_at_40pct_shade": {
+   "maize": 45,
+   "grain legumes": 50,
+   "leafy vegetables": 86,
+   "forages": 93
+  }
+ },
+ "shade_crops_arizona_2019": {
+  "who": "Barron-Gafford and colleagues, Nature Sustainability 2019, as reported by the University of Arizona",
+  "when": "2019",
+  "kind": "counted (one dryland site, one summer)",
+  "url": "https://news.arizona.edu/news/agrivoltaics-proves-mutually-beneficial-across-food-water-energy-nexus",
+  "retrieved": "2026-12-15",
+  "chiltepin_yield_multiple": 3,
+  "cherry_tomato_yield_multiple": 2,
+  "jalapeno_water_loss_change": -0.65
+ },
+ "areas": {
+  "who": "US Census Bureau (states), USGS (Central Valley), FAO via Our World in Data (farmland), standard reference values (Earth, Brazil)",
+  "kind": "counted",
+  "retrieved": "2026-12-15",
+  "urls": [
+   "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html.html",
+   "https://ca.water.usgs.gov/projects/central-valley/about-central-valley.html",
+   "https://ourworldindata.org/global-land-for-agriculture"
+  ],
+  "km2": {
+   "earth_surface": 510072000,
+   "earth_land": 148940000,
+   "brazil": 8510346,
+   "texas": 695662,
+   "oklahoma": 181037,
+   "agricultural_land": 48000000,
+   "cropland": 16000000
+  },
+  "central_valley_sq_mi": 20000
  }
 }
