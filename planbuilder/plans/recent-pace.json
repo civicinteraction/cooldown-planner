@@ -1,0 +1,14 @@
+{
+  "name": "2025 pace continued",
+  "about": "Each country keeps starting what it finished in 2025, every year to 2045. No new lines, rules or training. An example to edit, not a forecast or a recommendation.",
+  "settings": {},
+  "actions": [
+    {"lever": "large_solar", "region": "us", "start": 2026, "end": 2045, "per_year": 28.6},
+    {"lever": "onshore_wind", "region": "us", "start": 2026, "end": 2045, "per_year": 6.9},
+    {"lever": "rooftop_solar", "region": "us", "start": 2026, "end": 2045, "per_year": 6.1},
+    {"lever": "batteries", "region": "us", "start": 2026, "end": 2045, "per_year": 46.5},
+    {"lever": "large_solar", "region": "in", "start": 2026, "end": 2045, "per_year": 28.6},
+    {"lever": "onshore_wind", "region": "in", "start": 2026, "end": 2045, "per_year": 6.3},
+    {"lever": "rooftop_solar", "region": "in", "start": 2026, "end": 2045, "per_year": 7.9}
+  ]
+}

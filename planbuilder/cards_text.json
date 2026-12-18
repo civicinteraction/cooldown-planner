@@ -1,0 +1,187 @@
+{
+  "large_solar": {
+    "name": "Large solar farms",
+    "kind": "build",
+    "unit": "GW",
+    "unit_long": "gigawatts started per year",
+    "what_it_is": "Ground-mounted solar plants that feed the high-voltage grid.",
+    "what_it_gives": "Electricity in daylight hours. Each gigawatt yields its capacity factor times 8,760 hours a year.",
+    "how_used": "Through the grid. The engine counts it as used up to the share of demand that wind and solar can serve as they produce, plus what batteries move to other hours. The rest counts as wasted.",
+    "in_the_way": [
+      {"obstacle": "Room on the grid. Past what the existing network can connect each year, every gigawatt needs long-distance line.", "loosened_by": ["lines", "permitting_reform", "rooftop_solar"]},
+      {"obstacle": "Years in the connection queue (United States).", "loosened_by": ["connection_reform"]},
+      {"obstacle": "Trained workers.", "loosened_by": ["training"]},
+      {"obstacle": "Midday power with nowhere to go once solar is a large share.", "loosened_by": ["batteries", "onshore_wind"]},
+      {"obstacle": "Land, and what lives on it.", "loosened_by": ["rooftop_solar", "onshore_wind"]}
+    ],
+    "who_decides": "Developers and their lenders, grid operators that study each connection, state and local governments that permit the site, and the utilities or companies that agree to buy the power.",
+    "learn_more": [
+      {"label": "Berkeley Lab, Utility-Scale Solar", "url": "https://emp.lbl.gov/utility-scale-solar"},
+      {"label": "Berkeley Lab, Queued Up (US connection queues)", "url": "https://emp.lbl.gov/queues"},
+      {"label": "JMK Research (India installations)", "url": "https://jmkresearch.com/"},
+      {"label": "The Nature Conservancy, Power of Place (siting and habitat)", "url": "https://www.nature.org/en-us/what-we-do/our-priorities/tackle-climate-change/climate-change-stories/power-of-place/"}
+    ],
+    "scale": ["us_queue_active_gw_2025", "in_stranded_gw_2025"]
+  },
+  "rooftop_solar": {
+    "name": "Rooftop and parking-lot solar",
+    "kind": "build",
+    "unit": "GW",
+    "unit_long": "gigawatts started per year",
+    "what_it_is": "Solar panels on homes, warehouses, stores and parking lots, connected to the local network.",
+    "what_it_gives": "Electricity where it is used, with no new land and no long-distance line. It costs more per gigawatt and takes more labor than a large farm.",
+    "how_used": "On site and through the local network. The engine does not limit it by grid room, which overlooks local network limits.",
+    "in_the_way": [
+      {"obstacle": "Higher cost per gigawatt than large farms.", "loosened_by": []},
+      {"obstacle": "More installer labor per gigawatt.", "loosened_by": ["training"]},
+      {"obstacle": "Midday power with nowhere to go once solar is a large share.", "loosened_by": ["batteries"]}
+    ],
+    "who_decides": "Households, building owners and businesses; local utilities and regulators that set connection rules and what exported power is paid.",
+    "learn_more": [
+      {"label": "Berkeley Lab, Tracking the Sun (US rooftop prices)", "url": "https://emp.lbl.gov/research-areas/tracking-sun"},
+      {"label": "IEEFA, residential rooftop solar in India", "url": "https://ieefa.org/resources/advancing-residential-rooftop-solar-adoption-india-under-pm-surya-ghar-yojana"}
+    ],
+    "scale": ["us_small_solar_capacity_2025_mw"]
+  },
+  "onshore_wind": {
+    "name": "Onshore wind farms",
+    "kind": "build",
+    "unit": "GW",
+    "unit_long": "gigawatts started per year",
+    "what_it_is": "Wind turbines on land, feeding the high-voltage grid.",
+    "what_it_gives": "Electricity day and night, more in some seasons than others. A gigawatt of wind yields more energy a year than a gigawatt of solar.",
+    "how_used": "Through the grid, usually far from cities, so wind leans on long-distance lines.",
+    "in_the_way": [
+      {"obstacle": "Room on the grid.", "loosened_by": ["lines", "permitting_reform"]},
+      {"obstacle": "Years in the connection queue (United States).", "loosened_by": ["connection_reform"]},
+      {"obstacle": "Slow recent growth: the record shows wind additions rising far more slowly than solar.", "loosened_by": []},
+      {"obstacle": "Trained workers.", "loosened_by": ["training"]}
+    ],
+    "who_decides": "Developers, grid operators, landowners who lease the sites, and county, state and national permitting bodies.",
+    "learn_more": [
+      {"label": "Berkeley Lab, Land-Based Wind Market Report", "url": "https://emp.lbl.gov/research-areas/land-based-wind-market-report"},
+      {"label": "American Clean Power, market reports", "url": "https://cleanpower.org/"},
+      {"label": "NREL, land use of wind plants", "url": "https://research-hub.nrel.gov/en/publications/land-use-requirements-of-modern-wind-power-plants-in-the-united-s/"}
+    ],
+    "scale": ["us_wind_ha_per_mw_project_area", "us_wind_capacity_2025_mw"]
+  },
+  "batteries": {
+    "name": "Grid batteries",
+    "kind": "build",
+    "unit": "GWh",
+    "unit_long": "gigawatt-hours started per year",
+    "what_it_is": "Large batteries that store electricity for a few hours.",
+    "what_it_gives": "No energy of their own. They move wind and solar power from hours of plenty to hours of need, so less is wasted.",
+    "how_used": "Each gigawatt-hour is taken to cycle 300 times a year at 85% efficiency. Those two numbers are placeholders.",
+    "in_the_way": [
+      {"obstacle": "Money.", "loosened_by": []},
+      {"obstacle": "Years in the connection queue (United States).", "loosened_by": ["connection_reform"]},
+      {"obstacle": "Trained workers.", "loosened_by": ["training"]}
+    ],
+    "who_decides": "Developers, utilities, grid operators and the regulators who decide how storage is paid.",
+    "learn_more": [
+      {"label": "American Clean Power, storage market data", "url": "https://cleanpower.org/"},
+      {"label": "IRENA, Renewable Power Generation Costs", "url": "https://www.irena.org/Publications/2025/Jun/Renewable-Power-Generation-Costs-in-2024"}
+    ],
+    "scale": ["us_storage_capacity_2025_mwh"]
+  },
+  "lines": {
+    "name": "Long-distance power lines",
+    "kind": "build",
+    "unit": "km",
+    "unit_long": "kilometers started per year (circuit kilometers in India)",
+    "what_it_is": "New high-voltage transmission lines that carry power from where wind and sun are strong to where people live.",
+    "what_it_gives": "Room on the grid. Each kilometer lets more large wind and solar connect. A line makes no energy itself.",
+    "how_used": "Finished lines add to grid room for good. Routine reinforcement of the existing network is counted separately, as the background amount the grid can connect each year.",
+    "in_the_way": [
+      {"obstacle": "The longest lead time of any card: about nine years in the United States, two to three and a half in India.", "loosened_by": ["permitting_reform"]},
+      {"obstacle": "Money.", "loosened_by": []}
+    ],
+    "who_decides": "Grid operators and utilities that plan lines, state utility commissions, federal land and environmental agencies, landowners along the route, and in India the central and state transmission utilities.",
+    "learn_more": [
+      {"label": "US Department of Energy, National Transmission Planning Study", "url": "https://www.energy.gov/gdo/national-transmission-planning-study"},
+      {"label": "Grid Strategies, Fewer New Miles", "url": "https://gridstrategiesllc.com/fewer-new-miles-strategic-industries-held-back-by-slow-pace-of-transmission/"},
+      {"label": "Niskanen Center, transmission permitting data", "url": "https://www.niskanencenter.org/contextualizing-electric-transmission-permitting-data-from-2010-to-2020/"},
+      {"label": "Ember, transmission gaps in India", "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf"}
+    ],
+    "scale": ["us_hv_miles_2024", "us_hv_miles_needed_per_year", "in_tx_target_ckm_per_year"]
+  },
+  "training": {
+    "name": "Trades training",
+    "kind": "build",
+    "unit": "thousand people",
+    "unit_long": "thousand people starting training per year",
+    "what_it_is": "Programs that train electricians, installers and construction workers for clean energy building.",
+    "what_it_gives": "A larger workforce. People who finish join the pool of trained workers for good.",
+    "how_used": "The engine has one pool of workers per country. It does not yet separate electricians from laborers or line workers.",
+    "in_the_way": [
+      {"obstacle": "Time: one to five years before a trainee is counted.", "loosened_by": []},
+      {"obstacle": "Money. The cost per trainee here is a placeholder with no source.", "loosened_by": []}
+    ],
+    "who_decides": "Unions and employers that run apprenticeships, community colleges and training institutes, and the governments that fund them.",
+    "learn_more": [
+      {"label": "US Bureau of Labor Statistics, electricians", "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm"},
+      {"label": "IREC, National Solar Jobs Census", "url": "https://irecusa.org/programs/solar-jobs-census/"},
+      {"label": "IRENA and ILO, Renewable Energy and Jobs", "url": "https://www.ilo.org/publications/renewable-energy-and-jobs-annual-review-2025"}
+    ],
+    "scale": ["us_solar_jobs_install_2024", "us_electricians_2025"]
+  },
+  "connection_reform": {
+    "name": "Grid connection reform",
+    "kind": "rule",
+    "unit": "rule",
+    "unit_long": "a rule change, decided in one year",
+    "what_it_is": "Changing how grid operators study and approve new connections, for example studying projects in groups instead of one at a time. United States only in this prototype.",
+    "what_it_gives": "A shorter wait. Projects started after the rule applies spend less time reaching a connection agreement.",
+    "how_used": "It moves a lead time on the solar, wind and battery cards. It builds nothing.",
+    "in_the_way": [
+      {"obstacle": "Evidence is thin. One region cut a study phase from over two years to about 90 days; the same report finds no strong evidence yet that connections overall have sped up.", "loosened_by": []},
+      {"obstacle": "Faster studies do not create room on the grid.", "loosened_by": ["lines"]}
+    ],
+    "who_decides": "The Federal Energy Regulatory Commission, the regional grid operators, and in Texas the state utility commission.",
+    "learn_more": [
+      {"label": "Grid Strategies and Brattle, interconnection progress report", "url": "https://gridstrategiesllc.com/wp-content/uploads/GS_Generator-Interconnection-Interim-Progress-Report.pdf"},
+      {"label": "Berkeley Lab, Queued Up", "url": "https://emp.lbl.gov/queues"}
+    ],
+    "scale": ["us_spp_cycle_months", "us_queue_active_gw_2025"]
+  },
+  "permitting_reform": {
+    "name": "Permitting reform for power lines",
+    "kind": "rule",
+    "unit": "rule",
+    "unit_long": "a rule change, decided in one year",
+    "what_it_is": "Changing how long environmental review, route approval and land rights take for new lines.",
+    "what_it_gives": "A shorter lead time for lines started after the rule applies.",
+    "how_used": "It moves a lead time on the power lines card. It builds nothing. The engine does not weigh what a faster review might miss.",
+    "in_the_way": [
+      {"obstacle": "The size of the effect is uncertain. The easy case assumes every review is as fast as the fastest on record; the hard case assumes no change.", "loosened_by": []},
+      {"obstacle": "Review exists to protect land, wildlife and communities. Shortening it is a trade-off this prototype does not measure.", "loosened_by": []}
+    ],
+    "who_decides": "National legislatures, environmental and land agencies, state commissions and the courts.",
+    "learn_more": [
+      {"label": "Niskanen Center, transmission permitting data", "url": "https://www.niskanencenter.org/contextualizing-electric-transmission-permitting-data-from-2010-to-2020/"},
+      {"label": "Clean Air Task Force, federal transmission permitting", "url": "https://www.catf.us/2024/07/from-decades-years-does-citap-program-progress-towards-faster-transmission-projects"}
+    ],
+    "scale": ["us_line_eis_years_max", "in_tx_delayed_share"]
+  },
+  "coal_retirement": {
+    "name": "Early coal plant retirement",
+    "kind": "wind-down",
+    "unit": "GW",
+    "unit_long": "gigawatts of coal plant scheduled to close per year",
+    "what_it_is": "Closing coal power plants ahead of schedule, with a payment to the owner.",
+    "what_it_gives": "Less coal burned once other supply can cover demand. Where gas plants fill the gap, emissions fall by about half per unit of electricity; where nothing can, the engine reports a shortfall.",
+    "how_used": "It lowers the ceiling on coal generation. It does not add supply.",
+    "in_the_way": [
+      {"obstacle": "Something else must cover the demand.", "loosened_by": ["large_solar", "onshore_wind", "rooftop_solar", "batteries"]},
+      {"obstacle": "Money for owners, and for workers and towns. Only the owner payment is counted here.", "loosened_by": []}
+    ],
+    "who_decides": "Plant owners, utility regulators, and national and state governments. In India most coal plants are publicly owned.",
+    "learn_more": [
+      {"label": "This project's write-up on winding down fossil fuels", "url": "https://claude.ai/artifact/JVbj3xevMPCe3NEwmVJNPa"},
+      {"label": "Ember, coal's role in India's electricity transition", "url": "https://ember-energy.org/latest-insights/coals-diminishing-role-in-indias-electricity-transition/"},
+      {"label": "US Energy Information Administration, coal retirements", "url": "https://www.eia.gov/todayinenergy/detail.php?id=67427"}
+    ],
+    "scale": ["in_coal_plf_fy2025"]
+  }
+}
