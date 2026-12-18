@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "data.json"), "utf8"));
-const E = require("./engine.js");
+const E = require("./web/engine.js");
 const problems = [];
 const BASES = ["counted", "modeled", "assumed"];
 let values = 0, byBasis = { counted: 0, modeled: 0, assumed: 0 };

@@ -7,7 +7,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
-const E = require("./engine.js");
+const E = require("./web/engine.js");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "data.json"), "utf8"));
 
 const args = process.argv.slice(2);

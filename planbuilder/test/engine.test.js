@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const E = require("../engine.js");
+const E = require("../web/engine.js");
 const data = require("../data/data.json");
 const plans = { recent: require("../plans/recent-pace.json"), lines: require("../plans/lines-first.json"), none: require("../plans/under-way-only.json") };
 const run = (plan, c = "mid", o) => E.runCase(plan, data, c, o);
