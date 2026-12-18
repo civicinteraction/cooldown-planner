@@ -1,0 +1,1293 @@
+{
+ "_about": "Saved source figures for the plan builder. Every number the engine uses is computed from these by planbuilder/scripts/build_data.py; none is typed into a card. basis: counted (someone counted it), modeled (a named model or plan produced it), announced (a stated plan), assumed (our placeholder, no source found). read: how the figure reached this file. Nothing here has been checked by a person against the primary source.",
+ "_read_default": "Fetched and read by an automated reader on December 18, 2026. Not person-checked.",
+ "files": {
+  "owid_energy_extract": {
+   "path": "planbuilder/sources/owid_energy_extract.csv",
+   "who": "Our World in Data energy dataset, electricity columns from Ember's Yearly Electricity Data and the Energy Institute",
+   "url": "https://github.com/owid/energy-data",
+   "retrieved": "2026-12-18",
+   "sha256_prefix_of_full_file": "266f2e2baad79753",
+   "basis": "counted",
+   "doesnt_settle": "Latest-year values are often revised. Generation includes small-scale solar estimates that differ between agencies."
+  }
+ },
+ "figures": {
+  "us_utility_solar_added_2025_gwac": {
+   "value": 28.6,
+   "unit": "GW AC",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Utility-Scale Solar 2026 edition",
+   "published": "2026-10",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-10/utility_scale_solar_2026_edition_slides.pdf",
+   "quote": "28.6 GWAC from 225 projects (slide 19)",
+   "doesnt_settle": "Plants larger than 5 MW AC only."
+  },
+  "us_utility_solar_cost_2025_usd_per_wac_median": {
+   "value": 1.77,
+   "unit": "USD per W AC",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Utility-Scale Solar 2026 edition",
+   "published": "2026-10",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-10/utility_scale_solar_2026_edition_slides.pdf",
+   "quote": "medians increased from $1.74/WAC in 2024 to $1.77/WAC in 2025 (slide 31)",
+   "doesnt_settle": "A median of 181 projects; individual projects vary widely and tariffs move the figure."
+  },
+  "us_utility_solar_cost_2025_usd_per_wac_mean": {
+   "value": 1.69,
+   "unit": "USD per W AC",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Utility-Scale Solar 2026 edition",
+   "published": "2026-10",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-10/utility_scale_solar_2026_edition_slides.pdf",
+   "quote": "The capacity-weighted mean is $1.69/WAC ($1.31/WDC)",
+   "doesnt_settle": "Same sample as the median."
+  },
+  "us_utility_solar_cost_2025_usd_per_wdc_mean": {
+   "value": 1.31,
+   "unit": "USD per W DC",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Utility-Scale Solar 2026 edition",
+   "published": "2026-10",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-10/utility_scale_solar_2026_edition_slides.pdf",
+   "quote": "The capacity-weighted mean is $1.69/WAC ($1.31/WDC)",
+   "doesnt_settle": "Used here only for the ratio of DC to AC capacity."
+  },
+  "us_utility_solar_cf_fleet": {
+   "value": 0.23,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Utility-Scale Solar 2026 edition",
+   "published": "2026-10",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-10/utility_scale_solar_2026_edition_slides.pdf",
+   "quote": "full-sample cumulative net capacity factor is 23% (slide 39)",
+   "doesnt_settle": "Varies by region and by year's weather."
+  },
+  "us_utility_solar_cf_new": {
+   "value": 0.25,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Utility-Scale Solar 2026 edition",
+   "published": "2026-10",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-10/utility_scale_solar_2026_edition_slides.pdf",
+   "quote": "First-year capacity factor for COD 2024 plants rose to 25% (slide 8)",
+   "doesnt_settle": "One year of plants; later sites may be less sunny."
+  },
+  "us_solar_added_2025_gwdc_total": {
+   "value": 43,
+   "unit": "GW DC",
+   "basis": "counted",
+   "who": "Solar Energy Industries Association and Wood Mackenzie",
+   "published": "2026-03-10",
+   "url": "https://seia.org/news/report-u-s-adds-43-gw-of-new-solar-capacity-in-2025/",
+   "quote": "The U.S. solar industry installed 43 gigawatts (GW) of new capacity in 2025",
+   "doesnt_settle": "Industry association count; all market segments together."
+  },
+  "us_small_solar_capacity_2025_mw": {
+   "value": 59506,
+   "unit": "MW",
+   "basis": "counted",
+   "who": "US Energy Information Administration",
+   "published": "2026",
+   "url": "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php",
+   "quote": "59,506 MW of small-scale solar PV generation capacity",
+   "doesnt_settle": "An estimate; small systems are not metered centrally."
+  },
+  "us_rooftop_cost_low_usd_per_w": {
+   "value": 2.4,
+   "unit": "USD per W",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Distributed Solar and Storage 2026 data update",
+   "published": "2026-08",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-08/distributed_solar_storage-2026_data_update_final.pdf",
+   "quote": "Median prices across the top-100 residential installers in 2025 ranged from $2.4 to $6.3/W (slide 38)",
+   "doesnt_settle": "The range across installers' medians, not a market median. The market median was in a chart the reader could not read."
+  },
+  "us_rooftop_cost_high_usd_per_w": {
+   "value": 6.3,
+   "unit": "USD per W",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Distributed Solar and Storage 2026 data update",
+   "published": "2026-08",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-08/distributed_solar_storage-2026_data_update_final.pdf",
+   "quote": "Median prices across the top-100 residential installers in 2025 ranged from $2.4 to $6.3/W (slide 38)",
+   "doesnt_settle": "Same as above."
+  },
+  "us_wind_added_2025_mw": {
+   "value": 6944,
+   "unit": "MW",
+   "basis": "counted",
+   "who": "American Clean Power Association, 2025 Annual Market Report",
+   "published": "2026-04",
+   "url": "https://cleanpower.org/wp-content/uploads/2026/04/ACP_2025_Annual_Market_Report_Public-1.pdf",
+   "quote": "developers added 34 land-based wind projects to the grid, totalling 6,944 MW of new capacity",
+   "doesnt_settle": "Industry association count."
+  },
+  "us_wind_capacity_2025_mw": {
+   "value": 160881,
+   "unit": "MW",
+   "basis": "counted",
+   "who": "American Clean Power Association, 2025 Annual Market Report",
+   "published": "2026-04",
+   "url": "https://cleanpower.org/wp-content/uploads/2026/04/ACP_2025_Annual_Market_Report_Public-1.pdf",
+   "quote": "Cumulative operating capacity for utility-scale wind at the end of 2025 had grown to 160,881 MW",
+   "doesnt_settle": "Industry association count."
+  },
+  "us_storage_added_2025_mw": {
+   "value": 16175,
+   "unit": "MW",
+   "basis": "counted",
+   "who": "American Clean Power Association, 2025 Annual Market Report",
+   "published": "2026-04",
+   "url": "https://cleanpower.org/wp-content/uploads/2026/04/ACP_2025_Annual_Market_Report_Public-1.pdf",
+   "quote": "developers added 177 storage projects, totalling 16,175 MW/46,520 MWh",
+   "doesnt_settle": "Utility-scale only."
+  },
+  "us_storage_added_2025_mwh": {
+   "value": 46520,
+   "unit": "MWh",
+   "basis": "counted",
+   "who": "American Clean Power Association, 2025 Annual Market Report",
+   "published": "2026-04",
+   "url": "https://cleanpower.org/wp-content/uploads/2026/04/ACP_2025_Annual_Market_Report_Public-1.pdf",
+   "quote": "developers added 177 storage projects, totalling 16,175 MW/46,520 MWh",
+   "doesnt_settle": "Utility-scale only."
+  },
+  "us_storage_capacity_2025_mwh": {
+   "value": 125549,
+   "unit": "MWh",
+   "basis": "counted",
+   "who": "American Clean Power Association, 2025 Annual Market Report",
+   "published": "2026-04",
+   "url": "https://cleanpower.org/wp-content/uploads/2026/04/ACP_2025_Annual_Market_Report_Public-1.pdf",
+   "quote": "Cumulative operating capacity for utility-scale energy storage grew to 45,266 MW/125,549 MWh by the end of 2025",
+   "doesnt_settle": "Utility-scale only."
+  },
+  "us_wind_cost_usd_per_kw": {
+   "value": 1700,
+   "unit": "USD per kW",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Land-Based Wind Market Report 2024 edition",
+   "published": "2024-08",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/land-based_wind_market_report_2024_edition_executive_summary.pdf",
+   "quote": "project costs have largely held steady at ~$1,700 on a capacity-weighted average basis",
+   "doesnt_settle": "Projects through 2023; the source text printed the unit as $/MW, read here as $/kW to match its regional figures. A newer edition exists and was not read."
+  },
+  "us_wind_cost_low_usd_per_kw": {
+   "value": 1320,
+   "unit": "USD per kW",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Land-Based Wind Market Report 2024 edition",
+   "published": "2024-08",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/land-based_wind_market_report_2024_edition_executive_summary.pdf",
+   "quote": "SPP at $1,320/kW ... described as the lowest-cost projects",
+   "doesnt_settle": "The cheapest region in 2022 and 2023."
+  },
+  "us_wind_cf_new": {
+   "value": 0.382,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Land-Based Wind Market Report 2024 edition",
+   "published": "2024-08",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/land-based_wind_market_report_2024_edition_executive_summary.pdf",
+   "quote": "The average capacity factor in 2023 was 33.5% on a fleet-wide basis and 38.2% among wind plants built in 2022",
+   "doesnt_settle": "2023 was one weather year; the best sites are used first."
+  },
+  "us_wind_cf_fleet": {
+   "value": 0.335,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Land-Based Wind Market Report 2024 edition",
+   "published": "2024-08",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/land-based_wind_market_report_2024_edition_executive_summary.pdf",
+   "quote": "The average capacity factor in 2023 was 33.5% on a fleet-wide basis",
+   "doesnt_settle": "One weather year."
+  },
+  "us_total_capacity_2025_mw": {
+   "value": 1280799,
+   "unit": "MW",
+   "basis": "counted",
+   "who": "US Energy Information Administration",
+   "published": "2026",
+   "url": "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php",
+   "quote": "the United States had 1,280,799 MW",
+   "doesnt_settle": "Utility-scale plants only."
+  },
+  "us_coal_share_capacity_2025": {
+   "value": 0.133,
+   "unit": "share",
+   "basis": "counted",
+   "who": "US Energy Information Administration",
+   "published": "2026",
+   "url": "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php",
+   "quote": "Coal: 13.3%",
+   "doesnt_settle": "Rounded share."
+  },
+  "us_gas_share_capacity_2025": {
+   "value": 0.4,
+   "unit": "share",
+   "basis": "counted",
+   "who": "US Energy Information Administration",
+   "published": "2026",
+   "url": "https://www.eia.gov/energyexplained/electricity/electricity-in-the-us-generation-capacity-and-sales.php",
+   "quote": "Natural gas: 40.0%",
+   "doesnt_settle": "Rounded share; includes peaking plants that run rarely."
+  },
+  "us_co2_lb_per_kwh_coal": {
+   "value": 2.31,
+   "unit": "lb CO2 per kWh",
+   "basis": "counted",
+   "who": "US Energy Information Administration",
+   "published": "2024",
+   "url": "https://www.eia.gov/tools/faqs/faq.php?id=74&t=11",
+   "quote": "Coal: 2.31 (2023)",
+   "doesnt_settle": "Smokestack CO2 only; no mining or methane leakage."
+  },
+  "us_co2_lb_per_kwh_gas": {
+   "value": 0.96,
+   "unit": "lb CO2 per kWh",
+   "basis": "counted",
+   "who": "US Energy Information Administration",
+   "published": "2024",
+   "url": "https://www.eia.gov/tools/faqs/faq.php?id=74&t=11",
+   "quote": "Natural gas: 0.96 (2023)",
+   "doesnt_settle": "Smokestack CO2 only; methane leaks upstream are not included."
+  },
+  "us_coal_cost_usd_per_mmbtu_2025": {
+   "value": 2.42,
+   "unit": "USD per MMBtu",
+   "basis": "counted",
+   "who": "US Energy Information Administration, Electric Power Annual table 7.4",
+   "published": "2026",
+   "url": "https://www.eia.gov/electricity/annual/html/epa_07_04.html",
+   "quote": "Coal (all ranks): 2.42 (2025)",
+   "doesnt_settle": "Fuel prices swing from year to year."
+  },
+  "us_gas_cost_usd_per_mmbtu_2025": {
+   "value": 3.85,
+   "unit": "USD per MMBtu",
+   "basis": "counted",
+   "who": "US Energy Information Administration, Electric Power Annual table 7.4",
+   "published": "2026",
+   "url": "https://www.eia.gov/electricity/annual/html/epa_07_04.html",
+   "quote": "Natural gas: 3.85 (2025)",
+   "doesnt_settle": "Fuel prices swing from year to year; gas was more than twice this in 2022."
+  },
+  "us_heat_rate_coal_mmbtu_per_mwh": {
+   "value": 10.5,
+   "unit": "MMBtu per MWh",
+   "basis": "assumed",
+   "who": "Recalled from EIA Electric Power Annual table 8.1; not reopened",
+   "published": "",
+   "url": "https://www.eia.gov/electricity/annual/",
+   "quote": "",
+   "read": "Recalled, not reopened. Treat as a placeholder.",
+   "doesnt_settle": "Needs a sourced value."
+  },
+  "us_heat_rate_gas_mmbtu_per_mwh": {
+   "value": 7.7,
+   "unit": "MMBtu per MWh",
+   "basis": "assumed",
+   "who": "Recalled from EIA Electric Power Annual table 8.1; not reopened",
+   "published": "",
+   "url": "https://www.eia.gov/electricity/annual/",
+   "quote": "",
+   "read": "Recalled, not reopened. Treat as a placeholder.",
+   "doesnt_settle": "Needs a sourced value."
+  },
+  "us_queue_years_to_operation": {
+   "value": 5,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Queued Up 2026 edition",
+   "published": "2026-06",
+   "url": "https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst",
+   "quote": "the timeline to reach commercial operations exceeds 5 years",
+   "doesnt_settle": "A typical value for regions with data; the source says more than 5."
+  },
+  "us_queue_years_to_agreement": {
+   "value": 3,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Queued Up 2026 edition",
+   "published": "2026-06",
+   "url": "https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst",
+   "quote": "the median duration from submitting a request to signing an IA was well over 3 years in 2025",
+   "doesnt_settle": "The source says well over 3."
+  },
+  "us_queue_active_gw_2025": {
+   "value": 2061,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Queued Up 2026 edition",
+   "published": "2026-06",
+   "url": "https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst",
+   "quote": "2,061 gigawatts (GW) of generation and storage capacity now actively seeking grid interconnection",
+   "doesnt_settle": "Most queued projects are never built: 13% of capacity requested from 2000 to 2020 had come online by the end of 2025."
+  },
+  "us_miso_phase1_days_after_reform": {
+   "value": 90,
+   "unit": "days",
+   "basis": "counted",
+   "who": "Grid Strategies and The Brattle Group for Advanced Energy United, Generator Interconnection Interim Progress Report",
+   "published": "2026-06",
+   "url": "https://gridstrategiesllc.com/wp-content/uploads/GS_Generator-Interconnection-Interim-Progress-Report.pdf",
+   "quote": "Phase 1 of the 2023 cluster took approximately 90 days compared to prior cycles which took over two years",
+   "doesnt_settle": "One study phase in one region. The same report says: There is not yet strong evidence that interconnection speed has improved."
+  },
+  "us_miso_phase1_years_before_reform": {
+   "value": 2,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Grid Strategies and The Brattle Group for Advanced Energy United, Generator Interconnection Interim Progress Report",
+   "published": "2026-06",
+   "url": "https://gridstrategiesllc.com/wp-content/uploads/GS_Generator-Interconnection-Interim-Progress-Report.pdf",
+   "quote": "prior cycles which took over two years",
+   "doesnt_settle": "The source says over two years."
+  },
+  "us_spp_cycle_months": {
+   "value": 18,
+   "unit": "months",
+   "basis": "announced",
+   "who": "Grid Strategies and The Brattle Group for Advanced Energy United, Generator Interconnection Interim Progress Report",
+   "published": "2026-06",
+   "url": "https://gridstrategiesllc.com/wp-content/uploads/GS_Generator-Interconnection-Interim-Progress-Report.pdf",
+   "quote": "scheduled to reach the GIA phase in May 2027, an 18-month cycle",
+   "doesnt_settle": "A schedule, not a result."
+  },
+  "us_hv_miles_2024": {
+   "value": 322,
+   "unit": "miles",
+   "basis": "counted",
+   "who": "Americans for a Clean Energy Grid and Grid Strategies, Fewer New Miles 2025",
+   "published": "2025-07",
+   "url": "https://cleanenergygrid.org/wp-content/uploads/2025/07/ACEG_Grid-Strategies_Fewer-New-Miles-2025.pdf",
+   "quote": "only 322 miles of new high-voltage transmission lines were completed",
+   "doesnt_settle": "Lines of 345 kilovolts and above only. Published by a group that advocates for more transmission."
+  },
+  "us_hv_miles_5yr_avg": {
+   "value": 345,
+   "unit": "miles per year",
+   "basis": "counted",
+   "who": "Americans for a Clean Energy Grid and Grid Strategies, Fewer New Miles 2025",
+   "published": "2025-07",
+   "url": "https://cleanenergygrid.org/wp-content/uploads/2025/07/ACEG_Grid-Strategies_Fewer-New-Miles-2025.pdf",
+   "quote": "the 345-mile annual average for high-voltage transmission",
+   "doesnt_settle": "Same scope as above."
+  },
+  "us_hv_miles_record_2013": {
+   "value": 4000,
+   "unit": "miles",
+   "basis": "counted",
+   "who": "Americans for a Clean Energy Grid and Grid Strategies, Fewer New Miles 2025",
+   "published": "2025-07",
+   "url": "https://cleanenergygrid.org/wp-content/uploads/2025/07/ACEG_Grid-Strategies_Fewer-New-Miles-2025.pdf",
+   "quote": "nearly 4,000 miles were built in 2013 alone",
+   "doesnt_settle": "The source says nearly 4,000."
+  },
+  "us_hv_miles_needed_per_year": {
+   "value": 5000,
+   "unit": "miles per year",
+   "basis": "modeled",
+   "who": "Americans for a Clean Energy Grid and Grid Strategies, citing US Department of Energy analysis",
+   "published": "2025-07",
+   "url": "https://cleanenergygrid.org/wp-content/uploads/2025/07/ACEG_Grid-Strategies_Fewer-New-Miles-2025.pdf",
+   "quote": "a build out of roughly 5,000 miles per year of high-capacity regional transmission is needed",
+   "doesnt_settle": "Shown for scale only; the engine does not use it. The scenario behind it was not read."
+  },
+  "us_ntp_2020_tw_miles": {
+   "value": 150,
+   "unit": "TW-miles",
+   "basis": "modeled",
+   "who": "US Department of Energy, National Transmission Planning Study, chapter 2",
+   "published": "2024-10",
+   "url": "https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-Chapter2.pdf",
+   "quote": "Compared to the estimated 2020 capacity of ~150 TW-miles",
+   "doesnt_settle": "An estimate of the whole network's size."
+  },
+  "us_ntp_multiple_low": {
+   "value": 2.4,
+   "unit": "times the 2020 system",
+   "basis": "modeled",
+   "who": "US Department of Energy, National Transmission Planning Study, scenario 90% emissions reduction by 2035",
+   "published": "2024-10",
+   "url": "https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-ExecutiveSummary.pdf",
+   "quote": "The U.S. transmission system expands to 2.4 to 3.5 times the size of the 2020 system by 2050",
+   "doesnt_settle": "A least-cost model result, not a requirement; less transmission is possible at higher cost."
+  },
+  "us_ntp_multiple_high": {
+   "value": 3.5,
+   "unit": "times the 2020 system",
+   "basis": "modeled",
+   "who": "US Department of Energy, National Transmission Planning Study, scenario 90% emissions reduction by 2035",
+   "published": "2024-10",
+   "url": "https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-ExecutiveSummary.pdf",
+   "quote": "The U.S. transmission system expands to 2.4 to 3.5 times the size of the 2020 system by 2050",
+   "doesnt_settle": "Same as above."
+  },
+  "us_ntp_wind_multiple_2050": {
+   "value": 9.5,
+   "unit": "times 2020 capacity",
+   "basis": "modeled",
+   "who": "US Department of Energy, National Transmission Planning Study, chapter 2, scenario 90% by 2035",
+   "published": "2024-10",
+   "url": "https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-Chapter2.pdf",
+   "quote": "2050 wind is 9-10 times with mid demand its 2020 capacity",
+   "doesnt_settle": "Midpoint of the stated 9 to 10."
+  },
+  "us_ntp_solar_multiple_2050": {
+   "value": 15,
+   "unit": "times 2020 capacity",
+   "basis": "modeled",
+   "who": "US Department of Energy, National Transmission Planning Study, chapter 2, scenario 90% by 2035",
+   "published": "2024-10",
+   "url": "https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-Chapter2.pdf",
+   "quote": "PV is 15 times its 2020 capacity",
+   "doesnt_settle": "Model result."
+  },
+  "us_line_rating_gw_assumed": {
+   "value": 3,
+   "unit": "GW per line",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Converts the study's TW-miles into line miles. Real lines carry from under 1 to more than 5 GW."
+  },
+  "us_miso_lrtp21_usd_bn": {
+   "value": 21.8,
+   "unit": "billion USD",
+   "basis": "announced",
+   "who": "American Public Power Association reporting the MISO board decision",
+   "published": "2024-12-12",
+   "url": "https://www.publicpower.org/periodical/article/miso-board-approves-historic-transmission-plan-strengthen-grid-reliability",
+   "quote": "LRTP Tranche 2.1: 24 projects, 3,631 miles, $21.8 billion",
+   "doesnt_settle": "An approved budget for a 765 kilovolt backbone, not a final cost."
+  },
+  "us_miso_lrtp21_miles": {
+   "value": 3631,
+   "unit": "miles",
+   "basis": "announced",
+   "who": "American Public Power Association reporting the MISO board decision",
+   "published": "2024-12-12",
+   "url": "https://www.publicpower.org/periodical/article/miso-board-approves-historic-transmission-plan-strengthen-grid-reliability",
+   "quote": "LRTP Tranche 2.1: 24 projects, 3,631 miles, $21.8 billion",
+   "doesnt_settle": "Planned miles."
+  },
+  "us_jtiq_usd_bn": {
+   "value": 1.6,
+   "unit": "billion USD",
+   "basis": "announced",
+   "who": "American Public Power Association reporting the MISO board decision",
+   "published": "2024-12-12",
+   "url": "https://www.publicpower.org/periodical/article/miso-board-approves-historic-transmission-plan-strengthen-grid-reliability",
+   "quote": "JTIQ: five projects, 490 miles, $1.6 billion, enabling 28 GW of new generation",
+   "doesnt_settle": "One planning study at one regional seam; the 28 GW is the planners' estimate."
+  },
+  "us_jtiq_miles": {
+   "value": 490,
+   "unit": "miles",
+   "basis": "announced",
+   "who": "American Public Power Association reporting the MISO board decision",
+   "published": "2024-12-12",
+   "url": "https://www.publicpower.org/periodical/article/miso-board-approves-historic-transmission-plan-strengthen-grid-reliability",
+   "quote": "JTIQ: five projects, 490 miles, $1.6 billion, enabling 28 GW of new generation",
+   "doesnt_settle": "Same as above."
+  },
+  "us_jtiq_gw_enabled": {
+   "value": 28,
+   "unit": "GW",
+   "basis": "modeled",
+   "who": "American Public Power Association reporting the MISO board decision",
+   "published": "2024-12-12",
+   "url": "https://www.publicpower.org/periodical/article/miso-board-approves-historic-transmission-plan-strengthen-grid-reliability",
+   "quote": "JTIQ: five projects, 490 miles, $1.6 billion, enabling 28 GW of new generation",
+   "doesnt_settle": "Same as above."
+  },
+  "us_line_eis_years_avg": {
+   "value": 4.3,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Clean Air Task Force and ClearPath, published by the Niskanen Center",
+   "published": "2024-03-18",
+   "url": "https://www.niskanencenter.org/contextualizing-electric-transmission-permitting-data-from-2010-to-2020/",
+   "quote": "Permitting review timelines average 4.3 years, ranging from a minimum of 1 year to a maximum of 11 years",
+   "doesnt_settle": "33 long lines that needed a federal environmental impact statement, 2010 to 2020. Most lines are short and need none. Time before the formal notice is not counted."
+  },
+  "us_line_eis_years_min": {
+   "value": 1,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Clean Air Task Force and ClearPath, published by the Niskanen Center",
+   "published": "2024-03-18",
+   "url": "https://www.niskanencenter.org/contextualizing-electric-transmission-permitting-data-from-2010-to-2020/",
+   "quote": "ranging from a minimum of 1 year to a maximum of 11 years",
+   "doesnt_settle": "Same sample."
+  },
+  "us_line_eis_years_max": {
+   "value": 11,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Clean Air Task Force and ClearPath, published by the Niskanen Center",
+   "published": "2024-03-18",
+   "url": "https://www.niskanencenter.org/contextualizing-electric-transmission-permitting-data-from-2010-to-2020/",
+   "quote": "ranging from a minimum of 1 year to a maximum of 11 years",
+   "doesnt_settle": "Same sample."
+  },
+  "us_line_eis_years_median": {
+   "value": 3.7,
+   "unit": "years",
+   "basis": "counted",
+   "who": "Clean Air Task Force and ClearPath, published by the Niskanen Center",
+   "published": "2024-03-18",
+   "url": "https://www.niskanencenter.org/contextualizing-electric-transmission-permitting-data-from-2010-to-2020/",
+   "quote": "EIS review timelines have a median of 3.7 years",
+   "doesnt_settle": "Same sample."
+  },
+  "us_line_other_stages_years_assumed": {
+   "value": 5,
+   "unit": "years",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Planning, state approval, land rights and construction of a long US line, outside the federal review. One counted case: the Cardinal-Hickory Creek line was approved in 2011 and finished after more than a decade (Grid Strategies, 2025)."
+  },
+  "us_solar_jobs_install_2024": {
+   "value": 178713,
+   "unit": "jobs",
+   "basis": "counted",
+   "who": "Interstate Renewable Energy Council, National Solar Jobs Census 2024, via Solar Power World",
+   "published": "2025-11",
+   "url": "https://www.solarpowerworldonline.com/2025/11/solar-jobs-stayed-level-in-2024-but-impacts-of-obbba-still-tbd/",
+   "quote": "There were 178,713 jobs in installation and project development, nearly two-thirds of all solar jobs",
+   "doesnt_settle": "A survey estimate. Shown as a cross-check on the engine's starting workforce; not used to compute it."
+  },
+  "us_solar_jobs_growth_2023": {
+   "value": 0.059,
+   "unit": "share per year",
+   "basis": "counted",
+   "who": "Interstate Renewable Energy Council, National Solar Jobs Census 2023, via PV Tech headline",
+   "published": "2024-09",
+   "url": "https://www.pv-tech.org/irec-us-adds-15564-solar-jobs-in-2023-up-5-9-yoy/",
+   "quote": "IREC: US adds 15,564 solar jobs in 2023, up 5.9% YoY",
+   "read": "Headline only, from a search result on December 18, 2026. Article not opened.",
+   "doesnt_settle": "One year of growth in one country. Says nothing about how fast a workforce could grow in an all-out effort."
+  },
+  "world_renewable_jobs_growth_2024": {
+   "value": 0.023,
+   "unit": "share per year",
+   "basis": "counted",
+   "who": "International Renewable Energy Agency and International Labour Organization, Annual Review 2025",
+   "published": "2026-01",
+   "url": "https://www.irena.org/News/pressreleases/2026/Jan/Renewables-Jobs-See-First-Slowdown-Amid-Global-Deployment-Growth",
+   "quote": "jobs in the sector only increased by 2.3% from 2023, reaching 16.6 million in 2024",
+   "doesnt_settle": "A slow year worldwide, with record installations. Jobs and installations do not move together."
+  },
+  "workforce_growth_easy_assumed": {
+   "value": 0.12,
+   "unit": "share per year",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "How fast a trained building workforce can grow each year without a dedicated training program."
+  },
+  "us_electrician_apprenticeship_years_low": {
+   "value": 4,
+   "unit": "years",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "quote": "Most electricians learn their trade in a 4- or 5-year apprenticeship program",
+   "doesnt_settle": "Electricians only. Solar installers and laborers train faster."
+  },
+  "us_electrician_apprenticeship_years_high": {
+   "value": 5,
+   "unit": "years",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "quote": "Most electricians learn their trade in a 4- or 5-year apprenticeship program",
+   "doesnt_settle": "Same as above."
+  },
+  "us_electricians_2025": {
+   "value": 821000,
+   "unit": "jobs",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "quote": "Electricians held about 821,000 jobs in 2025",
+   "doesnt_settle": "All electricians, most of whom do not work on power plants. Shown for scale only."
+  },
+  "training_lead_short_assumed": {
+   "value": 1,
+   "unit": "years",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Training time for installers and laborers who do not need a full electrician apprenticeship."
+  },
+  "us_training_cost_usd_assumed": {
+   "value": 20000,
+   "unit": "USD per trainee",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source found.",
+   "doesnt_settle": "Everything. This is the weakest number in the United States cards."
+  },
+  "in_training_cost_usd_assumed": {
+   "value": 2000,
+   "unit": "USD per trainee",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source found.",
+   "doesnt_settle": "Everything. This is the weakest number in the India cards."
+  },
+  "jobs_utility_solar_per_mw": {
+   "value": 2.3,
+   "unit": "job-years per MW built",
+   "basis": "modeled",
+   "who": "Rutovitz, Briggs, Dominish and Nagrath, Renewable Energy Employment in Australia: Methodology, UTS Institute for Sustainable Futures",
+   "published": "2020",
+   "url": "https://opus.lib.uts.edu.au/bitstream/10453/143772/2/RE-Employment-methodology-FINAL.pdf",
+   "quote": "Utility solar: construction 2.3",
+   "doesnt_settle": "Derived from Australian industry surveys. Used here for the United States and India as a stand-in; labor per megawatt is likely higher in India."
+  },
+  "jobs_rooftop_solar_per_mw": {
+   "value": 5.8,
+   "unit": "job-years per MW built",
+   "basis": "modeled",
+   "who": "Rutovitz, Briggs, Dominish and Nagrath, UTS Institute for Sustainable Futures",
+   "published": "2020",
+   "url": "https://opus.lib.uts.edu.au/bitstream/10453/143772/2/RE-Employment-methodology-FINAL.pdf",
+   "quote": "Rooftop PV: construction 5.8",
+   "doesnt_settle": "Same as above."
+  },
+  "jobs_wind_per_mw": {
+   "value": 2.8,
+   "unit": "job-years per MW built",
+   "basis": "modeled",
+   "who": "Rutovitz, Briggs, Dominish and Nagrath, UTS Institute for Sustainable Futures",
+   "published": "2020",
+   "url": "https://opus.lib.uts.edu.au/bitstream/10453/143772/2/RE-Employment-methodology-FINAL.pdf",
+   "quote": "Onshore wind: construction 2.8",
+   "doesnt_settle": "Same as above."
+  },
+  "jobs_battery_per_mw": {
+   "value": 4.7,
+   "unit": "job-years per MW built",
+   "basis": "modeled",
+   "who": "Rutovitz, Briggs, Dominish and Nagrath, UTS Institute for Sustainable Futures",
+   "published": "2020",
+   "url": "https://opus.lib.uts.edu.au/bitstream/10453/143772/2/RE-Employment-methodology-FINAL.pdf",
+   "quote": "utility batteries (construction 4.7)",
+   "doesnt_settle": "Same as above; per megawatt of power, converted here to energy using the 2025 US fleet's hours of storage."
+  },
+  "us_solar_acres_per_mwdc_fixed": {
+   "value": 2.8,
+   "unit": "acres per MW DC",
+   "basis": "counted",
+   "who": "Bolinger and Bolinger, Lawrence Berkeley National Laboratory, Land Requirements for Utility-Scale PV",
+   "published": "2022",
+   "url": "https://emp.lbl.gov/sites/default/files/emp-files/land_requirements_for_utility-scale_pv.pdf",
+   "quote": "Power density: 0.35 MWDC/acre (2.8 acres/MWDC) for fixed-tilt and 0.24 MWDC/acre (4.2 acres/MWDC) for tracking",
+   "doesnt_settle": "Median of plants built by 2019. Says nothing about what kind of land was used or what lived there."
+  },
+  "us_solar_acres_per_mwdc_tracking": {
+   "value": 4.2,
+   "unit": "acres per MW DC",
+   "basis": "counted",
+   "who": "Bolinger and Bolinger, Lawrence Berkeley National Laboratory, Land Requirements for Utility-Scale PV",
+   "published": "2022",
+   "url": "https://emp.lbl.gov/sites/default/files/emp-files/land_requirements_for_utility-scale_pv.pdf",
+   "quote": "Power density: 0.35 MWDC/acre (2.8 acres/MWDC) for fixed-tilt and 0.24 MWDC/acre (4.2 acres/MWDC) for tracking",
+   "doesnt_settle": "Same as above. 96% of new US capacity in 2025 used tracking (Berkeley Lab, 2026)."
+  },
+  "us_wind_ha_per_mw_permanent": {
+   "value": 0.3,
+   "unit": "hectares per MW",
+   "basis": "counted",
+   "who": "Denholm, Hand, Jackson and Ong, National Renewable Energy Laboratory, Land-Use Requirements of Modern Wind Power Plants in the United States",
+   "published": "2009",
+   "url": "https://tethys.pnnl.gov/sites/default/files/publications/Denholm_et_al_2009.pdf",
+   "quote": "The overall average direct impact area is 0.3 ± 0.3 hectares/MW for permanent impact",
+   "doesnt_settle": "Roads, pads and substations only, from 93 older projects. Turbines are now larger. Does not measure effects on birds, bats or habitat beyond the footprint."
+  },
+  "us_wind_ha_per_mw_direct_total": {
+   "value": 1.0,
+   "unit": "hectares per MW",
+   "basis": "counted",
+   "who": "Denholm, Hand, Jackson and Ong, National Renewable Energy Laboratory",
+   "published": "2009",
+   "url": "https://tethys.pnnl.gov/sites/default/files/publications/Denholm_et_al_2009.pdf",
+   "quote": "a total direct surface area disruption of about 1.0 ± 0.7 hectares/MW",
+   "doesnt_settle": "Permanent plus temporary disturbance."
+  },
+  "us_wind_ha_per_mw_project_area": {
+   "value": 34.5,
+   "unit": "hectares per MW",
+   "basis": "counted",
+   "who": "Denholm, Hand, Jackson and Ong, National Renewable Energy Laboratory",
+   "published": "2009",
+   "url": "https://tethys.pnnl.gov/sites/default/files/publications/Denholm_et_al_2009.pdf",
+   "quote": "34.5 ± 22.4 hectares/MW, from 161 projects",
+   "doesnt_settle": "The whole area a wind farm is spread across; most of it stays in farming or grazing. Shown on the card, not counted in the land meter."
+  },
+  "in_utility_solar_added_2025_gw": {
+   "value": 28.6,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "JMK Research and Analytics, from Ministry of New and Renewable Energy data",
+   "published": "2026-01-12",
+   "url": "https://jmkresearch.com/india-adds-record-37-9-gw-of-solar-and-6-3-gw-of-wind-capacity-in-cy2025/",
+   "quote": "India added about 28.6 GW of new utility-scale solar capacity in CY2025",
+   "doesnt_settle": "Calendar year; Mercom counted 36.6 GW of solar in total against JMK's 37.9."
+  },
+  "in_rooftop_solar_added_2025_gw": {
+   "value": 7.9,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "JMK Research and Analytics, from Ministry of New and Renewable Energy data",
+   "published": "2026-01-12",
+   "url": "https://jmkresearch.com/india-adds-record-37-9-gw-of-solar-and-6-3-gw-of-wind-capacity-in-cy2025/",
+   "quote": "India added about 7.9 GW of new rooftop solar capacity in 2025, a 72% increase compared to 2024",
+   "doesnt_settle": "Same as above."
+  },
+  "in_solar_added_2025_gw_total": {
+   "value": 37.9,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "JMK Research and Analytics, from Ministry of New and Renewable Energy data",
+   "published": "2026-01-12",
+   "url": "https://jmkresearch.com/india-adds-record-37-9-gw-of-solar-and-6-3-gw-of-wind-capacity-in-cy2025/",
+   "quote": "adding nearly 37.9 GW of solar and 6.3 GW of wind capacity",
+   "doesnt_settle": "Same as above."
+  },
+  "in_wind_added_2025_gw": {
+   "value": 6.3,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "JMK Research and Analytics, from Ministry of New and Renewable Energy data",
+   "published": "2026-01-12",
+   "url": "https://jmkresearch.com/india-adds-record-37-9-gw-of-solar-and-6-3-gw-of-wind-capacity-in-cy2025/",
+   "quote": "about 6.3 GW of new capacity was added in 2025, nearly twice the 3.4 GW capacity added during 2024",
+   "doesnt_settle": "Same as above."
+  },
+  "in_solar_capacity_2025_gw": {
+   "value": 135.81,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Central Electricity Authority of India, via Power Peak Digest",
+   "published": "2026-01-20",
+   "url": "https://powerpeakdigest.com/indias-installed-power-capacity-crosses-513-gw-by-end-2025/",
+   "quote": "Solar: 135.81 GW (as of December 31, 2025)",
+   "doesnt_settle": "Read from a news summary of the authority's report, not the report itself."
+  },
+  "in_wind_capacity_2025_gw": {
+   "value": 54.51,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Central Electricity Authority of India, via Power Peak Digest",
+   "published": "2026-01-20",
+   "url": "https://powerpeakdigest.com/indias-installed-power-capacity-crosses-513-gw-by-end-2025/",
+   "quote": "Wind: 54.51 GW",
+   "doesnt_settle": "Same as above."
+  },
+  "in_coal_capacity_2025_gw": {
+   "value": 219.61,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Central Electricity Authority of India, via Power Peak Digest",
+   "published": "2026-01-20",
+   "url": "https://powerpeakdigest.com/indias-installed-power-capacity-crosses-513-gw-by-end-2025/",
+   "quote": "Coal: 219.61 GW",
+   "doesnt_settle": "About 2 GW of coal was temporarily removed from the count in 2025. India is still building coal plants; the engine does not."
+  },
+  "in_lignite_capacity_2025_gw": {
+   "value": 6.62,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Central Electricity Authority of India, via Power Peak Digest",
+   "published": "2026-01-20",
+   "url": "https://powerpeakdigest.com/indias-installed-power-capacity-crosses-513-gw-by-end-2025/",
+   "quote": "Lignite: 6.62 GW",
+   "doesnt_settle": "Same as above."
+  },
+  "in_gas_capacity_2025_gw": {
+   "value": 20.12,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Central Electricity Authority of India, via Power Peak Digest",
+   "published": "2026-01-20",
+   "url": "https://powerpeakdigest.com/indias-installed-power-capacity-crosses-513-gw-by-end-2025/",
+   "quote": "Gas: 20.12 GW",
+   "doesnt_settle": "4.4 GW of gas was temporarily removed from the count in 2025."
+  },
+  "in_solar_cost_crore_per_mw": {
+   "value": 3.5,
+   "unit": "crore INR per MW",
+   "basis": "counted",
+   "who": "Central Transmission Utility of India benchmark, via Energetica India",
+   "published": "2026-09-05",
+   "url": "https://www.energetica-india.net/news/ctuil-revises-benchmark-costs-land-requirements-for-solar-wind-and-bess-projects",
+   "quote": "the project cost for solar has been set at INR 3.5 crore/MW",
+   "doesnt_settle": "A regulator's benchmark for checking developers' finances, not a survey of what projects cost."
+  },
+  "in_wind_cost_crore_per_mw": {
+   "value": 6.0,
+   "unit": "crore INR per MW",
+   "basis": "counted",
+   "who": "Central Transmission Utility of India benchmark, via Energetica India",
+   "published": "2026-09-05",
+   "url": "https://www.energetica-india.net/news/ctuil-revises-benchmark-costs-land-requirements-for-solar-wind-and-bess-projects",
+   "quote": "For wind projects, the benchmark cost is INR 6 crore/MW",
+   "doesnt_settle": "Same as above."
+  },
+  "in_bess_cost_crore_per_mwh": {
+   "value": 0.8,
+   "unit": "crore INR per MWh",
+   "basis": "counted",
+   "who": "Central Transmission Utility of India benchmark, via Energetica India",
+   "published": "2026-09-05",
+   "url": "https://www.energetica-india.net/news/ctuil-revises-benchmark-costs-land-requirements-for-solar-wind-and-bess-projects",
+   "quote": "CTUIL has set a benchmark project cost of INR 0.80 crore/MWh",
+   "doesnt_settle": "Same as above."
+  },
+  "in_solar_acres_per_mw": {
+   "value": 3,
+   "unit": "acres per MW",
+   "basis": "counted",
+   "who": "Central Transmission Utility of India benchmark, via Energetica India",
+   "published": "2026-09-05",
+   "url": "https://www.energetica-india.net/news/ctuil-revises-benchmark-costs-land-requirements-for-solar-wind-and-bess-projects",
+   "quote": "the land requirement remains unchanged at 3 acres/MW",
+   "doesnt_settle": "A benchmark. Says nothing about what the land was used for before."
+  },
+  "in_wind_acres_per_mw": {
+   "value": 0.25,
+   "unit": "acres per MW",
+   "basis": "counted",
+   "who": "Central Transmission Utility of India benchmark, via Energetica India",
+   "published": "2026-09-05",
+   "url": "https://www.energetica-india.net/news/ctuil-revises-benchmark-costs-land-requirements-for-solar-wind-and-bess-projects",
+   "quote": "with the land requirement retained at 0.25 acres/MW",
+   "doesnt_settle": "Footprint only, not the area a wind farm is spread across."
+  },
+  "in_rooftop_cost_inr_3kw": {
+   "value": 170000,
+   "unit": "INR for a 3 kW system",
+   "basis": "counted",
+   "who": "Institute for Energy Economics and Financial Analysis and JMK Research, Advancing residential rooftop solar adoption in India",
+   "published": "2025-10",
+   "url": "https://ieefa.org/sites/default/files/2025-10/Advancing%20residential%20rooftop%20solar%20adoption%20in%20India.pdf",
+   "quote": "Overall cost = INR 1.7 lakh (USD 1,955) for 3kW; Benchmark cost = INR 1.45 lakh (USD 1,668) for 3kW",
+   "doesnt_settle": "Small home systems before subsidy; larger commercial roofs cost less per kilowatt."
+  },
+  "in_rooftop_benchmark_inr_3kw": {
+   "value": 145000,
+   "unit": "INR for a 3 kW system",
+   "basis": "counted",
+   "who": "Institute for Energy Economics and Financial Analysis and JMK Research",
+   "published": "2025-10",
+   "url": "https://ieefa.org/sites/default/files/2025-10/Advancing%20residential%20rooftop%20solar%20adoption%20in%20India.pdf",
+   "quote": "Benchmark cost = INR 1.45 lakh (USD 1,668) for 3kW",
+   "doesnt_settle": "Same as above."
+  },
+  "in_coal_cost_inr_per_kwh": {
+   "value": 4.78,
+   "unit": "INR per kWh",
+   "basis": "modeled",
+   "who": "Ember, Coal's diminishing role in India's electricity transition",
+   "published": "2025-10",
+   "url": "https://ember-energy.org/latest-insights/coals-diminishing-role-in-indias-electricity-transition/coal-power-to-get-costlier/",
+   "quote": "around INR 4.78/kWh (USD 54/MWh)",
+   "doesnt_settle": "Fixed and fuel charges together for the existing coal fleet. Used here only for the exchange rate it implies. The fuel part alone was not found, so India's fuel bill is not computed."
+  },
+  "in_coal_cost_usd_per_mwh": {
+   "value": 54,
+   "unit": "USD per MWh",
+   "basis": "modeled",
+   "who": "Ember, Coal's diminishing role in India's electricity transition",
+   "published": "2025-10",
+   "url": "https://ember-energy.org/latest-insights/coals-diminishing-role-in-indias-electricity-transition/coal-power-to-get-costlier/",
+   "quote": "around INR 4.78/kWh (USD 54/MWh)",
+   "doesnt_settle": "Same as above."
+  },
+  "in_coal_plf_normative": {
+   "value": 0.85,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Ember, Coal's diminishing role in India's electricity transition",
+   "published": "2025-10",
+   "url": "https://ember-energy.org/latest-insights/coals-diminishing-role-in-indias-electricity-transition/coal-power-to-get-costlier/",
+   "quote": "Normative levels are around 85%",
+   "doesnt_settle": "A regulatory norm for how hard a coal plant can run, used here as the ceiling for both countries."
+  },
+  "in_coal_plf_fy2025": {
+   "value": 0.69,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Ember, Coal's diminishing role in India's electricity transition",
+   "published": "2025-10",
+   "url": "https://ember-energy.org/latest-insights/coals-diminishing-role-in-indias-electricity-transition/coal-power-to-get-costlier/",
+   "quote": "The average coal fleet runs at 69% (present, FY 2024-25)",
+   "doesnt_settle": "Shown for scale."
+  },
+  "in_re_build_months_low": {
+   "value": 12,
+   "unit": "months",
+   "basis": "counted",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "renewable energy projects start much faster, often within 12–18 months",
+   "doesnt_settle": "Construction after award; excludes time waiting for a power sale agreement."
+  },
+  "in_re_build_months_high": {
+   "value": 18,
+   "unit": "months",
+   "basis": "counted",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "renewable energy projects start much faster, often within 12–18 months",
+   "doesnt_settle": "Same as above."
+  },
+  "in_tx_lag_months_low": {
+   "value": 12,
+   "unit": "months",
+   "basis": "counted",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "Transmission often lagging by 12–24 months behind renewables",
+   "doesnt_settle": "A description of recent experience, not a statistic."
+  },
+  "in_tx_lag_months_high": {
+   "value": 24,
+   "unit": "months",
+   "basis": "counted",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "Transmission often lagging by 12–24 months behind renewables",
+   "doesnt_settle": "Same as above."
+  },
+  "in_tx_added_ckm_per_year": {
+   "value": 13000,
+   "unit": "circuit km per year",
+   "basis": "counted",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "Annual additions have been around 13,000 ckm, against a target of roughly 16,230 ckm across ISTS and InSTS",
+   "doesnt_settle": "All lines of 220 kilovolts and above, inside states and between them."
+  },
+  "in_tx_target_ckm_per_year": {
+   "value": 16230,
+   "unit": "circuit km per year",
+   "basis": "announced",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "against a target of roughly 16,230 ckm across ISTS and InSTS",
+   "doesnt_settle": "A target."
+  },
+  "in_tx_delayed_share": {
+   "value": 0.25,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Ember, Transmission gaps are beginning to constrain India's rapid renewables integration",
+   "published": "2026-05-19",
+   "url": "https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf",
+   "quote": "On average, about 25% of transmission projects nationwide face delays of one year or more",
+   "doesnt_settle": "Does not say why each was delayed."
+  },
+  "in_ists_share_network": {
+   "value": 0.433,
+   "unit": "share",
+   "basis": "counted",
+   "who": "Central Electricity Authority data, via T&D India",
+   "published": "2025-09-16",
+   "url": "https://www.tndindia.com/transmission-line-addition-meets-over-90-per-cent-of-target/",
+   "quote": "InSTS: 2,81,336 ckm (56.7%). ISTS: 43.3%",
+   "doesnt_settle": "The share of the existing network that is interstate. We assume new lines split the same way, which is unverified."
+  },
+  "in_tx_plan_ckm": {
+   "value": 50890,
+   "unit": "circuit km",
+   "basis": "modeled",
+   "who": "Central Electricity Authority of India, Transmission System for Integration of over 500 GW RE Capacity by 2030, via Press Information Bureau",
+   "published": "2022-12-07",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1881484",
+   "quote": "8120 ckm of High Voltage Direct Current Transmission corridors ... 25,960 ckm of 765 kV ac lines, 15,758 ckm of 400 kV lines and 1052 ckm of 220 kV cable",
+   "doesnt_settle": "The sum of the four line lengths in the release (8,120 + 25,960 + 15,758 + 1,052). A plan from 2022; a 2026 government estimate is higher (61,411 circuit km of interstate lines by 2030, per Ember)."
+  },
+  "in_tx_plan_cost_lakh_crore": {
+   "value": 2.44,
+   "unit": "lakh crore INR",
+   "basis": "modeled",
+   "who": "Central Electricity Authority of India, via Press Information Bureau",
+   "published": "2022-12-07",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1881484",
+   "quote": "at an estimated cost of 2.44 lakh crore",
+   "doesnt_settle": "Includes substations. 2022 prices."
+  },
+  "in_tx_plan_re_gw_2030": {
+   "value": 537,
+   "unit": "GW",
+   "basis": "modeled",
+   "who": "Central Electricity Authority of India, via Press Information Bureau",
+   "published": "2022-12-07",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1881484",
+   "quote": "having 537 GW of Renewable Energy capacity by the year 2030",
+   "doesnt_settle": "Planning figure."
+  },
+  "in_tx_plan_nonfossil_gw_2022": {
+   "value": 173,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Central Electricity Authority of India, via Press Information Bureau",
+   "published": "2022-12-07",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1881484",
+   "quote": "is 409 GW comprising of 173 GW from non-fossil fuel sources",
+   "doesnt_settle": "Includes hydro and nuclear, so the increase to 537 GW of renewables is approximate."
+  },
+  "in_stranded_gw_2025": {
+   "value": 50,
+   "unit": "GW",
+   "basis": "counted",
+   "who": "Sustainable Projects Developers Association letter, reported by Reuters via Business Standard",
+   "published": "2025-08-01",
+   "url": "https://www.business-standard.com/industry/news/india-s-stranded-renewable-projects-surge-past-50-gw-amid-delays-report-125080101229_1.html",
+   "quote": "stranded renewable projects have surged to over 50 gigawatts (GW)",
+   "doesnt_settle": "An industry group's count. Shown for scale; the engine does not use it. Unsigned power sale agreements, which the engine does not model, are a main cause."
+  },
+  "global_solar_cf_2024": {
+   "value": 0.17,
+   "unit": "share",
+   "basis": "counted",
+   "who": "International Renewable Energy Agency, Renewable Power Generation Costs in 2024",
+   "published": "2025-07",
+   "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf",
+   "quote": "Table S1 lists 17% for solar PV and 34% for onshore wind",
+   "doesnt_settle": "World average for new utility-scale plants. Used here as a stand-in for rooftop solar in both countries."
+  },
+  "global_battery_cost_usd_per_kwh_2024": {
+   "value": 192,
+   "unit": "USD per kWh",
+   "basis": "counted",
+   "who": "International Renewable Energy Agency, Renewable Power Generation Costs in 2024",
+   "published": "2025-07",
+   "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf",
+   "quote": "falling from USD 2 571/kWh to USD 192/kWh",
+   "doesnt_settle": "World average installed cost in 2024. US costs are usually above the world average."
+  },
+  "germany_coal_auction_eur_per_mw_first": {
+   "value": 66000,
+   "unit": "EUR per MW",
+   "basis": "counted",
+   "who": "German hard-coal closure auction, first round, as recorded in this project's supply-side write-up",
+   "published": "2020",
+   "url": "https://claude.ai/artifact/JVbj3xevMPCe3NEwmVJNPa",
+   "quote": "German hard-coal auctions (first round €66k/MW vs €165k cap)",
+   "read": "Carried over from this project's earlier write-up (data/sources/buyout.json on branch claude/project-thread-u44oad). Not reopened.",
+   "doesnt_settle": "What German owners accepted to close hard-coal plants that faced a legal end date. Used here as a stand-in for the United States and India."
+  },
+  "germany_coal_auction_eur_per_mw_cap": {
+   "value": 165000,
+   "unit": "EUR per MW",
+   "basis": "counted",
+   "who": "German hard-coal closure auction, first round, as recorded in this project's supply-side write-up",
+   "published": "2020",
+   "url": "https://claude.ai/artifact/JVbj3xevMPCe3NEwmVJNPa",
+   "quote": "German hard-coal auctions (first round €66k/MW vs €165k cap)",
+   "read": "Carried over from this project's earlier write-up. Not reopened.",
+   "doesnt_settle": "Same as above."
+  },
+  "eur_usd_assumed": {
+   "value": 1.1,
+   "unit": "USD per EUR",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Exchange rates move."
+  },
+  "direct_use_share_hard_assumed": {
+   "value": 0.3,
+   "unit": "share of demand",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "How much of a year's electricity demand wind and solar can serve at the moment they produce, with no storage. Stands in for an hour-by-hour model, which this prototype does not have."
+  },
+  "direct_use_share_mid_assumed": {
+   "value": 0.4,
+   "unit": "share of demand",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Same as above."
+  },
+  "direct_use_share_easy_assumed": {
+   "value": 0.5,
+   "unit": "share of demand",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Same as above."
+  },
+  "battery_cycles_per_year_assumed": {
+   "value": 300,
+   "unit": "full cycles per year",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "How often a grid battery fills and empties."
+  },
+  "battery_round_trip_assumed": {
+   "value": 0.85,
+   "unit": "share",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Energy returned per unit stored."
+  },
+  "gas_max_cf_assumed": {
+   "value": 0.6,
+   "unit": "share",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "How hard the existing gas fleet, including peaking plants, could run over a year."
+  },
+  "grid_background_share_hard_assumed": {
+   "value": 0.5,
+   "unit": "share of the 2025 pace",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "How many gigawatts of new large wind and solar the existing grid, with its routine reinforcement, can keep connecting each year without new long-distance lines, as a share of what was connected in 2025. The most important unsourced number in the engine."
+  },
+  "grid_background_share_mid_assumed": {
+   "value": 0.75,
+   "unit": "share of the 2025 pace",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Same as above."
+  },
+  "grid_background_share_easy_assumed": {
+   "value": 1.0,
+   "unit": "share of the 2025 pace",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Same as above."
+  },
+  "rooftop_lead_years_assumed": {
+   "value": 1,
+   "unit": "years",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. India's approvals take 45 to 120 days in practice against a 30-day target (IEEFA and JMK Research, 2025); no US figure read.",
+   "doesnt_settle": "The engine steps in whole years, so anything under a year counts as one."
+  },
+  "rule_lead_years_assumed": {
+   "value": 2,
+   "unit": "years",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Years from deciding on a rule change to the year it starts to apply to new projects."
+  },
+  "coal_retire_lead_years_assumed": {
+   "value": 1,
+   "unit": "years",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source read.",
+   "doesnt_settle": "Notice period before a plant closes."
+  },
+  "in_permitting_delay_years_assumed": {
+   "value": 1,
+   "unit": "years",
+   "basis": "assumed",
+   "who": "Our placeholder, anchored on Ember's count that about 25% of Indian transmission projects are a year or more late",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed.",
+   "doesnt_settle": "How much of a line's lead time in India is delay that a right-of-way and clearance reform could remove."
+  },
+  "in_battery_start_gwh_assumed": {
+   "value": 10,
+   "unit": "GWh per year",
+   "basis": "assumed",
+   "who": "Our placeholder",
+   "published": "",
+   "url": "",
+   "quote": "",
+   "read": "Assumed. No source found.",
+   "doesnt_settle": "India's actual yearly battery additions, which were not found."
+  }
+ }
+}

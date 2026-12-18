@@ -1,0 +1,23 @@
+{
+  "name": "Lines and training first, then a faster build",
+  "about": "Starts power lines, rule changes and training in the first years, then asks for three to four times the 2025 pace of solar and wind. An example to edit, not a recommendation.",
+  "settings": {},
+  "actions": [
+    {"lever": "permitting_reform", "region": "us", "start": 2026},
+    {"lever": "connection_reform", "region": "us", "start": 2026},
+    {"lever": "lines", "region": "us", "start": 2026, "end": 2040, "per_year": 4000},
+    {"lever": "training", "region": "us", "start": 2026, "end": 2040, "per_year": 40},
+    {"lever": "batteries", "region": "us", "start": 2026, "end": 2045, "per_year": 250},
+    {"lever": "large_solar", "region": "us", "start": 2026, "end": 2045, "per_year": 90},
+    {"lever": "onshore_wind", "region": "us", "start": 2026, "end": 2045, "per_year": 30},
+    {"lever": "rooftop_solar", "region": "us", "start": 2026, "end": 2045, "per_year": 15},
+    {"lever": "coal_retirement", "region": "us", "start": 2030, "end": 2039, "per_year": 17},
+    {"lever": "permitting_reform", "region": "in", "start": 2026},
+    {"lever": "lines", "region": "in", "start": 2026, "end": 2045, "per_year": 14000},
+    {"lever": "training", "region": "in", "start": 2026, "end": 2040, "per_year": 60},
+    {"lever": "batteries", "region": "in", "start": 2026, "end": 2045, "per_year": 300},
+    {"lever": "large_solar", "region": "in", "start": 2026, "end": 2045, "per_year": 110},
+    {"lever": "onshore_wind", "region": "in", "start": 2026, "end": 2045, "per_year": 25},
+    {"lever": "rooftop_solar", "region": "in", "start": 2026, "end": 2045, "per_year": 20}
+  ]
+}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy plan builder</title>
+<meta name="claude:search" content="A prototype tool for writing a year-by-year plan to build clean electricity in the United States and India. You list actions such as solar farms, wind farms, batteries, power lines, training and rule changes, and the page shows what was asked for, what got built, and which limit held the rest back. It shows money, land, workforce and grid meters, a pinch-point strip, and lever cards with every figure labeled counted, modeled or assumed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: the plan in a left rail, what happened in a wide right column; one column on phones.
+     Same paper, ink and faces as the Cool-down planner, so the two tools read as one family. */
+  --paper: #f4f6f5; --card: #ffffff; --ink: #14242b; --muted: #55676e; --line: #d5dddc; --grid: #e7ecea; --axis: #b9c4c2;
+  --accent: #1f5f8b; --accent-soft: rgba(31,95,139,.10); --note: #8a5a00; --note-soft: rgba(242,166,0,.14);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2;
+  --seq1: #cce3fd; --seq2: #84b9f3; --seq3: #338ced; --seq4: #1757ac; --seq5: #0e3d7e;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049; --grid: #24363e; --axis: #46606b;
+    --accent: #7fb8e0; --accent-soft: rgba(127,184,224,.14); --note: #f0c36a; --note-soft: rgba(242,166,0,.14);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+    --seq1: #1b3a5e; --seq2: #1757ac; --seq3: #338ced; --seq4: #84b9f3; --seq5: #cce3fd;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049; --grid: #24363e; --axis: #46606b;
+  --accent: #7fb8e0; --accent-soft: rgba(127,184,224,.14); --note: #f0c36a; --note-soft: rgba(242,166,0,.14);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+  --seq1: #1b3a5e; --seq2: #1757ac; --seq3: #338ced; --seq4: #84b9f3; --seq5: #cce3fd;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1rem; font-family: var(--body); }
+p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+header p, .lede { max-width: 68ch; color: var(--muted); }
+.proto { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--note); }
+.bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; color: var(--muted); min-width: 0; }
+.field > span { font-weight: 500; }
+.main { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 940px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sub { font-size: .88rem; color: var(--muted); max-width: 72ch; }
+.label { font-size: .8rem; color: var(--muted); }
+select, button, input, textarea { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; min-width: 0; }
+input[type=number] { width: 100%; font-variant-numeric: tabular-nums; }
+input[type=checkbox] { width: auto; accent-color: var(--accent); }
+textarea { width: 100%; min-height: 120px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
+button { cursor: pointer; font-weight: 600; } button:hover { border-color: var(--accent); }
+button.quiet { font-weight: 500; padding: 3px 8px; font-size: .85rem; }
+button:disabled { opacity: .4; cursor: default; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; border-right: 1px solid var(--line); font-weight: 500; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--card); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.action { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.action .top { display: flex; gap: 6px; align-items: center; }
+.action .top select { flex: 1; font-weight: 600; }
+.action .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.action .hint { font-size: .8rem; color: var(--muted); }
+.swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
+.pill { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.counted { border-color: var(--accent); color: var(--accent); }
+.pill.assumed { border-color: transparent; background: var(--note-soft); color: var(--note); }
+.err { background: var(--note-soft); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 14px; }
+.scroll { overflow-x: auto; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.chart { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--body); fill: var(--muted); font-size: 11px; }
+.chart .cap { font-size: .82rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; gap: 5px; align-items: center; }
+.key-line { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
+.key-dash { width: 14px; height: 0; border-top: 2px dashed var(--muted); display: inline-block; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: .8rem; padding: 6px 9px; border-radius: 6px; max-width: 280px; z-index: 10; display: none; line-height: 1.35; }
+#tip b { font-variant-numeric: tabular-nums; }
+.strip { display: grid; gap: 2px; align-items: center; font-size: .8rem; }
+.strip .cell { height: 18px; border-radius: 2px; background: var(--grid); }
+.strip .yr { color: var(--muted); font-size: .68rem; text-align: center; white-space: nowrap; overflow: visible; direction: rtl; }
+.strip { padding-right: 8px; }
+.pinch { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.pinch:first-child { border-top: 0; padding-top: 0; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+details:first-of-type { border-top: 0; padding-top: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details > .body { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; }
+.how { font-size: .8rem; color: var(--muted); }
+ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="proto">Prototype · electricity only · not checked by a person</span>
+    <h1>Energy plan builder</h1>
+    <p>Write a year-by-year plan to build clean electricity. The engine steps through each year to 2050 and delivers what you asked for, up to the tightest limit: lead times, grid room, trained workers, how fast building has ever grown, and any money or land budget you set. It shows the plan beside what happened, and names the limit that held the rest back.</p>
+    <p>Results are modeled by this project's own engine from published figures. Every number is labeled counted, modeled or assumed, and many are still placeholders. Read the results as a way to explore how the pieces depend on each other, not as a forecast.</p>
+  </header>
+
+  <div class="card">
+    <div class="bar">
+      <label class="field"><span>Start from</span><select id="starter"></select></label>
+      <div class="field"><span>Country</span><div class="seg" id="region"></div></div>
+      <div class="field"><span>Which end of each range</span><div class="seg" id="case"></div></div>
+      <label class="row" style="font-size:.88rem;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="beyond"> Let building grow faster than the record (beyond what has been done)</label>
+    </div>
+    <p class="sub" id="planabout"></p>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <div class="card">
+        <h2>Your plan</h2>
+        <p class="sub">Each action starts projects in the years you choose. Nothing is delivered until its lead time has passed. When a limit runs short, actions higher in the list are served first.</p>
+        <div id="errors"></div>
+        <div id="actions" class="col" style="gap:10px"></div>
+        <div class="row"><button id="add">Add an action</button></div>
+        <h3>Budgets you set</h3>
+        <div class="two" style="grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px">
+          <label class="field"><span>Most to spend per year (billion dollars)</span><input type="number" id="budget" min="0" step="10" placeholder="no cap"></label>
+          <label class="field"><span>Most new land to use (km²)</span><input type="number" id="landbudget" min="0" step="500" placeholder="no cap"></label>
+        </div>
+        <p class="sub">Left empty, money and land are counted but never hold the plan back.</p>
+        <details>
+          <summary>Copy or load a plan as text</summary>
+          <div class="body">
+            <p class="sub">A plan is a small text file. Copy it to share or keep it, or paste one here and load it. Both countries are in the same file.</p>
+            <textarea id="plantext" spellcheck="false" aria-label="Plan as text"></textarea>
+            <div class="row"><button id="copy">Copy</button><button id="load">Load this text</button><span class="label" id="copymsg"></span></div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2>What the engine returned</h2>
+        <p class="sub" id="scorenote"></p>
+        <div class="scroll"><table id="score"></table></div>
+        <p class="sub">The page does not add these lines into a grade. Which ones matter most is for you to weigh.</p>
+      </div>
+
+      <div class="card">
+        <h2>The plan and what happened</h2>
+        <p class="sub">For each action, the dashed line is what the plan asked to have finished by each year, after lead time. The solid line is what was delivered. The band under each chart marks the years the plan starts projects.</p>
+        <div class="legend"><span><i class="key-dash"></i>Asked for, after lead time</span><span><i class="key-line" style="border-color:var(--s1)"></i>Delivered</span></div>
+        <div class="charts" id="actioncharts"></div>
+        <div id="rules"></div>
+      </div>
+
+      <div class="card">
+        <h2>Pinch points</h2>
+        <p class="sub">A pinch point is a year and a limit where the plan asked for more than could be delivered. Darker cells lost a larger share of what was asked that year.</p>
+        <div class="scroll"><div id="strip" class="strip"></div></div>
+        <div class="legend" id="striplegend"></div>
+        <div id="pinchlist" class="col" style="gap:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>Meters</h2>
+        <p class="sub">What the plan uses each year, against its limit where there is one. Projects already under way before 2026 are included; they are never cut, but they use workers, money, land and grid room.</p>
+        <div class="charts" id="meters"></div>
+      </div>
+
+      <div class="card">
+        <h2>Where the electricity comes from</h2>
+        <p class="sub" id="mixnote"></p>
+        <div class="legend" id="mixlegend"></div>
+        <div class="chart" id="mix"></div>
+        <details>
+          <summary>Show the numbers for every year</summary>
+          <div class="body scroll"><table id="yeartable"></table></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The lever cards</h2>
+    <p class="sub">Every lever is a card with the same parts. The numbers below are the ones the engine uses for the country selected. Each shows the harder, middle and easier end of its range, whether it was counted, modeled or assumed, and how it was computed from its sources.</p>
+    <div id="cards"></div>
+  </div>
+
+  <div class="card">
+    <h2>What this prototype leaves out</h2>
+    <div class="two">
+      <ul id="gaps1"></ul>
+      <ul id="gaps2"></ul>
+    </div>
+    <h3>Related tools and sources (linked, not endorsed)</h3>
+    <ul id="related"></ul>
+    <p class="sub">Code, saved sources and the script that computes every figure: <a href="https://github.com/civicinteraction/cooldown-planner/tree/main/planbuilder">github.com/civicinteraction/cooldown-planner</a>. Design: <a href="https://claude.ai/artifact/LoV85f31gb4X3RKHnyfMDn">Energy surplus plan builder: design</a>.</p>
+  </div>
+</div>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
