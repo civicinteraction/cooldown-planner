@@ -60,6 +60,14 @@
     return { years: c.years, fossilRemaining: r, fossilCO2: ffi, landCO2: land, removal: removal, netCO2: net, methane: ch4,
              landBase: c.land_base, netBase: c.ffi_base.map(function (v, t) { return v + c.land_base[t]; }) };
   };
+  // Cooling from haze (particles from burning), FaIR, degrees C, negative = cooling: {years, p5, p50, p95}.
+  // Depends only on the three fossil fuel levers (scripts/haze.py).
+  Model.prototype.haze = function (choice) {
+    var H = this.D.haze, self = this, k = 0, ny = H.years.length, out = { years: H.years }, names = ["p5", "p50", "p95"];
+    H.levers.forEach(function (id, i) { k = k * H.dims[i] + choice[self.leverIndex(id)]; });
+    for (var p = 0; p < 3; p++) { out[names[p]] = []; for (var y = 0; y < ny; y++) out[names[p]].push(H.cooling_centi[(k * 3 + p) * ny + y] / 100); }
+    return out;
+  };
   Model.prototype.defaults = function () { return this.D.levers.map(function (l) { return l.default || 0; }); };
   function sum(arr, years, a, b, f) { var s = 0; for (var i = 0; i < years.length; i++) if (years[i] >= a && years[i] <= b) s += f ? f(arr[i], i) : arr[i]; return s; }
   // Health gains from cleaner air, compared with current policies

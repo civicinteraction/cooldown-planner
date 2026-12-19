@@ -107,6 +107,40 @@
       tile("Planet stops gaining heat (middle estimate)", sm.imbalanceZeroYear ? "around " + sm.imbalanceZeroYear : "not by 2200", "Current policies: " + (sb.imbalanceZeroYear ? "around " + sb.imbalanceZeroYear : "not by 2200"), "Modeled") +
       tile("Heat gain in 2050", e.p50[e.years.indexOf(2050)].toFixed(2) + " W/m²", "Current policies: " + eb.p50[eb.years.indexOf(2050)].toFixed(2) + " W/m²", "Modeled");
 
+    // ---- the blanket and the sunshade ----
+    var hz = M.haze(choice), hb = M.haze(baseChoice), gas = t.p50.map(function (v, i) { return v - hz.p50[i]; });
+    var iy = function (y) { return t.years.indexOf(y); }, d2 = function (v) { return Math.abs(v).toFixed(2) + "°C"; };
+    $("chart-shade").innerHTML = chart({ h: 320, min: -1, max: 5, step: 1, fmt: function (v) { return v + "°C"; },
+      label: "Modeled warming from gases, cooling from haze, and the two together, for your plan",
+      draw: function (x, y, path, band) {
+        var cl = function (a) { return a.map(function (v) { return Math.max(-1, Math.min(5, v)); }); };
+        return '<path d="' + band(hz.years, cl(hz.p5), cl(hz.p95)) + '" fill="var(--accent)" opacity=".14"/>' +
+          '<path d="' + path(hb.years, cl(hb.p50)) + '" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/>' +
+          '<path d="' + path(t.years, cl(gas)) + '" fill="none" stroke="var(--heat)" stroke-width="2.4"/>' +
+          '<path d="' + path(hz.years, cl(hz.p50)) + '" fill="none" stroke="var(--accent)" stroke-width="2.4"/>' +
+          '<path d="' + path(t.years, cl(t.p50)) + '" fill="none" stroke="var(--ink)" stroke-width="2.6"/>';
+      } });
+    var lost = function (h, y) { return h.p50[iy(y)] - h.p50[iy(2025)]; };          // positive = cooling lost since 2025
+    var hRange = function (h, y) { return "5th to 95th percentile: " + Math.abs(h.p95[iy(y)]).toFixed(1) + " to " + Math.abs(h.p5[iy(y)]).toFixed(1); };
+    var mi = M.leverIndex("methane"), cM = choice.slice(); cM[mi] = D.levers[mi].default;
+    var dM = M.summary(cM).at(2050).mid - sm.at(2050).mid, hs50 = M.health(choice, 2050);
+    var lp = lost(hz, 2050), lb = lost(hb, 2050);
+    $("tiles-shade").innerHTML =
+      tile("Cooling from the haze today", d2(hz.p50[iy(2025)]), hRange(hz, 2025), "Modeled") +
+      tile("Cooling from the haze in 2050, your plan", d2(hz.p50[iy(2050)]), "Current policies: " + d2(hb.p50[iy(2050)]), "Modeled") +
+      tile("Cooling " + (lp < 0 ? "added" : "lost") + " between 2025 and 2050 as the haze " + (lp < 0 ? "thickens" : "thins"), d2(lp), "Current policies " + (lb < 0 ? "add " : "lose ") + d2(lb) + " with no extra action", "Modeled") +
+      tile("Warming from the gases in 2050, your plan", d2(gas[iy(2050)]), "Current policies: " + d2(tb.p50[iy(2050)] - hb.p50[iy(2050)]), "Modeled") +
+      (choice[mi] === D.levers[mi].default ? tile("Your methane setting", "Current policies", "Move the methane lever to see what it offsets by 2050", "Modeled")
+        : tile("Warming " + (dM < 0 ? "added" : "avoided") + " in 2050 by your methane setting", d2(dM), "Methane also clears from the air quickly, in about a decade", "Modeled", dM < 0 ? "" : "gain")) +
+      tile("Years of life " + (hs50.lifeYears.mid < -0.5 ? "lost" : "gained") + " from the same change in the air, 2026 to 2050", big(Math.abs(hs50.lifeYears.mid)), same ? "Your plan matches current policies" : "Range: " + big(Math.min(Math.abs(hs50.lifeYears.low), Math.abs(hs50.lifeYears.high))) + " to " + big(Math.max(Math.abs(hs50.lifeYears.low), Math.abs(hs50.lifeYears.high))), "Modeled", hs50.lifeYears.mid < -0.5 || same ? "" : "gain");
+    var roll = choice.map(function () { return 0; }), hr = M.haze(roll), tr = M.temperature(roll), PF = S.haze_fossil_instant_warming, PM = S.haze_all_with_methane_ozone, PA = S.haze_all_instant_warming;
+    var thin = 0; for (var q = iy(2025); q < hz.years.length; q++) if (Math.abs(hz.p50[q]) <= Math.abs(hz.p50[iy(2025)]) / 2) { thin = hz.years[q]; break; }
+    $("shade-points").innerHTML =
+      "<li><strong>It is warming already owed.</strong> The gases line is what the blanket has already done. In 2025 it stands at " + d2(gas[iy(2025)]) + ", and the haze hides " + d2(hz.p50[iy(2025)]) + " of it, leaving the " + d2(t.p50[iy(2025)]) + " the model shows for today. Clearing the haze uncovers that part. It does not create it.</li>" +
+      "<li><strong>The sunshade is the same pollution that shortens lives.</strong> The cooling lost and the years of life gained in the tiles above come from the same act and are shown side by side.</li>" +
+      "<li><strong>More burning thickens both, at different speeds.</strong> With every lever rolled back, the haze cools by " + d2(hr.p50[iy(2100)]) + " in 2100 against " + d2(hb.p50[iy(2100)]) + " under current policies, while the gases warm by " + d2(tr.p50[iy(2100)] - hr.p50[iy(2100)]) + " against " + d2(tb.p50[iy(2100)] - hb.p50[iy(2100)]) + ". Under current policies the haze thins anyway: sulfur emissions fall " + Math.round(-D.haze.baseline_sulfur_change["2050"] * 100) + "% by 2050 in that pathway.</li>" +
+      "<li><strong>There is a counterweight, and time.</strong> Methane also clears quickly, and the methane tile shows what your setting offsets. One study modeled all fossil-fuel haze vanishing at once and found " + PF.value + "°C of added warming; with all human-made haze gone it found " + PA.value + "°C, or " + PM.value + "°C when methane and ozone were cut at the same time (" + PF.who + ", modeled). In your plan the haze " + (thin ? "takes until about " + thin + " to thin by half" : "does not thin by half before 2200") + ".</li>";
+
     var h50 = M.health(choice, 2050), h100 = M.health(choice, 2100), rm = M.removal(choice, 2100);
     var g = "", worse = h100.lifeYears.mid < 0, gc = worse ? "" : "gain", ab = Math.abs;
     var rgn = function (o) { return same ? "" : "Range: " + big(Math.min(ab(o.low), ab(o.high))) + " to " + big(Math.max(ab(o.low), ab(o.high))); };
@@ -223,6 +257,39 @@
     ["Volts", "https://www.volts.wtf/", "David Roberts's interviews on clean energy and politics."]
   ];
   $("links").innerHTML = LINKS.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + "</a><span>" + l[2] + "</span></li>"; }).join("");
+
+  // ---------- the sunshade section: static text and the conversation card ----------
+  $("src-haze").href = S.haze_fossil_instant_warming.url;
+  $("shade-check").textContent = "Tested with every other lever at its fastest and rolled back: the haze line moved by at most " + D.haze.other_levers_check.largest_difference_degC.toFixed(2) + "°C.";
+  $("shade-reflect").textContent = "Proposals to reflect sunlight on purpose would replace, deliberately, a shade that burning has provided by accident. They are not in this model yet.";
+  var cardText = "";
+  (function () {
+    var ex = D.levers.map(function (l) { return l.options.length - 1; }), h = M.haze(ex), i25 = h.years.indexOf(2025), i50 = h.years.indexOf(2050);
+    var now = Math.abs(h.p50[i25]), lostC = h.p50[i50] - h.p50[i25], hl = M.health(ex, 2050);
+    var figs = [
+      [now.toFixed(1) + "°C", "of cooling comes from the haze today (" + Math.abs(h.p95[i25]).toFixed(1) + " to " + Math.abs(h.p5[i25]).toFixed(1) + "). Modeled."],
+      [lostC.toFixed(1) + "°C", "of that cooling is lost by 2050 in a plan that cuts fossil fuels as fast as this model allows. Modeled."],
+      [big(hl.lifeYears.mid), "years of life gained by 2050 from the cleaner air in the same plan (" + big(hl.lifeYears.low) + " to " + big(hl.lifeYears.high) + "). Modeled."]
+    ];
+    var lines = ["Burning fossil fuels puts up a blanket and a sunshade at the same time.",
+      "The blanket is CO2. It traps heat and stays for centuries. The sunshade is the haze of pollution particles. It reflects some sunlight and washes out of the air in days to weeks.",
+      "Stop burning and the sunshade clears almost at once, while the blanket stays. The warming this uncovers was already caused by the blanket. The haze was hiding it."];
+    var ask = "The same act clears the air and uncovers hidden warming. What would you want to know before deciding how fast to do it?";
+    var foot = "Figures: this project's runs of the FaIR 2.2.5 climate model (calibration 1.5.0), December 2026, middle estimates with 5th to 95th percentiles; example plan with every lever at its fastest setting. Life years scaled from Lelieveld and colleagues (BMJ 2023), with that study's range. Leaves open: how strongly particles cool is the least certain part of the climate picture, and where the health gains fall. Not yet checked by a second person.";
+    $("card-body").innerHTML = "<h3>The blanket and the sunshade</h3>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("") +
+      '<div class="figs">' + figs.map(function (f) { return "<div><b>" + f[0] + "</b><span>" + f[1] + "</span></div>"; }).join("") + "</div>" +
+      '<p class="ask">' + ask + '</p><p class="foot">' + foot + "</p>";
+    cardText = "THE BLANKET AND THE SUNSHADE\n\n" + lines.join("\n") + "\n\n" + figs.map(function (f) { return f[0] + " " + f[1]; }).join("\n") + "\n\n" + ask + "\n\n" + foot;
+  })();
+  $("card-print").addEventListener("click", function () {
+    document.body.classList.add("print-card");
+    try { window.print(); } catch (err) { /* fall through */ }
+    setTimeout(function () { document.body.classList.remove("print-card"); }, 500);
+    $("card-copied").textContent = "If no print window opened, use your browser's own Print command, or copy the card as text.";
+  });
+  $("card-copy").addEventListener("click", function () {
+    navigator.clipboard.writeText(cardText).then(function () { $("card-copied").textContent = "Copied."; }, function () { $("card-copied").textContent = "Copying was blocked. Select the card and copy it by hand."; });
+  });
 
   $("print").addEventListener("click", function () {
     try { window.print(); } catch (err) { /* fall through */ }

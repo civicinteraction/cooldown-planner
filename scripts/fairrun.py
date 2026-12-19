@@ -40,9 +40,14 @@ def high_series(var):
     return HIGH_EMIS.loc[var, YEARS_COLS].astype(float).values.copy()
 
 
-def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
+HAZE_SPECIES = ["Sulfur", "BC", "OC", "NH3", "NOx", "VOC"]  # particles and the gases that form them
+
+
+def run(scenarios, configs=None, tmpdir="/tmp/fairrun", haze_off=False):
     """scenarios: dict name -> dict var -> full emissions array (same length as YEARS).
-    Unlisted variables come from the baseline. Returns FAIR object."""
+    Unlisted variables come from the baseline. Returns FAIR object.
+    haze_off: switch off what airborne particles do to sunlight (their direct effect and their effect on clouds)
+    for the whole run, leaving every emission unchanged. Used by scripts/haze.py to split warming into gases and haze."""
     os.makedirs(tmpdir, exist_ok=True)
     rows = []
     for name, mods in scenarios.items():
@@ -75,6 +80,10 @@ def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
     fill(f.forcing, f.forcing.sel(specie="Solar") * df_configs["forcing_scale[Solar]"].values.squeeze(), specie="Solar")
     f.fill_species_configs(SPECIES)
     f.override_defaults(PARAMS)
+    if haze_off:
+        for sp in HAZE_SPECIES:
+            fill(f.species_configs["erfari_radiative_efficiency"], 0, specie=sp)
+        fill(f.species_configs["aci_scale"], 0)
     initialise(f.concentration, f.species_configs["baseline_concentration"])
     initialise(f.forcing, 0)
     initialise(f.temperature, 0)

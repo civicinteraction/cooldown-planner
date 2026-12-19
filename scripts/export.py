@@ -55,6 +55,7 @@ data = {
     "scenarios": json.load(open(os.path.join(ROOT, "data", "sources", "scenarios.json"))),
     "removal": json.load(open(os.path.join(ROOT, "data", "sources", "removal.json"))),
     "delay": json.load(open(os.path.join(ROOT, "data", "results", "delay.json"))),
+    "haze": json.load(open(os.path.join(ROOT, "data", "results", "haze.json"))),
     "components": comp,
     "grid": {"years": grid.OUT_YEARS.tolist(), "percentiles": grid.PCT, "dims": [len(l["options"]) for l in OPT["levers"]],
              "ensemble_members": int(len(grid.CONFIGS)), "ensemble_total": 841,

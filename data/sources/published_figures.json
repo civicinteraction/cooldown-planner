@@ -79,7 +79,7 @@
    },
    {
     "label": "and is hotter by",
-    "unit": "°C",
+    "unit": "\u00b0C",
     "values": [
      1.2,
      1.9,
@@ -128,5 +128,42 @@
     ]
    }
   ]
+ },
+ "haze_fossil_instant_warming": {
+  "value": 0.51,
+  "unit": "deg C from removing fossil-fuel aerosols",
+  "who": "Lelieveld and colleagues, PNAS 2019",
+  "when": "2019",
+  "kind": "modeled",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6462052",
+  "retrieved": "2026-12-19",
+  "low": 0.48,
+  "high": 0.54,
+  "does_not_settle": "instant removal; a phased transition spreads this over decades",
+  "model": "same model; scenario: all fossil-fuel aerosols removed at once"
+ },
+ "haze_all_instant_warming": {
+  "value": 0.73,
+  "unit": "deg C from removing all human-made aerosols",
+  "who": "Lelieveld and colleagues, PNAS 2019",
+  "when": "2019",
+  "kind": "modeled",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6462052",
+  "retrieved": "2026-12-19",
+  "low": 0.7,
+  "high": 0.76,
+  "model": "same model; scenario: all anthropogenic aerosols removed"
+ },
+ "haze_all_with_methane_ozone": {
+  "value": 0.36,
+  "unit": "deg C net when ozone and methane are cut at the same time",
+  "who": "Lelieveld and colleagues, PNAS 2019",
+  "when": "2019",
+  "kind": "modeled",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6462052",
+  "retrieved": "2026-12-19",
+  "low": 0.3,
+  "high": 0.42,
+  "model": "same model; scenario: all anthropogenic emissions removed including methane"
  }
 }

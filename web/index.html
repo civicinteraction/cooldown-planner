@@ -80,11 +80,24 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 20px; padding: 0; margin: 0; list-style: none; font-size: .92rem; }
 .links span { display: block; color: var(--muted); font-size: .85rem; }
 .blank { min-width: 150px; height: 2.2em; }
+.points { margin: 0; padding-left: 1.2em; max-width: 70ch; font-size: .95rem; display: grid; gap: 6px; }
+.halfsheet { width: 8.5in; max-width: 100%; min-height: 5.5in; border: 1px solid var(--line); border-radius: 6px; padding: .4in .5in; display: flex; flex-direction: column; gap: 10px; }
+.halfsheet h3 { font-family: var(--display); font-size: 1.5rem; }
+.halfsheet p { margin: 0; max-width: 68ch; }
+.halfsheet .figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0; }
+.halfsheet .figs b { display: block; font-family: var(--display); font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.halfsheet .figs span { font-size: .85rem; }
+.halfsheet .ask { font-family: var(--display); font-size: 1.15rem; margin-top: auto; }
+.halfsheet .foot { font-size: .72rem; color: var(--muted); }
+@media (max-width: 640px) { .halfsheet .figs { grid-template-columns: 1fr; } }
 .sheet ol { margin: 0; padding-left: 1.2em; max-width: 65ch; }
 #copied { font-size: .85rem; color: var(--gain); }
 @media print {
   body { background: #fff; color: #000; }
-  .wrap > *:not(#sheet-section) { display: none; }
+  body:not(.print-card) .wrap > *:not(#sheet-section) { display: none; }
+  body.print-card .wrap > *:not(#card-section) { display: none; }
+  #card-section { border: 0; padding: 0; } #card-section > h2 { display: none; }
+  .halfsheet { border: 1px solid #000; }
   #sheet-section { border: 0; padding: 0; } #sheet-section .row, .no-print { display: none; }
   .blank { border-bottom: 1px solid #000; }
 }
@@ -145,6 +158,30 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
             <dt>When</dt><dd>Run in December 2026, using FaIR calibration 1.5.0.</dd>
             <dt>Kind</dt><dd>Modeled. Model: FaIR. Scenario: your lever choices applied to the CMIP7 "medium" pathway. The band covers <span id="members"></span> versions of the model that all match the observed warming to date but differ in how sensitive the climate is.</dd>
             <dt>Leaves open</dt><dd>Tipping points such as ice-sheet loss are not in FaIR. Temperatures are global averages against 1850 to 1900; land and cities warm more. A plan whose middle line comes down can still stay hot if the climate turns out to be at the sensitive end of the band.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="h-shade">
+        <h2 id="h-shade">The blanket and the sunshade</h2>
+        <p class="note">Burning fossil fuels puts up a blanket and a sunshade at the same time. The blanket is CO2 and the other heat-trapping gases. CO2 stays for centuries. The sunshade is the haze of pollution particles. It reflects some sunlight and washes out of the air in days to weeks. When burning stops, the sunshade clears almost at once and the blanket stays.</p>
+        <div id="chart-shade"></div>
+        <div class="legend">
+          <span><i style="background:var(--heat)"></i>Warming from the gases</span>
+          <span><i style="background:var(--accent)"></i>Cooling from the haze, with 5th to 95th percentile</span>
+          <span><i style="background:var(--ink)"></i>The two together (the temperature above)</span>
+          <span><i style="background:var(--base)"></i>Haze under current policies</span>
+        </div>
+        <div class="tiles" id="tiles-shade"></div>
+        <h3>Four things to read alongside it</h3>
+        <ol class="points" id="shade-points"></ol>
+        <p class="note" id="shade-reflect"></p>
+        <details class="about"><summary>About the gases and haze lines</summary>
+          <dl>
+            <dt>Who</dt><dd>Computed by this project with FaIR 2.2.5. Published comparison: <a id="src-haze">Lelieveld and colleagues, PNAS 2019</a>.</dd>
+            <dt>When</dt><dd>Run in December 2026, using FaIR calibration 1.5.0.</dd>
+            <dt>Kind</dt><dd>Modeled. Model: FaIR. Scenario: your lever choices. Each setting of the three fossil fuel levers was run twice with the same emissions, once as normal and once with the particles' effect on sunlight and clouds switched off. The difference, taken version by version of the model, is the haze line. The gases line is the middle temperature minus the middle haze figure. Haze here covers sulfur, soot, organic carbon, ammonia, nitrogen oxides and volatile organics. <span id="shade-check"></span></dd>
+            <dt>Leaves open</dt><dd>How strongly particles cool is the least certain part of the climate picture, which is why the band is wide; if the haze is hiding more, the climate is also more sensitive. Soot warms and is counted inside the haze line. Only the three fossil fuel levers change haze in this model; smoke from land clearing and fires does not respond to the land lever. The model gives one global figure, while haze and its health harm are concentrated where the burning is. The share of each pollutant tied to fossil fuels is a rounded assumption. <strong>None of these figures has been checked by a second person.</strong></dd>
           </dl>
         </details>
       </section>
@@ -236,6 +273,13 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
         <dt>Leaves open</dt><dd>Local weather: these are averages over land worldwide, and each has a range not shown here. Sea level, fire, storms and crops are not in this table. <strong>These values were copied from the figure by hand and still need a person's check.</strong></dd>
       </dl>
     </details>
+  </section>
+
+  <section class="card" id="card-section" aria-labelledby="h-card">
+    <h2 id="h-card">Conversation card: the blanket and the sunshade</h2>
+    <p class="note no-print">A half-sheet to bring to a conversation. Its figures are read from this model for one example plan, shown on the card, and do not change with your levers.</p>
+    <div class="halfsheet" id="card-body"></div>
+    <div class="row no-print"><button id="card-print" type="button">Print this card</button><button id="card-copy" type="button">Copy as text</button><span id="card-copied" role="status"></span></div>
   </section>
 
   <section class="card sheet" id="sheet-section" aria-labelledby="h-sheet">
