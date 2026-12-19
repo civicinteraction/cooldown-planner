@@ -65,7 +65,7 @@
   "kind": "modeled",
   "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_02.pdf",
   "retrieved": "2026-12-19",
-  "leaves_open": "The IPCC notes the reconstruction of the deglaciation is too coarse to compare directly with the last 150 years, and that the warming was not smooth."
+  "leaves_open": "The IPCC notes the reconstruction of the deglaciation is too coarse to compare directly with the last 150 years, and that the warming was not smooth. Rates measured over long windows can hide short fast bursts (Kemp and colleagues, Nature Communications 2015, as noted by this project's speed-of-change review), so a ratio between a decades-long rate now and a thousand-year rate then compares unlike windows. The IPCC's firmer statement is that the last 50 years warmed faster than any other 50 years in at least 2,000."
  },
  "human_rate": {
   "value": 0.27,
