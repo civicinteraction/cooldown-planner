@@ -193,7 +193,7 @@
   $("ypd").textContent = (S.air_pollution_all_yll_2015.value / S.air_pollution_all_deaths_2015.value).toFixed(1);
   var ft = S.fast_transition_saving;
   $("energy-note").innerHTML = "This prototype does not yet work out what your energy choices cost or save. For reference, one published study (" + '<a href="' + ft.url + '">' + ft.who + "</a>) modeled a world with a nearly fossil-free energy system by about 2050 and estimated it would cost at least $" + big(ft.value) + " less than continuing today's fossil fuel use. Modeled; their scenario, not yours. It does not settle how costs fall on different countries or households.";
-  $("sheet-foot").textContent = "Temperatures are modeled with FaIR 2.2.5 (calibration 1.4.1), global average above 1850 to 1900. Life years are modeled by scaling Lelieveld and colleagues (BMJ 2023). Prototype figures, not yet checked by a second person.";
+  $("sheet-foot").textContent = "Temperatures are modeled with FaIR 2.2.5 (calibration 1.5.0), global average above 1850 to 1900. Life years are modeled by scaling Lelieveld and colleagues (BMJ 2023). Prototype figures, not yet checked by a second person.";
   var sp = S.ipcc_spm6, tb = "<tr><th>Compared with 1850 to 1900</th>" + sp.levels.map(function (l) { return '<th class="n">at ' + deg(l) + "</th>"; }).join("") + "</tr>";
   sp.rows.forEach(function (r) { tb += "<tr><td>" + r.label + "</td>" + r.values.map(function (v) { return '<td class="n">' + v + (r.unit === "%" ? "%" : r.unit === "°C" ? "°C" : " times") + "</td>"; }).join("") + "</tr>"; });
   $("deg-table").innerHTML = tb;

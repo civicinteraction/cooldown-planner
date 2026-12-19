@@ -1,7 +1,9 @@
-"""Run FaIR 2.2.5 with the calibrated, constrained v1.4.1 ensemble on custom scenarios.
+"""Run FaIR 2.2.5 with the calibrated, constrained v1.5.0 ensemble on custom scenarios.
 
-Scenarios are built from the 'medium-extension' CMIP7 ScenarioMIP extension
-(the baseline) with emissions modified by callbacks.
+Scenarios are built from the published CMIP7 ScenarioMIP Medium pathway
+(the baseline; van Vuuren et al., GMD 2026, data from
+github.com/chrisroadmap/cmip7-scenariomip, see scripts/convert_published.py)
+with emissions modified by callbacks.
 """
 import os, io, numpy as np, pandas as pd
 from fair import FAIR
@@ -10,11 +12,12 @@ from fair.io import read_properties
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, "..", "data", "fair")
-PARAMS = os.path.join(D, "calibrated_constrained_parameters_calibration1.4.1.csv")
+PARAMS = os.path.join(D, "calibrated_constrained_parameters_calibration1.5.0.csv")
 SPECIES = os.path.join(D, "species_configs_properties_calibration1.4.1.csv")
-EMIS = os.path.join(D, "extensions_1750-2500.csv")
+EMIS = os.path.join(D, "cmip7_published_medium_high_1750-2500.csv")
 VS = os.path.join(D, "volcanic_solar.csv")
-BASE = "medium-extension"
+BASE = "medium"
+VS_BASE = "medium-extension"  # key in volcanic_solar.csv (same forcing in every scenario)
 START, END = 1750, 2200
 
 _emis = pd.read_csv(EMIS)
@@ -28,7 +31,7 @@ def base_series(var):
     return BASE_EMIS.loc[var, YEARS_COLS].astype(float).values.copy()
 
 
-HIGH = "high-extension"
+HIGH = "high"
 HIGH_EMIS = _emis[_emis.scenario == HIGH].set_index("variable")
 
 
@@ -53,7 +56,7 @@ def run(scenarios, configs=None, tmpdir="/tmp/fairrun"):
     pd.concat(rows).to_csv(emis_file, index=False)
     vsrows = []
     for name in scenarios:
-        d = _vs[_vs.Scenario == BASE].copy(); d["Scenario"] = name; vsrows.append(d)
+        d = _vs[_vs.Scenario == VS_BASE].copy(); d["Scenario"] = name; vsrows.append(d)
     vs_file = os.path.join(tmpdir, "vs.csv")
     pd.concat(vsrows).to_csv(vs_file, index=False)
 

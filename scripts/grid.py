@@ -2,7 +2,7 @@
 
 Usage: python grid.py <chunk_index> <n_chunks>   -> writes build/grid_<i>.npz
 Every temperature shown in the web page is read from these FaIR runs
-(calibrated, constrained ensemble v1.4.1, subsampled; see ENSEMBLE_STRIDE); nothing is interpolated.
+(calibrated, constrained ensemble v1.5.0, subsampled; see ENSEMBLE_STRIDE); nothing is interpolated.
 """
 import sys, os, json, itertools, numpy as np
 import fairrun as fr, levers as lv

@@ -1,8 +1,8 @@
 {
  "_note": "The two published pathways the levers are anchored to. Read from the linked page on the retrieved date by an automated reader; needs a person's check against the paper.",
  "medium": {
-  "name": "CMIP7 ScenarioMIP Medium (extension)",
-  "file_key": "medium-extension",
+  "name": "CMIP7 ScenarioMIP Medium",
+  "file_key": "medium",
   "described_as": "Current policies frozen at 2025 levels",
   "warming_2100": [
    2.9,
@@ -11,8 +11,8 @@
   ]
  },
  "high": {
-  "name": "CMIP7 ScenarioMIP High (extension)",
-  "file_key": "high-extension",
+  "name": "CMIP7 ScenarioMIP High",
+  "file_key": "high",
   "described_as": "Emissions as high as plausible with policy rollback",
   "warming_2100": [
    3.3,
@@ -25,5 +25,14 @@
  "kind": "modeled",
  "url": "https://www.carbonbrief.org/explainer-the-cmip7-emissions-scenarios-and-how-they-explore-future-climate-change",
  "doi": "10.5194/gmd-19-2627-2026",
- "retrieved": "2026-12-14"
+ "retrieved": "2026-12-14",
+ "emissions_data": {
+  "what": "Published emissions for Medium (M) and High (H), 1750 to 2500, as used for the paper's figures",
+  "source": "https://github.com/chrisroadmap/cmip7-scenariomip",
+  "file": "data/fair-inputs/emissions_1750-2500.csv",
+  "commit": "ab9b226",
+  "file_dated": "2025-10-27",
+  "retrieved": "2026-12-19",
+  "leaves_open": "Not yet compared by a person with the archived release at https://zenodo.org/records/18497404. Earlier versions of this planner (before 2026-12-19) used a July 2024 draft of these pathways."
+ }
 }
