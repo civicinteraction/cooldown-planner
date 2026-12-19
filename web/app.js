@@ -262,34 +262,145 @@
   $("src-haze").href = S.haze_fossil_instant_warming.url;
   $("shade-check").textContent = "Tested with every other lever at its fastest and rolled back: the haze line moved by at most " + D.haze.other_levers_check.largest_difference_degC.toFixed(2) + "°C.";
   $("shade-reflect").textContent = "Proposals to reflect sunlight on purpose would replace, deliberately, a shade that burning has provided by accident. They are not in this model yet.";
-  var cardText = "";
+  // ---------- conversation cards ----------
+  function addCard(title, lines, figs, ask, foot) {
+    var w = document.createElement("div"); w.className = "cardwrap";
+    w.innerHTML = '<div class="halfsheet"><h3>' + title + "</h3>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("") +
+      '<div class="figs">' + figs.map(function (f) { return "<div><b>" + f[0] + "</b><span>" + f[1] + "</span></div>"; }).join("") + "</div>" +
+      '<p class="ask">' + ask + '</p><p class="foot">' + foot + "</p></div>" +
+      '<div class="row no-print"><button type="button">Print this card</button><button type="button">Copy as text</button><span role="status" style="font-size:.85rem;color:var(--gain)"></span></div>';
+    var text = title.toUpperCase() + "\n\n" + lines.join("\n") + "\n\n" + figs.map(function (f) { return f[0] + " " + f[1]; }).join("\n") + "\n\n" + ask + "\n\n" + foot;
+    var b = w.querySelectorAll("button"), st = w.querySelector("[role=status]");
+    b[0].addEventListener("click", function () {
+      document.body.classList.add("print-card"); w.classList.add("printing");
+      try { window.print(); } catch (err) { /* fall through */ }
+      setTimeout(function () { document.body.classList.remove("print-card"); w.classList.remove("printing"); }, 500);
+      st.textContent = "If no print window opened, use your browser's own Print command, or copy the card as text.";
+    });
+    b[1].addEventListener("click", function () {
+      navigator.clipboard.writeText(text).then(function () { st.textContent = "Copied."; }, function () { st.textContent = "Copying was blocked. Select the card and copy it by hand."; });
+    });
+    $("cards").appendChild(w);
+  }
+  var UNCHECKED = " Not yet checked by a second person.";
   (function () {
     var ex = D.levers.map(function (l) { return l.options.length - 1; }), h = M.haze(ex), i25 = h.years.indexOf(2025), i50 = h.years.indexOf(2050);
     var now = Math.abs(h.p50[i25]), lostC = h.p50[i50] - h.p50[i25], hl = M.health(ex, 2050);
-    var figs = [
-      [now.toFixed(1) + "°C", "of cooling comes from the haze today (" + Math.abs(h.p95[i25]).toFixed(1) + " to " + Math.abs(h.p5[i25]).toFixed(1) + "). Modeled."],
-      [lostC.toFixed(1) + "°C", "of that cooling is lost by 2050 in a plan that cuts fossil fuels as fast as this model allows. Modeled."],
-      [big(hl.lifeYears.mid), "years of life gained by 2050 from the cleaner air in the same plan (" + big(hl.lifeYears.low) + " to " + big(hl.lifeYears.high) + "). Modeled."]
-    ];
-    var lines = ["Burning fossil fuels puts up a blanket and a sunshade at the same time.",
-      "The blanket is CO2. It traps heat and stays for centuries. The sunshade is the haze of pollution particles. It reflects some sunlight and washes out of the air in days to weeks.",
-      "Stop burning and the sunshade clears almost at once, while the blanket stays. The warming this uncovers was already caused by the blanket. The haze was hiding it."];
-    var ask = "The same act clears the air and uncovers hidden warming. What would you want to know before deciding how fast to do it?";
-    var foot = "Figures: this project's runs of the FaIR 2.2.5 climate model (calibration 1.5.0), December 2026, middle estimates with 5th to 95th percentiles; example plan with every lever at its fastest setting. Life years scaled from Lelieveld and colleagues (BMJ 2023), with that study's range. Leaves open: how strongly particles cool is the least certain part of the climate picture, and where the health gains fall. Not yet checked by a second person.";
-    $("card-body").innerHTML = "<h3>The blanket and the sunshade</h3>" + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("") +
-      '<div class="figs">' + figs.map(function (f) { return "<div><b>" + f[0] + "</b><span>" + f[1] + "</span></div>"; }).join("") + "</div>" +
-      '<p class="ask">' + ask + '</p><p class="foot">' + foot + "</p>";
-    cardText = "THE BLANKET AND THE SUNSHADE\n\n" + lines.join("\n") + "\n\n" + figs.map(function (f) { return f[0] + " " + f[1]; }).join("\n") + "\n\n" + ask + "\n\n" + foot;
+    addCard("The blanket and the sunshade",
+      ["Burning fossil fuels puts up a blanket and a sunshade at the same time.",
+       "The blanket is CO2. It traps heat and stays for centuries. The sunshade is the haze of pollution particles. It reflects some sunlight and washes out of the air in days to weeks.",
+       "Stop burning and the sunshade clears almost at once, while the blanket stays. The warming this uncovers was already caused by the blanket. The haze was hiding it."],
+      [[now.toFixed(1) + "°C", "of cooling comes from the haze today (" + Math.abs(h.p95[i25]).toFixed(1) + " to " + Math.abs(h.p5[i25]).toFixed(1) + "). Modeled."],
+       [lostC.toFixed(1) + "°C", "of that cooling is lost by 2050 in a plan that cuts fossil fuels as fast as this model allows. Modeled."],
+       [big(hl.lifeYears.mid), "years of life gained by 2050 from the cleaner air in the same plan (" + big(hl.lifeYears.low) + " to " + big(hl.lifeYears.high) + "). Modeled."]],
+      "The same act clears the air and uncovers hidden warming. What would you want to know before deciding how fast to do it?",
+      "Figures: this project's runs of the FaIR 2.2.5 climate model (calibration 1.5.0), December 2026, middle estimates with 5th to 95th percentiles; example plan with every lever at its fastest setting. Life years scaled from Lelieveld and colleagues (BMJ 2023), with that study's range. Leaves open: how strongly particles cool is the least certain part of the climate picture, and where the health gains fall." + UNCHECKED);
   })();
-  $("card-print").addEventListener("click", function () {
-    document.body.classList.add("print-card");
-    try { window.print(); } catch (err) { /* fall through */ }
-    setTimeout(function () { document.body.classList.remove("print-card"); }, 500);
-    $("card-copied").textContent = "If no print window opened, use your browser's own Print command, or copy the card as text.";
-  });
-  $("card-copy").addEventListener("click", function () {
-    navigator.clipboard.writeText(cardText).then(function () { $("card-copied").textContent = "Copied."; }, function () { $("card-copied").textContent = "Copying was blocked. Select the card and copy it by hand."; });
-  });
+
+  // ---------- how fast, compared with what ----------
+  (function () {
+    var F = D.howfast, P = D.howfast_sources, R = F.rates, L = F.long;
+    function xy(o) {       // a small line chart with its own x range
+      var W = o.w || 560, H = o.h || 260, m = { l: 44, r: 12, t: 10, b: 28 };
+      var x = function (v) { return m.l + (v - o.x0) / (o.x1 - o.x0) * (W - m.l - m.r); }, y = function (v) { return m.t + (o.max - v) / (o.max - o.min) * (H - m.t - m.b); };
+      var path = function (xs, vs) { return vs.map(function (v, i) { return (i ? "L" : "M") + x(xs[i]).toFixed(1) + " " + y(v).toFixed(1); }).join(""); };
+      var band = function (xs, lo, hi) { return path(xs, hi) + lo.map(function (v, i) { var j = lo.length - 1 - i; return "L" + x(xs[j]).toFixed(1) + " " + y(lo[j]).toFixed(1); }).join("") + "Z"; };
+      var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + o.label + '">';
+      for (var v = o.min; v <= o.max + 1e-9; v += o.step) s += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line)" stroke-width="' + (Math.abs(v) < 1e-9 ? 1.6 : 1) + '"/><text x="' + (m.l - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + o.fmt(v) + "</text>";
+      o.ticks.forEach(function (t) { s += '<text x="' + x(t[0]) + '" y="' + (H - 8) + '" text-anchor="middle">' + t[1] + "</text>"; });
+      return s + o.draw(path, band) + "</svg>";
+    }
+    var degf = function (v) { return (Math.round(v * 10) / 10) + "°C"; }, ho = L.holocene, tk = L.two_thousand, ms = L.measured;
+    var meas = function (path) { return '<path d="' + path(ms.years, ms.values) + '" fill="none" stroke="var(--heat)" stroke-width="2.2"/>'; };
+    $("chart-12k").innerHTML = xy({ x0: -10050, x1: 2030, min: -1, max: 2, step: 0.5, fmt: degf, label: "Global temperature over the last 12,000 years, against 1850 to 1900",
+      ticks: [[-10000, "10,000 BCE"], [-6000, "6000 BCE"], [-2000, "2000 BCE"], [2000, "2000 CE"]],
+      draw: function (path, band) { return '<path d="' + band(ho.years, ho.p5, ho.p95) + '" fill="var(--base)" opacity=".22"/><path d="' + path(ho.years, ho.p50) + '" fill="none" stroke="var(--base)" stroke-width="2"/>' + meas(path); } });
+    $("chart-2k").innerHTML = xy({ x0: 0, x1: 2030, min: -1, max: 2, step: 0.5, fmt: degf, label: "Global temperature over the last 2,000 years, against 1850 to 1900",
+      ticks: [[1, "1 CE"], [500, "500"], [1000, "1000"], [1500, "1500"], [2000, "2000"]],
+      draw: function (path) { return '<path d="' + path(tk.years, tk.values) + '" fill="none" stroke="var(--base)" stroke-width="1.2"/>' + meas(path); } });
+
+    var f50 = R.fastest_50_years_before_1850, m50 = R.measured_last_50_years, dis = P.rate_since_2015_disputed;
+    var rows = [
+      ["End of the last ice age, average over about " + P.deglaciation.duration_years.toLocaleString("en-US") + " years", R.deglaciation_average, "Modeled", "var(--base)"],
+      ["End of the last ice age, fastest stretch", R.deglaciation_peak, "Modeled", "var(--base)"],
+      ["Fastest 50 years between year 1 and 1850 (" + f50.from + " to " + f50.to + ")", f50.rate, "Modeled", "var(--base)"],
+      ["Measured, " + m50.from + " to " + m50.to, m50.rate, "Counted", "var(--heat)"],
+      ["Human-caused warming now", R.human_caused, "Modeled", "var(--heat)"],
+      ["Since 2015, in one study that other scientists dispute", R.since_2015_disputed, "Modeled", "var(--heat-soft)"]
+    ], mx = 0.4;
+    $("rate-bars").innerHTML = '<div class="bars">' + rows.map(function (r) { return '<span class="lab">' + r[0] + '</span><div><div class="track"><div class="fill" style="width:' + (r[1] / mx * 100).toFixed(2) + "%;background:" + r[3] + '"></div></div><span class="lab">' + r[1].toFixed(r[1] < 0.1 ? 3 : 2) + "°C a decade. " + r[2] + ".</span></div>"; }).join("") + "</div>";
+    $("tiles-rate").innerHTML =
+      tile("Human-caused warming now, against the fastest stretch at the end of the last ice age", Math.round(R.times_deglaciation_peak) + " times faster", "Against that thaw's average: " + Math.round(R.times_deglaciation_average) + " times. Our arithmetic from IPCC and Indicators figures", "Modeled") +
+      tile("Measured warming over the last 50 years, against the fastest 50 years in the 1,850 before", Math.round(R.times_fastest_50_before_1850) + " times faster", "Our arithmetic from the two records", "Modeled") +
+      tile("Average of the last ten years, measured", F.warmth.last_10_years_measured.toFixed(2) + "°C", "Warmest century in the 12,000-year record, middle estimate: " + F.warmth.holocene_warmest_century_median.toFixed(1) + "°C, around " + Math.abs(F.warmth.holocene_warmest_year).toLocaleString("en-US") + " BCE", "Counted");
+
+    var PR = F.projections, show = ["Broecker 1975", "Hansen 1981 scen 1", "Hansen 1988 scen B", "IPCC FAR", "IPCC SAR", "IPCC TAR", "IPCC AR4"], names = { "Hansen 1981 scen 1": "Hansen 1981", "Hansen 1988 scen B": "Hansen 1988, middle case", "IPCC FAR": "IPCC 1990", "IPCC SAR": "IPCC 1995", "IPCC TAR": "IPCC 2001", "IPCC AR4": "IPCC 2007" }, pm = 0.55;
+    $("proj-note").textContent = "For surface temperature, measurements have run inside the range of past projections. Of " + PR.count + " published projections from 1970 to 2007, the measured rate was faster than the projected rate in " + PR.measured_faster_than_projected + " and slower in " + (PR.count - PR.measured_faster_than_projected) + ", over the years each was tested (to 2017 at the latest), and the two ranges overlap in " + PR.ranges_overlap + ". With measurements carried to 2025, the measured rate is faster than the original projection in " + PR.measured_to_2025_faster_than_projected + " of " + PR.count + " (our arithmetic). Seven are drawn here.";
+    $("proj-bars").innerHTML = '<div class="bars">' + PR.rows.filter(function (r) { return show.indexOf(r.model) >= 0; }).map(function (r) {
+      var pc = function (v) { return (Math.max(0, Math.min(pm, v)) / pm * 100).toFixed(2) + "%"; };
+      return '<span class="lab">' + (names[r.model] || r.model) + '</span><div><div class="track" style="background:var(--paper)">' +
+        '<div style="position:absolute;top:3px;height:10px;border-radius:2px;background:var(--accent);opacity:.45;left:' + pc(r.projected_low) + ";width:calc(" + pc(r.projected_high) + " - " + pc(r.projected_low) + ' + 2px)"></div>' +
+        '<div style="position:absolute;top:0;height:16px;width:3px;background:var(--heat);left:' + pc(r.measured) + '"></div>' +
+        '<div style="position:absolute;top:0;height:16px;width:3px;background:var(--ink);left:' + pc(r.measured_to_2025) + '"></div></div>' +
+        '<span class="lab">Projected ' + r.projected.toFixed(2) + " (" + r.projected_low.toFixed(2) + " to " + r.projected_high.toFixed(2) + ") °C a decade for " + r.from + " to " + r.to + ". Measured " + r.measured.toFixed(2) + "; measured to 2025, " + r.measured_to_2025.toFixed(2) + ".</span></div>";
+    }).join("") + '</div><div class="legend" style="margin-top:8px"><span><i style="background:var(--accent);opacity:.45"></i>Projected range</span><span><i style="background:var(--heat)"></i>Measured over the same years</span><span><i style="background:var(--ink)"></i>Measured from the same start to 2025</span></div>';
+
+    var I = F.imbalance, mt = I.measured_ten_year, md = I.model_ten_year, e1 = P.eei_1976_1995, e2 = P.eei_2006_2025, cm = P.cmip6_eei_match, E = F.everyday;
+    $("chart-imb").innerHTML = xy({ w: 760, h: 240, x0: 1980, x1: 2026, min: 0, max: 1.5, step: 0.5, fmt: function (v) { return v.toFixed(1); }, label: "Earth's energy imbalance in watts per square metre, measured and modeled, ten-year averages",
+      ticks: [[1985, "1985"], [1995, "1995"], [2005, "2005"], [2015, "2015"], [2025, "2025"]],
+      draw: function (path, band) { return '<path d="' + band(md.end_years, md.p5, md.p95) + '" fill="var(--accent)" opacity=".14"/><path d="' + path(md.end_years, md.p50) + '" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="' + path(mt.end_years, mt.values) + '" fill="none" stroke="var(--heat)" stroke-width="2.6"/>'; } });
+    $("tiles-imb").innerHTML =
+      tile("Heat gain, 1976 to 1995", e1.value.toFixed(2) + " W/m²", "Range: " + e1.low + " to " + e1.high, "Counted") +
+      tile("Heat gain, 2006 to 2025", e2.value.toFixed(2) + " W/m²", "Range: " + e2.low + " to " + e2.high + ". " + I.ratio_recent_to_earlier + " times the earlier figure (our arithmetic)", "Counted") +
+      tile("Highest single year, 2023", P.eei_2023.value + " W/m²", "From satellite measurements", "Counted") +
+      tile("Climate models that match the measured imbalance, 2001 to 2025", cm.value + " of 30", "15 too low, 2 too high (" + cm.who.split(",")[0] + " and colleagues)", "Modeled") +
+      tile("This project's model, 2006 to 2025", I.model_2006_2025.p50.toFixed(2) + " W/m²", "5th to 95th percentile: " + I.model_2006_2025.p5.toFixed(2) + " to " + I.model_2006_2025.p95.toFixed(2) + ". " + Math.round(I.model_members_below_measured * 100) + "% of its versions sit below the measured figure. It was tuned to measurements through recent years", "Modeled") +
+      tile("The extra heat, against all the energy people use", Math.round(E.times) + " times", E.heat_gain_terawatts + " terawatts gained (" + Math.round(E.low_times) + " to " + Math.round(E.high_times) + " times across the measured range) against " + E.human_energy_use_terawatts + " terawatts used in " + E.energy_year + ". Our arithmetic", "Counted");
+
+    var B = P.buried_sunshine, FM = P.formation;
+    $("buried-note").textContent = "Fossil fuels are ancient sunlight, stored by living things and buried. " + FM.text + " Fossil fuels supplied " + Math.round(F.buried.fossil_share_of_energy * 100) + "% of the energy the world used in " + E.energy_year + " (counted, Our World in Data).";
+    $("tiles-buried").innerHTML =
+      tile("Plant growth it took to make the fossil fuel burned in one year (" + B.year_of_use + ")", "More than " + B.one_year_use_in_years_of_plant_growth + " years", "Of everything that grows on Earth in a year", "Modeled") +
+      tile("Plant growth behind all fossil fuel burned from 1751 to the late 1990s", B.since_1751_in_years_of_plant_growth.toLocaleString("en-US") + " years", "Burned in about 250 years", "Modeled") +
+      tile("Ancient plant matter behind one gallon of gasoline", B.tons_of_plants_per_gallon_gasoline + " tons", "Most buried plant matter never becomes fuel", "Modeled") +
+      tile("When coal began to form", FM.coal_began_mya[0] + " to " + FM.coal_began_mya[1] + " million years ago", "Much of the world's oil: " + FM.oil_mostly_mya[1] + " to " + FM.oil_mostly_mya[0] + " million years ago, mainly from sea plankton", "Counted");
+
+    var LF = F.life, cv = P.climate_velocity, ne = P.niche_evolution, pe = P.petm, rl = P.range_shift_land, ro = P.range_shift_ocean;
+    var lr = function (a, b, c, k) { return "<tr><td>" + a + '</td><td class="n">' + b + "</td><td>" + c + '</td><td><span class="tag">' + k + "</span></td></tr>"; };
+    $("life-table").innerHTML = "<tr><th>What is moving or changing</th><th class=\"n\">Speed</th><th>Beside it</th><th>Kind</th></tr>" +
+      lr("Climate zones on land, this century", LF.climate_velocity_km_per_decade + " km a decade on average", "Slow on mountainsides, up to about " + LF.climate_velocity_max_km_per_decade + " km a decade on flat land. " + cv.habitats_faster_than_plants.charAt(0).toUpperCase() + cv.habitats_faster_than_plants.slice(1) + " of habitats move faster than the most optimistic estimates for plants; " + cv.protected_areas_keeping_climate_100y + " of protected areas keep their present climate for 100 years.", "Modeled") +
+      lr("Land species, observed", rl.value + " km a decade toward the poles (middle of 23 studies)", "And " + rl.uphill_m_per_decade + " metres a decade uphill. Species move at very different rates.", "Counted") +
+      lr("Ocean species, observed", ro.value + " km a decade toward the poles", ro.share_of_species_responding.charAt(0).toUpperCase() + ro.share_of_species_responding.slice(1) + " of the species studied on land and at sea already show a response.", "Counted") +
+      lr("Evolution of the climate a species can live in, " + ne.species + " vertebrate species", "About " + ne.past_rate_deg_per_million_years + "°C per million years in the past", "Keeping up with about " + ne.assumed_warming_by_2100 + "°C of warming by 2100 by evolving alone would take a rate about " + ne.times_faster_needed.toLocaleString("en-US") + " times faster. Species can also move, or adjust without evolving.", "Modeled") +
+      lr("Carbon entering the air, now and in the fastest natural release in " + pe.span_million_years + " million years", "About " + pe.today_gt_co2_per_year + " Gt of CO2 a year now; under " + pe.past_max_gt_co2_per_year + " Gt a year then", "About " + pe.times_faster + " times faster now. That release took at least " + pe.onset_years_at_least.toLocaleString("en-US") + " years. Its authors say today has no past match, which limits what the past can tell us.", "Modeled");
+
+    var lab = { deglaciation: "End of the last ice age", human_rate: "Human-caused warming rate", rate_since_2015_disputed: "Rate since 2015", eei_1976_1995: "Heat gain 1976 to 1995", eei_2006_2025: "Heat gain 2006 to 2025", eei_2023: "Heat gain in 2023", cmip6_eei_match: "Models matching the imbalance",
+      buried_sunshine: "Buried sunshine", formation: "When fossil fuels formed", range_shift_land: "Land species", range_shift_ocean: "Ocean species", climate_velocity: "Climate zones", niche_evolution: "Evolution rate", petm: "Carbon release rate",
+      temp12k: "12,000-year temperature", pages2k: "2,000-year temperature", igcc_gmst: "Measured temperature", igcc_heat: "Heat inventory", hausfather: "Past projections", owid_energy: "World energy use" };
+    var st = "<tr><th>Figure</th><th>Who</th><th>When</th><th>Kind</th><th>Leaves open</th></tr>", srow = function (k, o) {
+      if (!o.who) return ""; var via = o.read_via ? " Read through a report on the study, not the study itself." : "", open = o.leaves_open || o.does_not_settle || ""; if (open) open = open.charAt(0).toUpperCase() + open.slice(1) + (/\.$/.test(open) ? "" : ".");
+      return "<tr><td>" + (lab[k] || k) + '</td><td><a href="' + o.url + '">' + o.who + "</a></td><td>" + (o.when || (o.retrieved ? "retrieved " + o.retrieved : "")) + "</td><td>" + (o.kind ? o.kind.charAt(0).toUpperCase() + o.kind.slice(1) : "") + (o.model || o.model_and_scenario ? ". " + (o.model || o.model_and_scenario) : "") + "</td><td>" + open + via + "</td></tr>"; };
+    Object.keys(P.data_files).forEach(function (k) { st += srow(k, P.data_files[k]); });
+    Object.keys(P).forEach(function (k) { if (k !== "data_files" && typeof P[k] === "object") st += srow(k, P[k]); });
+    $("fast-sources").innerHTML = st;
+
+    addCard("How fast, compared with what",
+      ["The Earth has been warmer and colder than it is today. What is different now is the speed.",
+       "At the end of the last ice age the planet warmed by about " + P.deglaciation.total_warming + "°C over about " + P.deglaciation.duration_years.toLocaleString("en-US") + " years. Living things have come through changes that large by moving, adjusting and evolving, over thousands of years."],
+      [[Math.round(R.times_deglaciation_peak) + " times", "faster: human-caused warming now (" + R.human_caused + "°C a decade) against the fastest stretch of that thaw. Modeled; our arithmetic."],
+       [I.ratio_recent_to_earlier + " times", "the heat: the planet gained " + e2.value + " watts per square metre in 2006 to 2025, against " + e1.value + " in 1976 to 1995. Counted."],
+       [ne.times_faster_needed.toLocaleString("en-US") + " times", "faster than their past rate: how quickly " + ne.species + " vertebrate species would have to evolve to keep up by evolution alone. Modeled; they can also move or adjust."]],
+      "Life has come through changes this large before, over thousands of years. What is different when the change arrives within a lifetime?",
+      "Sources: IPCC Sixth Assessment (2021); Indicators of Global Climate Change 2025; Quintero and Wiens, Ecology Letters 2013, assuming about 4°C of warming by 2100. Leaves open: ice-age records are too coarse to compare decade by decade, and surface temperature itself has stayed inside the range of past projections." + UNCHECKED);
+    addCard("Buried sunshine",
+      ["Coal, oil and gas are ancient sunlight. Living things stored it, and it was buried and slowly pressed into fuel.",
+       FM.text],
+      [["More than " + B.one_year_use_in_years_of_plant_growth + " years", "of all the plant growth on Earth: what it took to make the fossil fuel burned in the single year " + B.year_of_use + ". Modeled."],
+       [B.since_1751_in_years_of_plant_growth.toLocaleString("en-US") + " years", "of plant growth stand behind the fossil fuel burned from 1751 to the late 1990s, about 250 years. Modeled."],
+       [Math.round(F.buried.fossil_share_of_energy * 100) + "%", "of the energy the world used in " + E.energy_year + " came from fossil fuels. Counted."]],
+      "What would you want to know about a fuel that took this long to make and this short a time to burn?",
+      "Sources: Dukes, Climatic Change 2003, through a university release; National Geographic on when the fuels formed; Our World in Data for energy use. Leaves open: the plant-growth figures depend on how little buried plant matter ends up as fuel, which is uncertain, and use has grown since 1997." + UNCHECKED);
+  })();
 
   $("print").addEventListener("click", function () {
     try { window.print(); } catch (err) { /* fall through */ }

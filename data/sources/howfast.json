@@ -1,0 +1,230 @@
+{
+ "_note": "Published figures used by the 'how fast' view. Read from the linked pages by an automated reader on the retrieved date, several through a press release or report on the paper ('read_via'). None has been checked by a person against the primary source.",
+ "data_files": {
+  "temp12k": {
+   "who": "Kaufman and colleagues, Scientific Data 2020 (Temperature 12k)",
+   "what": "Global mean temperature over 12,000 years in 100-year steps; 500 versions each from two of the paper's five methods (CPS and DCC), the two whose results are saved as tables in the authors' repository",
+   "kind": "modeled",
+   "url": "https://github.com/nickmckay/Temperature12k",
+   "commit": "ea85457",
+   "retrieved": "2026-12-19",
+   "leaves_open": "The paper's headline combines five methods. Proxy records smooth out swings shorter than a few centuries, so short warm or cold spells in the past could be hidden."
+  },
+  "pages2k": {
+   "who": "PAGES 2k Consortium, Nature Geoscience 2019",
+   "what": "Global mean temperature for years 1 to 2000, median of seven methods, as saved in the Temperature 12k repository",
+   "kind": "modeled",
+   "url": "https://github.com/nickmckay/Temperature12k",
+   "commit": "ea85457",
+   "retrieved": "2026-12-19"
+  },
+  "igcc_gmst": {
+   "who": "Indicators of Global Climate Change 2025 (Forster and colleagues)",
+   "what": "Measured global mean surface temperature 1850 to 2025, against 1850 to 1900",
+   "kind": "counted",
+   "url": "https://github.com/ClimateIndicator/data",
+   "commit": "d972657",
+   "retrieved": "2026-12-19"
+  },
+  "igcc_heat": {
+   "who": "Indicators of Global Climate Change 2025 (Forster and colleagues)",
+   "what": "Heat taken up by the ocean, land, ice and air since 1971, in zettajoules",
+   "kind": "counted",
+   "url": "https://github.com/ClimateIndicator/data",
+   "commit": "d972657",
+   "retrieved": "2026-12-19",
+   "leaves_open": "The full inventory ends in 2020 in this file; later years here are extended from ocean heat alone."
+  },
+  "hausfather": {
+   "who": "Hausfather, Drake, Abbott and Schmidt, Geophysical Research Letters 2019",
+   "what": "Warming rates projected by 17 published models from 1970 to 2007, and the measured rate over the same years",
+   "kind": "counted",
+   "url": "https://github.com/hausfath/OldModels",
+   "commit": "e61698b",
+   "retrieved": "2026-12-19",
+   "leaves_open": "Comparisons end in 2017. Projections also differ in how much greenhouse gas they assumed, which the paper treats separately."
+  },
+  "owid_energy": {
+   "who": "Our World in Data, from the Energy Institute Statistical Review",
+   "what": "World primary energy use by year, terawatt-hours",
+   "kind": "counted",
+   "url": "https://github.com/owid/energy-data",
+   "retrieved": "2026-12-19"
+  }
+ },
+ "earth_surface_m2": {
+  "value": 510100000000000.0,
+  "what": "Surface area of the Earth, square metres (standard value)"
+ },
+ "deglaciation": {
+  "total_warming": 5,
+  "duration_years": 5000,
+  "peak_rate_per_1000_years": 1.5,
+  "who": "IPCC Sixth Assessment Report, Working Group I, FAQ 2.1",
+  "when": "2021",
+  "kind": "modeled",
+  "url": "https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_02.pdf",
+  "retrieved": "2026-12-19",
+  "leaves_open": "The IPCC notes the reconstruction of the deglaciation is too coarse to compare directly with the last 150 years, and that the warming was not smooth."
+ },
+ "human_rate": {
+  "value": 0.27,
+  "unit": "deg C per decade, human-induced, 2016-2025",
+  "who": "Forster et al., IGCC 2025",
+  "when": "June 11, 2026",
+  "kind": "modeled",
+  "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+  "retrieved": "2026-12-19",
+  "low": 0.2,
+  "high": 0.4,
+  "model_and_scenario": "IPCC AR6 attribution methods"
+ },
+ "rate_since_2015_disputed": {
+  "value": 0.35,
+  "unit": "deg C per decade after removing El Nino, volcanoes and the sun",
+  "who": "Foster and Rahmstorf, Geophysical Research Letters, as reported by Carbon Brief",
+  "when": "March 6, 2026",
+  "kind": "modeled",
+  "url": "https://www.carbonbrief.org/?p=61488",
+  "retrieved": "2026-12-19",
+  "low": 0.34,
+  "high": 0.42,
+  "model_and_scenario": "statistical adjustment of five temperature datasets",
+  "read_via": "secondary",
+  "does_not_settle": "whether the faster rate persists; other scientists quoted dispute or qualify it"
+ },
+ "eei_1976_1995": {
+  "value": 0.4,
+  "unit": "W per m2",
+  "who": "Forster et al., IGCC 2025",
+  "when": "June 11, 2026",
+  "kind": "counted",
+  "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+  "retrieved": "2026-12-19",
+  "low": -0.03,
+  "high": 0.84
+ },
+ "eei_2006_2025": {
+  "value": 1.04,
+  "unit": "W per m2",
+  "who": "Forster et al., IGCC 2025",
+  "when": "June 11, 2026",
+  "kind": "counted",
+  "url": "https://essd.copernicus.org/articles/18/3889/2026/",
+  "retrieved": "2026-12-19",
+  "low": 0.82,
+  "high": 1.25
+ },
+ "eei_2023": {
+  "value": 1.8,
+  "unit": "W per m2, annual mean 2023",
+  "who": "Bimpiri, Hocking and Mauritsen 2026, from CERES",
+  "when": "June 29, 2026",
+  "kind": "counted",
+  "url": "https://esd.copernicus.org/articles/17/877/2026/",
+  "retrieved": "2026-12-19"
+ },
+ "cmip6_eei_match": {
+  "value": 13,
+  "unit": "of 30 CMIP6 models match the observed 2001-2025 imbalance",
+  "who": "Bimpiri, Hocking and Mauritsen, Earth System Dynamics",
+  "when": "June 29, 2026",
+  "kind": "modeled",
+  "url": "https://esd.copernicus.org/articles/17/877/2026/",
+  "retrieved": "2026-12-19",
+  "model_and_scenario": "CMIP6 models against CERES; 15 of 30 too low, 2 too high"
+ },
+ "buried_sunshine": {
+  "one_year_use_in_years_of_plant_growth": 400,
+  "year_of_use": 1997,
+  "since_1751_in_years_of_plant_growth": 13300,
+  "tons_of_plants_per_gallon_gasoline": 98,
+  "who": "Dukes, Climatic Change 2003, 'Burning Buried Sunshine', as described in the University of Utah release",
+  "when": "November 2003",
+  "kind": "modeled",
+  "url": "https://archive.unews.utah.edu/news_releases/bad-mileage-98-tons-of-plants-per-gallon/",
+  "read_via": "secondary (university release)",
+  "retrieved": "2026-12-19",
+  "leaves_open": "The estimate rests on how little buried plant matter ends up as fuel, which is uncertain. 'More than 400' is for 1997; fossil fuel use has grown since."
+ },
+ "formation": {
+  "coal_began_mya": [
+   300,
+   360
+  ],
+  "oil_mostly_mya": [
+   66,
+   252
+  ],
+  "who": "National Geographic, 'Fossil fuels, explained'",
+  "kind": "counted",
+  "url": "https://www.nationalgeographic.com/environment/article/fossil-fuels",
+  "read_via": "secondary (reference article)",
+  "retrieved": "2026-12-19",
+  "text": "Coal began to form about 300 to 360 million years ago from swamp-forest vegetation. Much of the world's oil formed between 252 and 66 million years ago, mainly from plankton and algae on ancient sea floors."
+ },
+ "range_shift_land": {
+  "value": 16.9,
+  "unit": "km per decade toward the poles, median",
+  "uphill_m_per_decade": 11.0,
+  "who": "Chen and colleagues, Science 2011, as reported by AAAS",
+  "when": "August 2011",
+  "kind": "counted",
+  "url": "https://www.aaas.org/news/science-species-ranges-are-shifting-faster-expected-warming-climate",
+  "read_via": "secondary",
+  "retrieved": "2026-12-19",
+  "leaves_open": "Species move at very different rates; this is the middle of 23 studies, and species that have not moved are harder to see in such studies."
+ },
+ "range_shift_ocean": {
+  "value": 59,
+  "unit": "km per decade toward the poles, average",
+  "share_of_species_responding": "approximately half",
+  "who": "IPCC Sixth Assessment Report, Working Group II, FAQ",
+  "when": "2022",
+  "kind": "counted",
+  "url": "https://www.ipcc.ch/report/ar6/wg2/downloads/faqs/IPCC_AR6_WGII_Overaching_OutreachFAQ2.pdf",
+  "retrieved": "2026-12-19"
+ },
+ "climate_velocity": {
+  "value": 0.42,
+  "unit": "km per year, global land average this century",
+  "max": 10,
+  "protected_areas_keeping_climate_100y": "less than 10%",
+  "habitats_faster_than_plants": "nearly a third",
+  "who": "Loarie and colleagues, Nature 2009, as described in the UC Berkeley release",
+  "when": "December 2009",
+  "kind": "modeled",
+  "url": "https://newsarchive.berkeley.edu/news/media/releases/2009/12/23_ecosystems.shtml",
+  "read_via": "secondary",
+  "retrieved": "2026-12-19",
+  "model": "Climate model projections under a middle-of-the-road emissions scenario",
+  "leaves_open": "The average hides the spread: slow on mountainsides, up to about 10 km a year on flat land."
+ },
+ "niche_evolution": {
+  "past_rate_deg_per_million_years": 1,
+  "times_faster_needed": 10000,
+  "species": 540,
+  "assumed_warming_by_2100": 4,
+  "who": "Quintero and Wiens, Ecology Letters 2013, as described in the University of Arizona release",
+  "when": "July 2013",
+  "kind": "modeled",
+  "url": "https://www.eurekalert.org/news-releases/817921",
+  "read_via": "secondary",
+  "retrieved": "2026-12-19",
+  "leaves_open": "Assumes about 4\u00b0C of warming by 2100. The authors note species can also cope by moving or by adjusting without evolving."
+ },
+ "petm": {
+  "past_max_gt_co2_per_year": 4,
+  "onset_years_at_least": 4000,
+  "today_gt_co2_per_year": 37,
+  "times_faster": 10,
+  "span_million_years": 66,
+  "who": "Zeebe, Ridgwell and Zachos, Nature Geoscience 2016, as described in the University of Hawaii release",
+  "when": "March 2016",
+  "kind": "modeled",
+  "url": "https://www.hawaii.edu/news/article.php?aId=7771",
+  "read_via": "secondary",
+  "retrieved": "2026-12-19",
+  "leaves_open": "The past rate is an upper limit read from sea-floor sediment. The authors call today a state with no past analogue, which limits what the past can tell us."
+ }
+}

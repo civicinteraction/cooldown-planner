@@ -80,6 +80,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 20px; padding: 0; margin: 0; list-style: none; font-size: .92rem; }
 .links span { display: block; color: var(--muted); font-size: .85rem; }
 .blank { min-width: 150px; height: 2.2em; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.cardwrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
 .points { margin: 0; padding-left: 1.2em; max-width: 70ch; font-size: .95rem; display: grid; gap: 6px; }
 .halfsheet { width: 8.5in; max-width: 100%; min-height: 5.5in; border: 1px solid var(--line); border-radius: 6px; padding: .4in .5in; display: flex; flex-direction: column; gap: 10px; }
 .halfsheet h3 { font-family: var(--display); font-size: 1.5rem; }
@@ -96,6 +98,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
   body { background: #fff; color: #000; }
   body:not(.print-card) .wrap > *:not(#sheet-section) { display: none; }
   body.print-card .wrap > *:not(#card-section) { display: none; }
+  body.print-card .cardwrap:not(.printing) { display: none; }
   #card-section { border: 0; padding: 0; } #card-section > h2 { display: none; }
   .halfsheet { border: 1px solid #000; }
   #sheet-section { border: 0; padding: 0; } #sheet-section .row, .no-print { display: none; }
@@ -262,6 +265,46 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
     </div>
   </div>
 
+  <section class="card" aria-labelledby="h-fast">
+    <h2 id="h-fast">How fast, compared with what</h2>
+    <p class="note">The planet has been warmer and colder than today. What stands out now is the speed. This section sets today's rate beside the past, beside what was predicted, and beside how fast living things have been seen to move and change.</p>
+
+    <h3>Twelve thousand years, and the last two thousand</h3>
+    <div class="two"><div><div id="chart-12k"></div></div><div><div id="chart-2k"></div></div></div>
+    <div class="legend">
+      <span><i style="background:var(--base)"></i>Rebuilt from natural records (ice, sediment, tree rings), middle estimate and 5th to 95th percentile</span>
+      <span><i style="background:var(--heat)"></i>Measured with thermometers, 1850 to 2025</span>
+    </div>
+    <h3>Rates of warming</h3>
+    <div id="rate-bars"></div>
+    <div class="tiles" id="tiles-rate"></div>
+
+    <h3>What was predicted, and what happened</h3>
+    <p class="note" id="proj-note"></p>
+    <div id="proj-bars"></div>
+    <h3>The heat itself</h3>
+    <p class="note">Earth's energy imbalance is the heat the planet takes in beyond what it sends back to space. It is measured from the warming of the ocean, land, ice and air.</p>
+    <div id="chart-imb"></div>
+    <div class="legend">
+      <span><i style="background:var(--heat)"></i>Measured, average of the ten years ending in each year</span>
+      <span><i style="background:var(--accent)"></i>This project's climate model, middle estimate and 5th to 95th percentile</span>
+    </div>
+    <div class="tiles" id="tiles-imb"></div>
+
+    <h3>Buried sunshine</h3>
+    <p class="note" id="buried-note"></p>
+    <div class="tiles" id="tiles-buried"></div>
+
+    <h3>How fast life moves and changes</h3>
+    <p class="note">Living things have come through large climate shifts before, by moving, adjusting and evolving. These figures set the speeds seen so far beside the speed of the change.</p>
+    <div class="scroll"><table id="life-table"></table></div>
+
+    <details class="about"><summary>Where each figure in this section comes from, and what it leaves open</summary>
+      <p class="note"><strong>None of these figures has been checked by a second person.</strong> Several were read through a press release or report on the study, marked below. Rates, ratios and comparisons marked "our arithmetic" are computed by <code>scripts/howfast.py</code> from the saved files.</p>
+      <div class="scroll"><table id="fast-sources"></table></div>
+    </details>
+  </section>
+
   <section class="card" aria-labelledby="h-deg">
     <h2 id="h-deg">What each level of warming means for weather</h2>
     <p class="note" id="deg-note"></p>
@@ -276,10 +319,9 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space:
   </section>
 
   <section class="card" id="card-section" aria-labelledby="h-card">
-    <h2 id="h-card">Conversation card: the blanket and the sunshade</h2>
-    <p class="note no-print">A half-sheet to bring to a conversation. Its figures are read from this model for one example plan, shown on the card, and do not change with your levers.</p>
-    <div class="halfsheet" id="card-body"></div>
-    <div class="row no-print"><button id="card-print" type="button">Print this card</button><button id="card-copy" type="button">Copy as text</button><span id="card-copied" role="status"></span></div>
+    <h2 id="h-card">Conversation cards</h2>
+    <p class="note no-print">Half-sheets to bring to a conversation. Each has three figures at most and ends with a question. The figures are read from this page's data and do not change with your levers.</p>
+    <div id="cards"></div>
   </section>
 
   <section class="card sheet" id="sheet-section" aria-labelledby="h-sheet">
