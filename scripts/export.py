@@ -56,6 +56,7 @@ data = {
     "removal": json.load(open(os.path.join(ROOT, "data", "sources", "removal.json"))),
     "delay": json.load(open(os.path.join(ROOT, "data", "results", "delay.json"))),
     "haze": json.load(open(os.path.join(ROOT, "data", "results", "haze.json"))),
+    "effects": json.load(open(os.path.join(ROOT, "data", "sources", "effects.json"))),
     "howfast": json.load(open(os.path.join(ROOT, "data", "results", "howfast.json"))),
     "howfast_sources": json.load(open(os.path.join(ROOT, "data", "sources", "howfast.json"))),
     "components": comp,

@@ -30,7 +30,8 @@ Borrowed from Civic Interaction: every figure is labeled counted or modeled, wit
     scripts/delay.py              worked examples of starting late -> data/results/delay.json
     scripts/export.py             writes web/data.js
     scripts/validate.py           checks the browser arithmetic against the Python
-    web/                          the page (index.html, app.js, model.js, data.js)
+    data/sources/effects.json     published effect figures for the wall view (sea level, fire, crops, coral, ice, species, tipping points)
+    web/                          the page (index.html, app.js, model.js, data.js) and the wall view (wall.html, wall.js)
 
 ## Rebuild
 
@@ -50,3 +51,7 @@ Add it to `data/lever_options.json`, teach `scripts/levers.py` how it changes em
 ## Known gaps
 
 Energy costs and savings, build-speed limits, tipping points, sea level, food and land, jobs, equity, sunlight reflection and politics are not in the prototype. The split of fossil CO2 across sectors, the fossil share of methane and of co-pollutants are rounded assumptions awaiting sourced values. The IPCC SPM.6 table was transcribed by hand from a figure and needs checking.
+
+## Wall view
+
+`web/wall.html` shows the same levers and a year slider on a grid of screens meant for several monitors. Temperatures come from the FaIR grid. Each effect is read in a straight line between published points from `data/sources/effects.json`, never beyond the published range, and each screen says which warming it reads (the year shown, the highest so far, or the 2080 to 2100 average). Tipping points latch on the highest warming so far, so they do not clear when the temperature falls. FaIR has no tipping points, so none of this changes the temperatures. Fire projections are tied to dates, not to the levers. Illustrations are stylized, and none of the figures has been checked by a second person.

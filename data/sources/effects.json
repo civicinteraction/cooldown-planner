@@ -1,0 +1,488 @@
+{
+ "_note": "Published figures behind the wall view's effect screens: what each effect looks like at a given level of warming (or in a given year). The page draws straight lines between the published points and does not go beyond them. Read from the linked pages by an automated reader on the retrieved date, several through a report or press release on the study. None has been checked by a person against the primary source.",
+ "sea_level_2100": {
+  "who": "IPCC Sixth Assessment Report, Working Group I, Summary for Policymakers B.5.3 and B.1.1",
+  "when": "2021",
+  "kind": "modeled",
+  "url": "https://ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers",
+  "retrieved": "2026-12-19",
+  "model": "Likely ranges for 2100 against 1995-2014, medium confidence; warming is the very likely range for 2081-2100",
+  "leaves_open": "The report says rise approaching 2 m by 2100 cannot be ruled out under very high emissions because of deep uncertainty in ice-sheet processes (low confidence). Local sea level differs from the global average.",
+  "points": [
+   {
+    "scenario": "SSP1-1.9",
+    "warming": [
+     1.0,
+     1.8
+    ],
+    "rise_m": [
+     0.28,
+     0.55
+    ]
+   },
+   {
+    "scenario": "SSP2-4.5",
+    "warming": [
+     2.1,
+     3.5
+    ],
+    "rise_m": [
+     0.44,
+     0.76
+    ]
+   },
+   {
+    "scenario": "SSP5-8.5",
+    "warming": [
+     3.3,
+     5.7
+    ],
+    "rise_m": [
+     0.63,
+     1.01
+    ]
+   }
+  ]
+ },
+ "sea_level_2000_years": {
+  "who": "IPCC Sixth Assessment Report, Working Group I, Summary for Policymakers B.5.4",
+  "when": "2021",
+  "kind": "modeled",
+  "url": "https://ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers",
+  "retrieved": "2026-12-19",
+  "model": "Rise over the next 2,000 years if warming is limited to each level; low confidence",
+  "leaves_open": "The report also says sea level will stay high for thousands of years and keeps rising over later millennia.",
+  "points": [
+   {
+    "warming": 1.5,
+    "rise_m": [
+     2,
+     3
+    ]
+   },
+   {
+    "warming": 2.0,
+    "rise_m": [
+     2,
+     6
+    ]
+   },
+   {
+    "warming": 5.0,
+    "rise_m": [
+     19,
+     22
+    ]
+   }
+  ]
+ },
+ "sea_level_so_far": {
+  "who": "NASA Jet Propulsion Laboratory",
+  "when": "January 29, 2026",
+  "kind": "counted",
+  "url": "https://www.jpl.nasa.gov/news/nasa-analysis-shows-la-nina-limited-sea-level-rise-in-2025/",
+  "retrieved": "2026-12-19",
+  "rise_cm_since_1993": 10
+ },
+ "fire": {
+  "who": "UNEP and GRID-Arendal, Spreading like Wildfire",
+  "when": "February 23, 2022",
+  "kind": "modeled",
+  "url": "https://www.unep.org/news-and-stories/press-release/number-wildfires-rise-50-2100-and-governments-are-not-prepared",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (UNEP press release)",
+  "leaves_open": "The release names no emissions scenario and does not define 'extreme fires'; '14%' is given as 'up to'. These are dates, not warming levels, so the page does not change them with your levers.",
+  "points": [
+   {
+    "year": 2030,
+    "increase_pct": 14
+   },
+   {
+    "year": 2050,
+    "increase_pct": 30
+   },
+   {
+    "year": 2100,
+    "increase_pct": 50
+   }
+  ]
+ },
+ "smoke": {
+  "who": "Qiu and colleagues, Nature",
+  "when": "September 18, 2025",
+  "kind": "modeled",
+  "url": "https://news.stanford.edu/stories/2025/09/us-faces-rising-death-toll-wildfire-smoke-study-finds",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (Stanford news story)",
+  "model": "US excess deaths a year from wildfire smoke; 2011-2020 average, and 2050 under two emissions paths",
+  "leaves_open": "United States only. The study finds that strong emissions cuts lower the 2050 figure only slightly.",
+  "now": 41380,
+  "bau_2050": 70000,
+  "cuts_2050": 60000,
+  "cuts_note": "'more than 60,000'"
+ },
+ "crops": {
+  "who": "Zhao and colleagues, Proceedings of the National Academy of Sciences",
+  "when": "August 15, 2017",
+  "kind": "modeled",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/5584412/",
+  "retrieved": "2026-12-19",
+  "model": "Change in global yield for each 1\u00b0C rise in global mean temperature, with no CO2 fertilization, no adaptation and no genetic improvement; average of four independent estimates",
+  "leaves_open": "Results vary widely across crops and regions and some estimates are positive. Soybean's range includes zero. Adaptation and CO2 fertilization would change these.",
+  "per_degree": [
+   {
+    "crop": "Wheat",
+    "pct": -6.0,
+    "pm": 2.9
+   },
+   {
+    "crop": "Rice",
+    "pct": -3.2,
+    "pm": 3.7
+   },
+   {
+    "crop": "Maize",
+    "pct": -7.4,
+    "pm": 4.5
+   },
+   {
+    "crop": "Soybean",
+    "pct": -3.1,
+    "pm": null
+   }
+  ]
+ },
+ "coral": {
+  "who": "IPCC Special Report on Global Warming of 1.5\u00b0C, as summarized by the World Resources Institute",
+  "when": "2018",
+  "kind": "modeled",
+  "url": "https://www.wri.org/insights/half-degree-and-world-apart-difference-climate-impacts-between-15c-and-2c-warming",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (WRI summary)",
+  "leaves_open": "The Global Tipping Points Report 2025 judges the central reef threshold (1.2\u00b0C) already passed, and finds reefs virtually certain to tip even if warming stops at 1.5\u00b0C.",
+  "points": [
+   {
+    "warming": 1.5,
+    "loss_pct": [
+     70,
+     90
+    ]
+   },
+   {
+    "warming": 2.0,
+    "loss_pct": [
+     99,
+     100
+    ]
+   }
+  ],
+  "gtp_threshold": 1.2
+ },
+ "arctic": {
+  "who": "IPCC Special Report on Global Warming of 1.5\u00b0C, as summarized by the World Resources Institute",
+  "when": "2018",
+  "kind": "modeled",
+  "url": "https://www.wri.org/insights/half-degree-and-world-apart-difference-climate-impacts-between-15c-and-2c-warming",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (WRI summary)",
+  "leaves_open": "The Sixth Assessment adds that the Arctic is likely to be practically ice-free in September at least once before 2050 under every scenario it examined.",
+  "points": [
+   {
+    "warming": 1.5,
+    "one_in_years": 100
+   },
+   {
+    "warming": 2.0,
+    "one_in_years": 10
+   }
+  ]
+ },
+ "glaciers": {
+  "who": "Rounce and colleagues, Science, as reported by Carbon Brief",
+  "when": "January 5, 2023",
+  "kind": "modeled",
+  "url": "https://www.carbonbrief.org/half-of-worlds-glaciers-to-disappear-with-1-5c-of-global-warming",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (Carbon Brief)",
+  "model": "215,000 glaciers worldwide, by 2100",
+  "leaves_open": "The report gives figures only for 1.5\u00b0C and 4\u00b0C here.",
+  "points": [
+   {
+    "warming": 1.5,
+    "glaciers_gone_pct": 49,
+    "mass_lost_pct": 25,
+    "sea_level_mm": 90
+   },
+   {
+    "warming": 4.0,
+    "glaciers_gone_pct": 83,
+    "mass_lost_pct": 41,
+    "sea_level_mm": 154
+   }
+  ]
+ },
+ "species": {
+  "who": "Urban, Science, as described in the EurekAlert release",
+  "when": "December 6, 2024",
+  "kind": "modeled",
+  "url": "https://www.eurekalert.org/news-releases/1066448",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (press release)",
+  "model": "Share of species projected to face extinction, from 485 studies and over 5.5 million projections",
+  "leaves_open": "Risk is higher for species found in only one place. Whether a species actually goes extinct depends on how fast it can move or adapt.",
+  "points": [
+   {
+    "warming": 1.3,
+    "pct": 1.6
+   },
+   {
+    "warming": 1.5,
+    "pct": 1.8
+   },
+   {
+    "warming": 2.0,
+    "pct": 2.7
+   },
+   {
+    "warming": 2.7,
+    "pct": 5.0
+   },
+   {
+    "warming": 4.3,
+    "pct": 14.9
+   },
+   {
+    "warming": 5.4,
+    "pct": 29.7
+   }
+  ]
+ },
+ "tipping": {
+  "who": "Armstrong McKay and colleagues, Science, Table 1 (coral reefs: Global Tipping Points Report 2025)",
+  "when": "September 2022; October 2025",
+  "kind": "modeled",
+  "url": "https://pik-potsdam.de/members/johanro/ArmstrongMcKayetal2022_ClimateTippingPointsReassessment_AcceptedversionwithFigures.pdf",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (a reader's condensed list of the table, not the table itself)",
+  "leaves_open": "Thresholds are ranges from expert judgment and model studies, not lines. FaIR has no tipping points, so none of this feeds back into the temperatures. Timescales are how long the change takes once triggered. Some table entries could not be read cleanly.",
+  "elements": [
+   {
+    "id": "reefs",
+    "name": "Warm-water coral reefs",
+    "best": 1.2,
+    "low": 1.0,
+    "high": 1.5,
+    "years": 10,
+    "note": "Central threshold judged already passed (Global Tipping Points Report 2025)",
+    "links": [
+     "oceans"
+    ]
+   },
+   {
+    "id": "greenland",
+    "name": "Greenland ice sheet",
+    "best": 1.5,
+    "low": 0.8,
+    "high": 3.0,
+    "years": 10000,
+    "years_low": 1000,
+    "years_high": 15000,
+    "note": "Slow melt: a threshold crossed commits the sea to rise over centuries to millennia",
+    "links": [
+     "sea"
+    ]
+   },
+   {
+    "id": "wais",
+    "name": "West Antarctic ice sheet",
+    "best": 1.5,
+    "low": 1.0,
+    "high": 3.0,
+    "years": 2000,
+    "years_low": 500,
+    "years_high": 13000,
+    "note": "Same: rise is committed long before it is complete",
+    "links": [
+     "sea"
+    ]
+   },
+   {
+    "id": "pfat",
+    "name": "Abrupt permafrost thaw",
+    "best": 1.5,
+    "low": 1.0,
+    "high": 2.3,
+    "years": 200,
+    "years_low": 100,
+    "years_high": 300,
+    "note": "Adds about half again to the CO2 from gradual thaw",
+    "links": [
+     "carbon"
+    ]
+   },
+   {
+    "id": "barents",
+    "name": "Barents Sea ice",
+    "best": 1.6,
+    "low": 1.5,
+    "high": 1.7,
+    "years": 25,
+    "note": "Regional sea ice loss",
+    "links": [
+     "ice"
+    ]
+   },
+   {
+    "id": "gyre",
+    "name": "Subpolar gyre convection",
+    "best": 1.8,
+    "low": 1.1,
+    "high": 3.8,
+    "years": 10,
+    "years_low": 5,
+    "years_high": 50,
+    "note": "A North Atlantic ocean circulation; cools the region",
+    "links": []
+   },
+   {
+    "id": "glaciers",
+    "name": "Mountain glaciers",
+    "best": 2.0,
+    "low": 1.5,
+    "high": 3.0,
+    "years": 200,
+    "years_low": 50,
+    "years_high": 1000,
+    "note": "Loss feeds rivers, then the sea",
+    "links": [
+     "ice",
+     "sea"
+    ]
+   },
+   {
+    "id": "sahel",
+    "name": "Sahel and West African monsoon",
+    "best": 2.8,
+    "low": 2.0,
+    "high": 3.5,
+    "years": 50,
+    "years_low": 10,
+    "years_high": 500,
+    "note": "Effect on rainfall is uncertain in direction",
+    "links": [
+     "water"
+    ]
+   },
+   {
+    "id": "easb",
+    "name": "East Antarctic subglacial basins",
+    "best": 3.0,
+    "low": 2.0,
+    "high": 6.0,
+    "years": 2000,
+    "years_low": 500,
+    "years_high": 10000,
+    "note": "Slow; adds to sea level rise",
+    "links": [
+     "sea"
+    ]
+   },
+   {
+    "id": "amazon",
+    "name": "Amazon rainforest",
+    "best": 3.5,
+    "low": 2.0,
+    "high": 6.0,
+    "years": 100,
+    "years_low": 50,
+    "years_high": 200,
+    "note": "Partial dieback would release about 30 billion tons of carbon",
+    "carbon_gtc": [
+     30,
+     30
+    ],
+    "links": [
+     "carbon",
+     "life"
+    ]
+   },
+   {
+    "id": "pftp",
+    "name": "Boreal permafrost collapse",
+    "best": 4.0,
+    "low": 3.0,
+    "high": 6.0,
+    "years": 50,
+    "years_low": 10,
+    "years_high": 300,
+    "note": "Would release about 125 to 250 billion tons of carbon",
+    "carbon_gtc": [
+     125,
+     250
+    ],
+    "links": [
+     "carbon"
+    ]
+   },
+   {
+    "id": "amoc",
+    "name": "Atlantic overturning circulation",
+    "best": 4.0,
+    "low": 1.4,
+    "high": 8.0,
+    "years": 50,
+    "years_low": 15,
+    "years_high": 300,
+    "note": "Weakening is projected; a full collapse is disputed",
+    "links": [
+     "water"
+    ]
+   },
+   {
+    "id": "borf",
+    "name": "Boreal forest southern dieback",
+    "best": 4.0,
+    "low": 1.4,
+    "high": 5.0,
+    "years": 100,
+    "years_low": 50,
+    "note": "Would release about 52 billion tons of carbon",
+    "carbon_gtc": [
+     52,
+     52
+    ],
+    "links": [
+     "carbon",
+     "life"
+    ]
+   }
+  ]
+ },
+ "positive_tipping": {
+  "who": "Global Tipping Points Report 2025",
+  "when": "October 2025",
+  "kind": "counted",
+  "url": "https://wwfes.awsassets.panda.org/downloads/gtp_summary_report_2025-v4-pages-lo-res--1-.pdf",
+  "retrieved": "2026-12-19",
+  "read_via": "secondary (a reader's summary of the report)",
+  "leaves_open": "'Crossed' means the technology has begun to spread on its own economics in the markets named, not that the transition is done.",
+  "crossed": [
+   "Solar power worldwide",
+   "Wind power worldwide",
+   "Electric vehicles in leading markets",
+   "Battery storage",
+   "Heat pumps in leading markets"
+  ],
+  "not_yet": [
+   "Green hydrogen",
+   "Green ammonia",
+   "Alternative proteins"
+  ],
+  "facts": {
+   "solar_doubling_years": "2 to 3",
+   "battery_price_fall_pct_decade": 84
+  }
+ },
+ "co2_tons_per_gtc": 3.664,
+ "tipping_cumulative_note": "Warm-water reefs: the report says they would tip even if warming stopped at 1.5\u00b0C. Overshoot: the report says to minimize both the height and the duration of warming above 1.5\u00b0C; risk rises with every 0.1\u00b0C and every year of overshoot."
+}

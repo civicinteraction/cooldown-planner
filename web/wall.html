@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cool-down planner: wall view</title>
+<meta name="claude:search" content="Wall view of the cool-down planner, laid out for a bank of screens: the levers drive the modeled temperature, and each screen shows an effect (sea level, air, fire, heat, water and food, oceans, ice, living things) and a ruler of tipping points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #0c161b; --scr: #13222a; --scr2: #182b34; --ink: #e8f0f0; --muted: #9bb0b6; --line: #2b414b; --heat: #f0795e; --heat-soft: rgba(240,121,94,.2);
+  --gain: #4cc4b0; --water: #3f9bd6; --accent: #7fb8e0; --warn: #f2c14e; --base: #8fa1a7;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.45; }
+a { color: var(--accent); } h1, h2, h3 { font-family: var(--display); margin: 0; font-weight: 600; line-height: 1.2; }
+.wrap { max-width: 2200px; margin: 0 auto; padding: 18px 22px 60px; display: flex; flex-direction: column; gap: 16px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; } .top h1 { font-size: 1.9rem; }
+.top p { margin: 0; color: var(--muted); max-width: 90ch; font-size: .95rem; }
+.proto { font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--warn); }
+.panel { background: var(--scr); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.controls { display: grid; gap: 14px 22px; grid-template-columns: repeat(6, 1fr) minmax(260px, 1.3fr); align-items: start; }
+.lever label { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: .92rem; }
+.lever output { color: var(--accent); font-weight: 500; text-align: right; font-size: .88rem; }
+.lever input { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+.yr { display: flex; flex-direction: column; gap: 4px; } .yr b { font-family: var(--display); font-size: 2.2rem; line-height: 1; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+button { font: inherit; font-size: .88rem; font-weight: 500; background: var(--scr2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button.on { background: var(--accent); color: #0c161b; border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.scr { display: flex; flex-direction: column; gap: 10px; min-width: 0; } .scr h2 { font-size: 1.3rem; }
+.scr .sub { color: var(--muted); font-size: .88rem; margin: 0; }
+.s6 { grid-column: span 6; } .s4 { grid-column: span 4; } .s3 { grid-column: span 3; } .s12 { grid-column: span 12; }
+@media (max-width: 1500px) { .s3 { grid-column: span 6; } .s4 { grid-column: span 6; } .controls { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .s6, .s4, .s3 { grid-column: span 12; } .controls { grid-template-columns: 1fr 1fr; } }
+svg { display: block; width: 100%; height: auto; } svg.sm { max-width: 400px; } svg text { font-family: var(--body); fill: var(--muted); font-size: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.tile { background: var(--scr2); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.tile .k { font-size: .78rem; color: var(--muted); } .tile .v { font-family: var(--display); font-size: 1.55rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .r { font-size: .78rem; color: var(--muted); } .tile.gain .v { color: var(--gain); } .tile.warn .v { color: var(--warn); }
+.tag { align-self: flex-start; font-size: .65rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); } .legend i { display: inline-block; width: 16px; height: 9px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pair p { margin: 0 0 3px; font-size: .78rem; color: var(--muted); }
+.tabs { display: flex; gap: 6px; }
+.note { font-size: .85rem; color: var(--muted); margin: 0; max-width: 100ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.chip.yes { border-color: var(--gain); color: var(--gain); } .chip.no { color: var(--muted); }
+details.about { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: auto; }
+details.about summary { cursor: pointer; color: var(--accent); }
+details.about table { border-collapse: collapse; width: 100%; margin-top: 6px; } details.about td, details.about th { text-align: left; vertical-align: top; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+details.about th { color: var(--ink); font-weight: 600; }
+.foot { color: var(--muted); font-size: .82rem; max-width: 120ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Cool-down planner: wall view</h1>
+    <span class="proto">Prototype, not yet checked by a second person</span>
+    <p>Set the six levers and a year. The center screen shows the modeled temperature. Every other screen shows what that much warming looks like, drawn from published studies, and the tipping ruler shows which thresholds the plan reaches. <a href="index.html">Back to the planner</a>.</p>
+  </div>
+  <section class="panel">
+    <div class="controls" id="controls"></div>
+  </section>
+  <div class="grid" id="screens"></div>
+  <p class="foot" id="foot"></p>
+</div>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="wall.js"></script>
+</body>
+</html>
