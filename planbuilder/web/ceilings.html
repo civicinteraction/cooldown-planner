@@ -130,6 +130,25 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
 .chart .bar-assumed { fill: url(#hatch-assumed); }
 .small { font-size: .8rem; color: var(--muted); }
 [hidden] { display: none !important; }
+
+.cols { display: grid; grid-template-columns: minmax(180px,.7fr) minmax(280px,1.3fr) minmax(300px,1.6fr); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+@media (max-width: 940px) { .cols { grid-template-columns: minmax(0,1fr); } }
+.cols > div { padding: 12px; display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--line); min-width: 0; }
+.cols > div:last-child { border-right: 0; }
+.cols h3 { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.srow { display: flex; flex-direction: column; gap: 3px; text-align: left; font-weight: 400; width: 100%; padding: 8px; border-radius: 6px; background: var(--card); }
+.srow[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.srow .top { display: flex; justify-content: space-between; gap: 8px; font-size: .88rem; align-items: baseline; }
+.srow .tag { font-size: .72rem; font-weight: 600; color: var(--s2); }
+.srow .tag.next { color: var(--muted); }
+.srow svg { width: 100%; height: 14px; display: block; }
+.lockbtn { padding: 3px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; font-weight: 500; font-size: .8rem; }
+.lockbtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; transition: color .3s; }
+.lockbtn.open { color: var(--s3); border-color: var(--s3); }
+.pm { width: 30px; height: 30px; padding: 0; font-size: 1.2rem; line-height: 1; border-radius: 50%; flex: none; }
+.acard { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: .88rem; }
+.acard.on { border-color: var(--s3); background: var(--accent-soft); }
+.acard .hd { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
 .tl-row { cursor: default; }
 </style>
 </head>
@@ -150,6 +169,12 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
       <label class="field"><span>Show the stages for the year</span><select id="year"></select></label>
     </div>
     <div class="legend"><span><span class="pill counted">counted</span> someone counted it</span><span><span class="pill modeled">modeled</span> computed by a model or by this project from counted figures</span><span><span class="pill assumed">assumed</span> a placeholder; no figure found</span></div>
+  </div>
+
+  <div class="card" id="colcard">
+    <h2 id="colh">Open the ceiling</h2>
+    <p class="sub">Read left to right: the year you asked about, the stages that set its ceiling, and what can ease the selected stage. Add an easing action with the plus sign. The lock on a year's handle opens in the year the action lands.</p>
+    <div class="cols" id="cols"></div>
   </div>
 
   <div class="main">
@@ -197,11 +222,6 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
         <p class="sub" id="ceilnote"></p>
         <div class="legend" id="ceillegend"></div>
         <div class="chart" id="ceilchart"></div>
-      </div>
-      <div class="card">
-        <h2 id="stagesh">The stages in one year</h2>
-        <p class="sub">Each bar is what that stage allows. The shortest bar sets the ceiling. Hatched bars rest on a placeholder.</p>
-        <div class="chart" id="stagechart"></div>
       </div>
       <div class="card">
         <h2 id="tlh">Start-by timeline</h2>
