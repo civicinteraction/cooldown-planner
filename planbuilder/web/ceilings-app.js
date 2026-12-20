@@ -232,6 +232,9 @@
         }
         kv.appendChild(dd);
       });
+      var dur = h("ul", { class: "small", style: "margin:0" });
+      c.durability.forEach(function (d) { var li = h("li", {}); li.appendChild(document.createTextNode(d.text + " ")); d.ids.forEach(function (id) { var fg = D.figures[id]; li.appendChild(pill(fg.basis)); li.appendChild(document.createTextNode(" ")); li.appendChild(h("a", { href: fg.url, text: fg.who.split(",")[0], target: "_blank", rel: "noopener", title: fg.who + ", " + fg.published + ". " + fg.doesnt_settle })); li.appendChild(document.createTextNode(" ")); }); dur.appendChild(li); });
+      kv.appendChild(h("dt", { text: "How long it stays needed" })); kv.appendChild(h("dd", {}, [dur]));
       body.appendChild(h("div", { class: "acard" }, [h("div", {}, [h("strong", { text: c.role }), h("span", { class: "pill", style: "margin-left:8px", text: c.kind })]), h("div", { class: "small", text: c.work + " (this project's description, not a sourced figure)" }), kv]));
     });
     wrap.appendChild(body);

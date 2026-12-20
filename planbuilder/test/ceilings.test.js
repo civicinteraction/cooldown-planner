@@ -118,3 +118,13 @@ test("every figure id the data names resolves, and every number carries a basis"
 test("every stage has a careers card, and a field with no figure is null, never a made-up value", () => {
   D.stages.forEach(s => { assert.ok(s.careers.length >= 1); s.careers.forEach(c => ["jobs","growth","openings","pay","time","paid_training","gap"].forEach(f => assert.ok(c[f] === null || (c[f].text && c[f].ids.length >= 1)))); });
 });
+
+test("every career card has a durability line that says nothing is projected past 2035, and every figure it uses resolves", () => {
+  D.stages.forEach(s => s.careers.forEach(c => {
+    assert.ok(c.durability.length >= 3);
+    assert.match(c.durability[0].text, /past 2035/);
+    c.durability.forEach(d => d.ids.forEach(i => assert.ok(D.figures[i], "missing " + i)));
+  }));
+  const solar = D.stages.find(s => s.id === "workers").careers.find(c => c.role === "Solar installers");
+  assert.ok(solar.durability.some(d => /60%, 50% or 43%/.test(d.text)));
+});

@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 F1 = json.loads((ROOT / "sources" / "figures.json").read_text())["figures"]
 F2 = json.loads((ROOT / "sources" / "stage_figures.json").read_text())["figures"]
+F2.update(json.loads((ROOT / "sources" / "durability_figures.json").read_text())["figures"])
 P1 = json.loads((ROOT / "data" / "data.json").read_text())
 
 FIRST_YEAR, LAST_YEAR = 2027, 2040
@@ -247,6 +248,45 @@ careers = {
 }
 for _s in stages:
     _s["careers"] = careers[_s["id"]]
+
+# ---------- how long the work stays needed. Arithmetic from the saved figures; exposure is not job loss.
+def D_(text, *ids):
+    for i in ids:
+        used.add(i)
+    return {"text": text, "ids": list(ids)}
+
+
+def bls_line(key, label):
+    d = F2[key]["data"]
+    t = f"{label}: {d['growth_pct']}% projected growth in jobs, 2025 to 2035 (to about {fmtn(d['jobs_2025'] + d['net_change'])})"
+    if d.get("openings_per_year"):
+        share = d["net_change"] / (d["openings_per_year"] * 10) * 100
+        t += f"; about {share:.0f}% of the ten years of openings are growth, the rest replace people who leave"
+    return D_(t + ". Ends at 2035.", key)
+
+
+NO_PROJ = D_("No projection exists past 2035 for these roles. How long any of them stays needed after that is not known.")
+ai_trades = F2["microsoft_ai_scores"]["data"]
+boom_ratio = F2["rutovitz_boom"]["data"]["construction"] / F2["rutovitz_boom"]["data"]["om"]
+life = F2["plant_life_assumed"]["data"]["years"]
+BUILD_YEARS = 15  # an arithmetic setting: a buildout of this length at a steady pace, then it stops
+boom = D_(f"Solar plants: {F2['rutovitz_boom']['data']['construction']} construction job-years per MW once against {F2['rutovitz_boom']['data']['om']} ongoing maintenance jobs per MW, about {boom_ratio:.0f} to 1 (Australian factors). If a buildout ran {BUILD_YEARS} years at a steady pace and then stopped, and plants were rebuilt after {life[0]}, {life[1]} or {life[2]} years (assumed), yearly installing work would fall to {BUILD_YEARS / life[0] * 100:.0f}%, {BUILD_YEARS / life[1] * 100:.0f}% or {BUILD_YEARS / life[2] * 100:.0f}% of the peak pace. Arithmetic, not a forecast.", "rutovitz_boom", "plant_life_assumed")
+ai = lambda txt: D_(txt + " Exposure to AI is not job loss.", "microsoft_ai_scores")
+ilo = D_("Most jobs exposed to generative AI are likely to be transformed rather than made redundant (International Labour Organization, modeled).", "ilo_ai")
+iea = D_("The International Energy Agency says construction, operations and maintenance work is poorly suited to AI.", "iea_ai")
+
+durability = {
+    "Line workers": [bls_line("bls2035_line_workers", "Line workers"), ai(f"AI applicability score for the nearest group, construction trades workers: {ai_trades['construction_trades_workers']} (engineers: {ai_trades['engineers_broad']})."), iea],
+    "Power engineers and grid planners": [bls_line("bls2035_electrical_engineers", "Electrical and electronics engineers (stand-in for power engineers)"), ai(f"AI applicability score for engineers, broad group: {ai_trades['engineers_broad']}, about {ai_trades['engineers_broad'] / ai_trades['construction_trades_workers']:.1f} times the construction trades ({ai_trades['construction_trades_workers']})."), ilo],
+    "Permit staff, planners and land-use lawyers": [bls_line("bls2035_construction_and_building_inspectors", "Building inspectors (stand-in for permit staff)"), bls_line("bls2035_urban_and_regional_planners", "Urban and regional planners"), bls_line("bls2035_lawyers", "All lawyers (stand-in for land-use lawyers)"), ai(f"AI applicability scores for the nearest groups: lawyers and judges {ai_trades['lawyers_judges_related']}, legal support {ai_trades['legal_support_workers']}, architects and surveyors {ai_trades['architects_surveyors_cartographers']}. Planners and inspectors are not listed separately."), ilo],
+    "Transformer factory workers and technicians": [bls_line("bls2035_electrical_assemblers", "Electrical assemblers (stand-in for transformer factory workers)"), D_("The Bureau of Labor Statistics page says automation and robotics are expected to reduce job growth in most manufacturing, and that new US plants will likely use more automation.", "bls2035_electrical_assemblers"), ai(f"AI applicability score for assemblers and fabricators: {ai_trades['assemblers_fabricators']}.")],
+    "Electricians": [bls_line("bls2035_electricians", "Electricians"), D_("Part of electricians' work is building solar plants, which falls off after a buildout (see the solar installers card); the rest, wiring and repair, is not tied to one buildout. No split was found.", "rutovitz_boom"), ai(f"AI applicability score for the nearest group, construction trades workers: {ai_trades['construction_trades_workers']} (electrical equipment mechanics: {ai_trades['electrical_electronic_equipment_mechanics']})."), iea],
+    "Solar installers": [bls_line("bls2035_solar_installers", "Solar installers"), boom, ai(f"AI applicability score for the nearest group, construction trades workers: {ai_trades['construction_trades_workers']}."), D_("One company's robot installed 100 MW at one California site, placing more than a module a minute against 24 an hour for a person. That covers placing modules only, not wiring or site work, and the report does not say jobs were replaced.", "robot_solar")],
+    "Module factory workers and engineers": [bls_line("bls2035_electrical_assemblers", "Electrical assemblers (stand-in for module factory workers)"), D_("The Bureau of Labor Statistics page says automation and robotics are expected to reduce job growth in most manufacturing.", "bls2035_electrical_assemblers"), ai(f"AI applicability score for assemblers and fabricators: {ai_trades['assemblers_fabricators']}.")],
+}
+for _s in stages:
+    for _c in _s["careers"]:
+        _c["durability"] = [NO_PROJ] + durability[_c["role"]]
 
 pools = [
     {"id": "transformers", "name": "Transformers", "stage": "equipment", "how": "Shared by every build lever, by data centers and by ordinary grid replacement. Other uses are not modeled yet, so you set their share."},

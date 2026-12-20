@@ -1,0 +1,238 @@
+{
+ "_about": "Figures for the 'how long will this work be needed' line on each careers card, copied from the skills-durability scout in the project files (read by an automated reader on 2026-12-20; none person-checked). 'data' holds the numbers the build script computes from.",
+ "figures": {
+  "bls2035_electricians": {
+   "value": "821,000 jobs in 2025; 9% projected growth to 2035",
+   "unit": "electricians",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.electricians",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035.",
+   "data": {
+    "jobs_2025": 821000,
+    "growth_pct": 9,
+    "net_change": 75900,
+    "openings_per_year": 72700
+   },
+   "stand_in": false
+  },
+  "bls2035_line_workers": {
+   "value": "131,900 jobs in 2025; 10% projected growth to 2035",
+   "unit": "line workers",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/line-installers-and-repairers.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.line_workers",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035.",
+   "data": {
+    "jobs_2025": 131900,
+    "growth_pct": 10,
+    "net_change": 13600,
+    "openings_per_year": 10900
+   },
+   "stand_in": false
+  },
+  "bls2035_solar_installers": {
+   "value": "31,100 jobs in 2025; 37% projected growth to 2035",
+   "unit": "solar installers",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.solar_installers",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035.",
+   "data": {
+    "jobs_2025": 31100,
+    "growth_pct": 37,
+    "net_change": 11300,
+    "openings_per_year": 4200
+   },
+   "stand_in": false
+  },
+  "bls2035_electrical_engineers": {
+   "value": "297,900 jobs in 2025; 8% projected growth to 2035",
+   "unit": "electrical and electronics engineers (stand-in for power engineers)",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-10-29",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.electrical_engineers_(power_engineers_proxy)",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035. Combined electrical and electronics engineers; BLS has no separate power engineer page. 10% of electrical engineers work in power generation, transmission and distribution (median $122,430).",
+   "data": {
+    "jobs_2025": 297900,
+    "growth_pct": 8,
+    "net_change": 23400,
+    "openings_per_year": 16300
+   },
+   "stand_in": true
+  },
+  "bls2035_electrical_assemblers": {
+   "value": "246,300 jobs in 2025; 5% projected growth to 2035",
+   "unit": "electrical and electronic assemblers (stand-in for transformer and module factory workers)",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/production/assemblers-and-fabricators.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.electrical_assemblers_(transformer_and_module_factory_proxy)",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035. Electrical, electronic and electromechanical assemblers. BLS has no transformer or solar-module category. Page says automation and robotics are expected to reduce job growth in most manufacturing and that new US plants will likely use more automation.",
+   "data": {
+    "jobs_2025": 246300,
+    "growth_pct": 5,
+    "net_change": 12400
+   },
+   "stand_in": true
+  },
+  "bls2035_construction_and_building_inspectors": {
+   "value": "153,900 jobs in 2025; 0% projected growth to 2035",
+   "unit": "construction and building inspectors (stand-in for permit staff)",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-10-29",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/construction-and-building-inspectors.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.construction_and_building_inspectors_(permit_staff_proxy)",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035. Page says remote inspections are expected to reduce need for inspectors in state and local government.",
+   "data": {
+    "jobs_2025": 153900,
+    "growth_pct": 0,
+    "net_change": 0,
+    "openings_per_year": 14800
+   },
+   "stand_in": true
+  },
+  "bls2035_urban_and_regional_planners": {
+   "value": "45,800 jobs in 2025; 4% projected growth to 2035",
+   "unit": "urban and regional planners",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-10-29",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/urban-and-regional-planners.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.urban_and_regional_planners",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035.",
+   "data": {
+    "jobs_2025": 45800,
+    "growth_pct": 4,
+    "net_change": 1800,
+    "openings_per_year": 3200
+   },
+   "stand_in": false
+  },
+  "bls2035_lawyers": {
+   "value": "863,700 jobs in 2025; 5% projected growth to 2035",
+   "unit": "all lawyers (stand-in for land-use lawyers)",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook (counted jobs, projected growth)",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/legal/lawyers.htm",
+   "from": "skills-durability-scout/sources.json: bls.roles.lawyers_(land_use_lawyers_proxy)",
+   "doesnt_settle": "A national total for a whole occupation, not clean energy work alone. Projections assume current laws and trends and stop at 2035. All lawyers; BLS has no land-use category. Page: 'Some routine legal work may be automated' but not expected to reduce overall demand.",
+   "data": {
+    "jobs_2025": 863700,
+    "growth_pct": 5,
+    "net_change": 40600,
+    "openings_per_year": 28700
+   },
+   "stand_in": true
+  },
+  "rutovitz_boom": {
+   "value": "2.3 construction job-years per MW built, once; 0.11 operations and maintenance jobs per MW each year",
+   "unit": "utility solar, Australian factors, 2020 technology",
+   "basis": "modeled",
+   "who": "Rutovitz and others, University of Technology Sydney, for the Clean Energy Council",
+   "published": "2020-06",
+   "url": "https://opus.lib.uts.edu.au/bitstream/10453/143772/2/RE-Employment-methodology-FINAL.pdf",
+   "from": "skills-durability-scout/sources.json: rutovitz",
+   "doesnt_settle": "Australian factors, 2020 technology; the same factors are used for other countries elsewhere in this project as a placeholder; no US figures.",
+   "data": {
+    "construction": 2.3,
+    "om": 0.11
+   }
+  },
+  "plant_life_assumed": {
+   "value": [
+    25,
+    30,
+    35
+   ],
+   "unit": "years before a solar plant is rebuilt",
+   "basis": "assumed",
+   "who": "Arithmetic setting chosen by the scout, not a source",
+   "published": "2026-12-20",
+   "url": "https://claude.ai/artifact/Fcgqm7K3UEBnD5PutVEVuk",
+   "from": "skills-durability-scout/sources.json: replacement_lifetime_assumption",
+   "doesnt_settle": "Used only to show the shape of replacement work after a buildout stops.",
+   "data": {
+    "years": [
+     25,
+     30,
+     35
+    ]
+   }
+  },
+  "microsoft_ai_scores": {
+   "value": "construction trades 0.07; electrical equipment mechanics 0.17; assemblers 0.11; lawyers 0.17; engineers 0.22; legal support 0.06; architects and surveyors 0.17",
+   "unit": "AI applicability score, 0 to 1, by occupation group",
+   "basis": "modeled",
+   "who": "Tomlinson and others, Microsoft Research, Working with AI",
+   "published": "arXiv 2507.07935 (v6)",
+   "url": "https://arxiv.org/html/2507.07935v6",
+   "from": "skills-durability-scout/sources.json: microsoft",
+   "doesnt_settle": "Measures where Copilot use covers tasks; authors say it does not measure productivity or job impact; one AI product, US-centered O*NET; relative not absolute. Electricians, planners, inspectors and power engineers not listed separately; the group scores above are the nearest.",
+   "data": {
+    "construction_trades_workers": 0.07,
+    "helpers_construction_trades": 0.06,
+    "other_construction_and_related": 0.06,
+    "electrical_electronic_equipment_mechanics": 0.17,
+    "assemblers_fabricators": 0.11,
+    "legal_support_workers": 0.06,
+    "lawyers_judges_related": 0.17,
+    "architects_surveyors_cartographers": 0.17,
+    "engineers_broad": 0.22,
+    "occupational_health_safety_specialists": 0.14,
+    "highest_media_communication": 0.38
+   }
+  },
+  "ilo_ai": {
+   "value": "about one in four workers have some exposure; most affected jobs likely transformed rather than made redundant",
+   "unit": "generative AI exposure, world",
+   "basis": "modeled",
+   "who": "International Labour Organization, Generative AI and Jobs, 2025 update",
+   "published": "2025-05-20",
+   "url": "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update",
+   "from": "skills-durability-scout/sources.json: ilo",
+   "doesnt_settle": "Exposure is not job loss; page read did not name occupations."
+  },
+  "anthropic_ai": {
+   "value": "each 10-point rise in task coverage goes with a 0.6-point lower BLS growth projection; no systematic rise in unemployment since 2022 in exposed jobs",
+   "unit": "US, all occupations",
+   "basis": "modeled",
+   "who": "Massenkoff and McCrory, Anthropic Economics team",
+   "published": "2026-03-05",
+   "url": "https://www.anthropic.com/research/labor-market-impacts",
+   "from": "skills-durability-scout/sources.json: anthropic",
+   "doesnt_settle": "Early, US-only, capability measure frozen at early 2023; no per-occupation figures for these roles read. Authors of the model that may read this are the same company as this assistant; treat as one study among several."
+  },
+  "iea_ai": {
+   "value": "construction, operations and maintenance work is poorly suited to AI",
+   "unit": "stated by the agency, world, all energy",
+   "basis": "estimated",
+   "who": "International Energy Agency, World Energy Employment 2025",
+   "published": "2025-12",
+   "url": "https://www.iea.org/reports/world-energy-employment-2025/executive-summary",
+   "from": "skills-durability-scout/sources.json: iea",
+   "doesnt_settle": "Global, all energy; the page read gave no solar construction vs maintenance split."
+  },
+  "robot_solar": {
+   "value": "one company's robot installed 100 MW at one California site; more than one module a minute against 24 an hour for a person",
+   "unit": "module placing only",
+   "basis": "counted",
+   "who": "Electrek, reporting on AES robots",
+   "published": "2026-03-29",
+   "url": "https://electrek.co/2026/03/29/this-friendly-robot-just-installed-100-mw-of-solar-power/",
+   "from": "skills-durability-scout/sources.json: robot_solar",
+   "doesnt_settle": "Trade press report of one company; the page does not say jobs were replaced; humans still work alongside. A second page (pv-tech, AES Atlas) read inconsistently on name and date and is not used."
+  }
+ }
+}
