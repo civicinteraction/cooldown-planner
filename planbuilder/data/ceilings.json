@@ -70,7 +70,68 @@
     ]
    ],
    "pool": null,
-   "base_gw": 28.6
+   "base_gw": 28.6,
+   "careers": [
+    {
+     "role": "Line workers",
+     "kind": "trade",
+     "work": "Build, connect and repair the power lines that carry new plants' output.",
+     "jobs": {
+      "text": "131,900 employed in 2025",
+      "ids": [
+       "line_jobs_2025"
+      ]
+     },
+     "growth": {
+      "text": "10% projected growth, 2025 to 2035",
+      "ids": [
+       "line_growth_pct"
+      ]
+     },
+     "openings": {
+      "text": "10,900 openings a year",
+      "ids": [
+       "line_openings"
+      ]
+     },
+     "pay": {
+      "text": "95,320 USD median pay",
+      "ids": [
+       "line_pay_usd"
+      ]
+     },
+     "time": {
+      "text": "3 to 4 years to journey level",
+      "ids": [
+       "line_years_to_journey"
+      ]
+     },
+     "paid_training": null,
+     "gap": {
+      "text": "59% of utility employers report difficulty hiring line workers (survey)",
+      "ids": [
+       "utility_hiring_difficulty_pct"
+      ]
+     }
+    },
+    {
+     "role": "Power engineers and grid planners",
+     "kind": "profession",
+     "work": "Study how much new generation a grid can take, design the upgrades, and run the connection studies.",
+     "jobs": null,
+     "growth": null,
+     "openings": null,
+     "pay": null,
+     "time": null,
+     "paid_training": null,
+     "gap": {
+      "text": "450,000 to 1,500,000 power engineers needed by 2030 (one study's range; scope not read)",
+      "ids": [
+       "power_engineers_needed"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "consent",
@@ -120,7 +181,21 @@
     ]
    ],
    "pool": null,
-   "base_gw": 35.75
+   "base_gw": 35.75,
+   "careers": [
+    {
+     "role": "Permit staff, planners and land-use lawyers",
+     "kind": "profession",
+     "work": "Review applications, run public hearings and write or contest siting decisions for state and local governments and developers.",
+     "jobs": null,
+     "growth": null,
+     "openings": null,
+     "pay": null,
+     "time": null,
+     "paid_training": null,
+     "gap": null
+    }
+   ]
   },
   {
    "id": "equipment",
@@ -170,7 +245,27 @@
     ]
    ],
    "pool": "transformers",
-   "base_gw": 37.18
+   "base_gw": 37.18,
+   "careers": [
+    {
+     "role": "Transformer factory workers and technicians",
+     "kind": "trade",
+     "work": "Wind coils, assemble, test and ship the large transformers every new plant needs.",
+     "jobs": null,
+     "growth": null,
+     "openings": null,
+     "pay": null,
+     "time": null,
+     "paid_training": null,
+     "gap": {
+      "text": "30% US power-transformer supply deficit in 2025 (estimate); two new US plants announced at 457 and 421 million USD",
+      "ids": [
+       "power_transformer_deficit_pct",
+       "transformer_plants_musd"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "workers",
@@ -221,7 +316,88 @@
     ]
    ],
    "pool": "electricians",
-   "base_gw": 42.9
+   "base_gw": 42.9,
+   "careers": [
+    {
+     "role": "Electricians",
+     "kind": "trade",
+     "work": "Wire and connect solar plants, substations and buildings.",
+     "jobs": {
+      "text": "821,000 employed in 2025",
+      "ids": [
+       "electricians_jobs_2025"
+      ]
+     },
+     "growth": {
+      "text": "9% projected growth, 2025 to 2035",
+      "ids": [
+       "electricians_growth_pct"
+      ]
+     },
+     "openings": {
+      "text": "72,700 openings a year",
+      "ids": [
+       "electricians_openings"
+      ]
+     },
+     "pay": {
+      "text": "63,190 USD median pay",
+      "ids": [
+       "electricians_pay_usd"
+      ]
+     },
+     "time": {
+      "text": "4 to 5 years of apprenticeship",
+      "ids": [
+       "apprenticeship_years"
+      ]
+     },
+     "paid_training": {
+      "text": "29,081 energy apprentices in fiscal 2025 (all energy trades); pay during apprenticeship not read",
+      "ids": [
+       "energy_apprentices_fy2025"
+      ]
+     },
+     "gap": null
+    },
+    {
+     "role": "Solar installers",
+     "kind": "trade",
+     "work": "Mount panels, run the wiring and commission the system.",
+     "jobs": {
+      "text": "31,100 employed in 2025",
+      "ids": [
+       "solar_installer_jobs_2025"
+      ]
+     },
+     "growth": {
+      "text": "37% projected growth, 2025 to 2035",
+      "ids": [
+       "solar_installer_growth_pct"
+      ]
+     },
+     "openings": {
+      "text": "4,200 openings a year",
+      "ids": [
+       "solar_installer_openings"
+      ]
+     },
+     "pay": {
+      "text": "53,140 USD median pay",
+      "ids": [
+       "solar_installer_pay_usd"
+      ]
+     },
+     "time": {
+      "text": "1 month to 1 year of on-the-job training",
+      "ids": [
+       "solar_installer_training"
+      ]
+     },
+     "paid_training": null,
+     "gap": null
+    }
+   ]
   },
   {
    "id": "factories",
@@ -254,7 +430,21 @@
     ]
    ],
    "pool": null,
-   "base_gw": 59.14
+   "base_gw": 59.14,
+   "careers": [
+    {
+     "role": "Module factory workers and engineers",
+     "kind": "trade",
+     "work": "Make cells and modules and keep the lines running.",
+     "jobs": null,
+     "growth": null,
+     "openings": null,
+     "pay": null,
+     "time": null,
+     "paid_training": null,
+     "gap": null
+    }
+   ]
   }
  ],
  "actions": [
@@ -560,6 +750,26 @@
    "from": "workforce-equipment-scout/sources.json: bls_electricians",
    "doesnt_settle": "Includes replacing people who leave."
   },
+  "electricians_pay_usd": {
+   "value": 63190,
+   "unit": "USD median pay, electricians",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_electricians",
+   "doesnt_settle": "The year of the wage data was not saved by the scout."
+  },
+  "energy_apprentices_fy2025": {
+   "value": 29081,
+   "unit": "energy-sector registered apprentices, fiscal 2025 (18,829 in fiscal 2021)",
+   "basis": "counted",
+   "who": "US Department of Labor, energy apprenticeship fact sheet",
+   "published": "2026-02",
+   "url": "https://www.apprenticeship.gov/sites/default/files/DOL_IndFactsheet_Energy_20260319.pdf",
+   "from": "workforce-equipment-scout/sources.json: dol_apprentices",
+   "doesnt_settle": "All energy trades, not only electricians."
+  },
   "etc_solar_years": {
    "value": [
     4,
@@ -613,6 +823,16 @@
    "quote": "Utility solar: construction 2.3",
    "doesnt_settle": "Derived from Australian industry surveys. Used here for the United States and India as a stand-in; labor per megawatt is likely higher in India."
   },
+  "line_growth_pct": {
+   "value": 10,
+   "unit": "% projected job growth, 2025 to 2035",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, projection",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/line-installers-and-repairers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_line",
+   "doesnt_settle": "A projection for the whole occupation."
+  },
   "line_hiring_difficulty_pct": {
    "value": 59,
    "unit": "% of utility employers reporting difficulty hiring, 2024",
@@ -622,6 +842,49 @@
    "url": "https://energynow.com/2026/05/data-center-rush-worsens-shortages-of-power-grid-workers/",
    "from": "transmission-scout/sources.json: us_line_worker_hiring_difficulty_pct",
    "doesnt_settle": "A survey of employers, not a count of missing workers."
+  },
+  "line_jobs_2025": {
+   "value": 131900,
+   "unit": "US electrical power-line installers and repairers employed, 2025",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/line-installers-and-repairers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_line",
+   "doesnt_settle": "Counts the whole occupation, not only work for solar."
+  },
+  "line_openings": {
+   "value": 10900,
+   "unit": "openings per year, 2025-2035 average",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, projection",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/line-installers-and-repairers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_line",
+   "doesnt_settle": "Includes replacing people who leave."
+  },
+  "line_pay_usd": {
+   "value": 95320,
+   "unit": "USD median pay, power-line installers",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/line-installers-and-repairers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_line",
+   "doesnt_settle": "The year of the wage data was not saved by the scout."
+  },
+  "line_years_to_journey": {
+   "value": [
+    3,
+    4
+   ],
+   "unit": "years to journey level, power-line installers (low, high)",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/line-installers-and-repairers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_line",
+   "doesnt_settle": "The length of the program, not a promise of a job."
   },
   "module_capacity_gw": {
    "value": 1460,
@@ -642,6 +905,29 @@
    "url": "https://www.pv-tech.org/itrpv-2026-solar-industry-maintains-historic-learning-curve-despite-market-turbulence/",
    "from": "solar-scout/sources.json: itrpv_shipments_2025_gw",
    "doesnt_settle": "World, not US."
+  },
+  "power_engineers_needed": {
+   "value": [
+    450000,
+    1500000
+   ],
+   "unit": "power engineers needed by 2030, low and high (as reported)",
+   "basis": "modeled",
+   "who": "Kearney and IEEE, via IEEE Spectrum",
+   "published": "2025-10-06",
+   "url": "https://spectrum.ieee.org/power-engineering-workforce-gap",
+   "from": "workforce-equipment-scout/sources.json: kearney_ieee",
+   "doesnt_settle": "The geographic scope and the base it is measured from were not read; treat it as a range from one study."
+  },
+  "power_transformer_deficit_pct": {
+   "value": 30,
+   "unit": "% US power-transformer supply deficit, 2025",
+   "basis": "estimated",
+   "who": "Wood Mackenzie",
+   "published": "2025-08-13",
+   "url": "https://www.woodmac.com/news/opinion/transformer-troubles-manufacturing-and-policy-constraints-hit-us-transformer-supply/",
+   "from": "workforce-equipment-scout/sources.json: woodmac_2025",
+   "doesnt_settle": "An estimate by a consultancy; about 80% of US power transformers are imported (same source)."
   },
   "queue_completion_share": {
    "value": 13,
@@ -694,6 +980,56 @@
    "from": "permits-consent-scout/sources.json: sabin_cancel_share, sabin_contested",
    "doesnt_settle": "Only projects that were contested; most projects are not."
   },
+  "solar_installer_growth_pct": {
+   "value": 37,
+   "unit": "% projected job growth, 2025 to 2035",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, projection",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_solar",
+   "doesnt_settle": "A projection from a small base."
+  },
+  "solar_installer_jobs_2025": {
+   "value": 31100,
+   "unit": "US solar photovoltaic installers employed, 2025",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_solar",
+   "doesnt_settle": "Installers only; other solar work is not in this count."
+  },
+  "solar_installer_openings": {
+   "value": 4200,
+   "unit": "openings per year, 2025-2035 average",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, projection",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_solar",
+   "doesnt_settle": "Includes replacing people who leave."
+  },
+  "solar_installer_pay_usd": {
+   "value": 53140,
+   "unit": "USD median pay, solar installers",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_solar",
+   "doesnt_settle": "The year of the wage data was not saved by the scout."
+  },
+  "solar_installer_training": {
+   "value": "1 month to 1 year",
+   "unit": "on-the-job training, solar installers",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-08-27",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/solar-photovoltaic-installers.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_solar",
+   "doesnt_settle": "Typical training; says nothing about pay during training."
+  },
   "transformer_demand_gva": {
    "value": 914,
    "unit": "GVA demand, Europe and North America, 2025",
@@ -703,6 +1039,19 @@
    "url": "https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply",
    "from": "transmission-scout/sources.json: transformer_gap_gva",
    "doesnt_settle": "Two regions combined, all uses of transformers; solar's share is not given."
+  },
+  "transformer_plants_musd": {
+   "value": [
+    457,
+    421
+   ],
+   "unit": "million USD: Hitachi South Boston (online 2028) and Siemens North Carolina, announced new US plants",
+   "basis": "announced",
+   "who": "Reuters, republished by Kitco",
+   "published": "2026-05-11",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-05-11/us-power-transformer-buyers-scramble-imports-factory-slots",
+   "from": "workforce-equipment-scout/sources.json: reuters_transformers_2026",
+   "doesnt_settle": "Company announcements; jobs and pay at these plants were not read."
   },
   "transformer_supply_gva": {
    "value": 566,
@@ -916,6 +1265,16 @@
    "url": "https://eta-publications.lbl.gov/sites/default/files/land-based_wind_market_report_2024_edition_executive_summary.pdf",
    "quote": "The average capacity factor in 2023 was 33.5% on a fleet-wide basis and 38.2% among wind plants built in 2022",
    "doesnt_settle": "2023 was one weather year; the best sites are used first."
+  },
+  "utility_hiring_difficulty_pct": {
+   "value": 59,
+   "unit": "% of utility employers reporting difficulty hiring line workers, 2024",
+   "basis": "surveyed",
+   "who": "US Energy and Employment Report 2025, via Reuters",
+   "published": "2026-05",
+   "url": "https://energynow.com/2026/05/data-center-rush-worsens-shortages-of-power-grid-workers/",
+   "from": "workforce-equipment-scout/sources.json: reuters_grid_workers",
+   "doesnt_settle": "A survey of employers, not a count of unfilled jobs."
   }
  }
 }

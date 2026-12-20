@@ -189,6 +189,65 @@ actions = [
     },
 ]
 
+
+# ---------- careers: the work behind each stage. Plain descriptions are this project's words, not figures.
+# A field is {"text", "ids"} or None; the page shows None as "no figure yet".
+def C(text, *ids):
+    return {"text": text, "ids": list(ids)}
+
+
+def fmtn(x):
+    return f"{x:,.0f}"
+
+
+careers = {
+    "connection": [
+        {"role": "Line workers", "kind": "trade", "work": "Build, connect and repair the power lines that carry new plants' output.",
+         "jobs": C(f"{fmtn(fig('line_jobs_2025'))} employed in 2025", "line_jobs_2025"),
+         "growth": C(f"{fig('line_growth_pct')}% projected growth, 2025 to 2035", "line_growth_pct"),
+         "openings": C(f"{fmtn(fig('line_openings'))} openings a year", "line_openings"),
+         "pay": C(f"{fmtn(fig('line_pay_usd'))} USD median pay", "line_pay_usd"),
+         "time": C(f"{fig('line_years_to_journey')[0]} to {fig('line_years_to_journey')[1]} years to journey level", "line_years_to_journey"),
+         "paid_training": None,
+         "gap": C(f"{fig('utility_hiring_difficulty_pct')}% of utility employers report difficulty hiring line workers (survey)", "utility_hiring_difficulty_pct")},
+        {"role": "Power engineers and grid planners", "kind": "profession", "work": "Study how much new generation a grid can take, design the upgrades, and run the connection studies.",
+         "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None,
+         "gap": C(f"{fmtn(fig('power_engineers_needed')[0])} to {fmtn(fig('power_engineers_needed')[1])} power engineers needed by 2030 (one study's range; scope not read)", "power_engineers_needed")},
+    ],
+    "consent": [
+        {"role": "Permit staff, planners and land-use lawyers", "kind": "profession", "work": "Review applications, run public hearings and write or contest siting decisions for state and local governments and developers.",
+         "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None, "gap": None},
+    ],
+    "equipment": [
+        {"role": "Transformer factory workers and technicians", "kind": "trade", "work": "Wind coils, assemble, test and ship the large transformers every new plant needs.",
+         "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None,
+         "gap": C(f"{fig('power_transformer_deficit_pct')}% US power-transformer supply deficit in 2025 (estimate); two new US plants announced at {fig('transformer_plants_musd')[0]} and {fig('transformer_plants_musd')[1]} million USD", "power_transformer_deficit_pct", "transformer_plants_musd")},
+    ],
+    "workers": [
+        {"role": "Electricians", "kind": "trade", "work": "Wire and connect solar plants, substations and buildings.",
+         "jobs": C(f"{fmtn(fig('electricians_jobs_2025'))} employed in 2025", "electricians_jobs_2025"),
+         "growth": C(f"{fig('electricians_growth_pct')}% projected growth, 2025 to 2035", "electricians_growth_pct"),
+         "openings": C(f"{fmtn(fig('electricians_openings'))} openings a year", "electricians_openings"),
+         "pay": C(f"{fmtn(fig('electricians_pay_usd'))} USD median pay", "electricians_pay_usd"),
+         "time": C(f"{fig('apprenticeship_years')[0]} to {fig('apprenticeship_years')[1]} years of apprenticeship", "apprenticeship_years"),
+         "paid_training": C(f"{fmtn(fig('energy_apprentices_fy2025'))} energy apprentices in fiscal 2025 (all energy trades); pay during apprenticeship not read", "energy_apprentices_fy2025"),
+         "gap": None},
+        {"role": "Solar installers", "kind": "trade", "work": "Mount panels, run the wiring and commission the system.",
+         "jobs": C(f"{fmtn(fig('solar_installer_jobs_2025'))} employed in 2025", "solar_installer_jobs_2025"),
+         "growth": C(f"{fig('solar_installer_growth_pct')}% projected growth, 2025 to 2035", "solar_installer_growth_pct"),
+         "openings": C(f"{fmtn(fig('solar_installer_openings'))} openings a year", "solar_installer_openings"),
+         "pay": C(f"{fmtn(fig('solar_installer_pay_usd'))} USD median pay", "solar_installer_pay_usd"),
+         "time": C(f"{fig('solar_installer_training')} of on-the-job training", "solar_installer_training"),
+         "paid_training": None, "gap": None},
+    ],
+    "factories": [
+        {"role": "Module factory workers and engineers", "kind": "trade", "work": "Make cells and modules and keep the lines running.",
+         "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None, "gap": None},
+    ],
+}
+for _s in stages:
+    _s["careers"] = careers[_s["id"]]
+
 pools = [
     {"id": "transformers", "name": "Transformers", "stage": "equipment", "how": "Shared by every build lever, by data centers and by ordinary grid replacement. Other uses are not modeled yet, so you set their share."},
     {"id": "electricians", "name": "Electricians and installers", "stage": "workers", "how": "Shared by solar, wind, heat pumps and grid work. Other uses are not modeled yet, so you set their share."},

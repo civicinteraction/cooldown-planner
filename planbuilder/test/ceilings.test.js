@@ -109,7 +109,12 @@ test("every figure id the data names resolves, and every number carries a basis"
   const ids = new Set();
   D.stages.forEach(s => { [s.multiple, s.growth, s.project_lead].forEach(x => x && (x.ids || []).forEach(i => ids.add(i))); s.evidence.forEach(e => ids.add(e[1])); });
   D.actions.forEach(a => [a.effect, a.lead, a.cost].forEach(x => x && (x.ids || []).forEach(i => ids.add(i))));
+  D.stages.forEach(s => s.careers.forEach(c => ["jobs","growth","openings","pay","time","paid_training","gap"].forEach(f => c[f] && c[f].ids.forEach(i => ids.add(i)))));
   ids.forEach(i => assert.ok(D.figures[i], "missing figure " + i));
   D.stages.forEach(s => assert.ok(["counted", "modeled", "assumed"].includes(s.multiple.basis)));
   D.actions.forEach(a => assert.ok(a.effect.basis && a.lead.basis));
+});
+
+test("every stage has a careers card, and a field with no figure is null, never a made-up value", () => {
+  D.stages.forEach(s => { assert.ok(s.careers.length >= 1); s.careers.forEach(c => ["jobs","growth","openings","pay","time","paid_training","gap"].forEach(f => assert.ok(c[f] === null || (c[f].text && c[f].ids.length >= 1)))); });
 });

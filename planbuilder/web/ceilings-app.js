@@ -212,6 +212,32 @@
   }
 
 
+
+  // ---------------------------------------------------------------- careers: the work behind a stage
+  var CAREER_FIELDS = [["jobs", "Employed"], ["growth", "Outlook"], ["openings", "Openings"], ["pay", "Pay"], ["time", "Time to qualify"], ["paid_training", "Paid training"], ["gap", "Where people are short"]];
+  function careersBlock(st, open) {
+    var wrap = h("details", open ? { open: "" } : {}, [h("summary", { text: "Where people are needed: the work behind this stage (" + st.careers.length + ")" })]);
+    var body = h("div", { class: "body" });
+    body.appendChild(h("p", { class: "small", text: "Every stage is work that people do. These are paths into that work, shown side by side. The page does not say which suits you. Figures are US, labeled as the source labels them; \"no figure yet\" means none was found." }));
+    st.careers.forEach(function (c) {
+      var kv = h("dl", { class: "kv" });
+      CAREER_FIELDS.forEach(function (f) {
+        var v = c[f[0]];
+        kv.appendChild(h("dt", { text: f[1] }));
+        var dd = h("dd", {});
+        if (!v) dd.appendChild(h("span", { class: "small", text: "no figure yet" }));
+        else {
+          dd.appendChild(document.createTextNode(v.text + " "));
+          v.ids.forEach(function (id) { var fg = D.figures[id]; dd.appendChild(pill(fg.basis)); dd.appendChild(document.createTextNode(" ")); dd.appendChild(h("a", { class: "small", href: fg.url, text: fg.who.split(",")[0], target: "_blank", rel: "noopener", title: fg.who + ", " + fg.published + ". " + fg.doesnt_settle })); dd.appendChild(document.createTextNode(" ")); });
+        }
+        kv.appendChild(dd);
+      });
+      body.appendChild(h("div", { class: "acard" }, [h("div", {}, [h("strong", { text: c.role }), h("span", { class: "pill", style: "margin-left:8px", text: c.kind })]), h("div", { class: "small", text: c.work + " (this project's description, not a sourced figure)" }), kv]));
+    });
+    wrap.appendChild(body);
+    return wrap;
+  }
+
   // ---------------------------------------------------------------- columns: year > stages > easing actions
   function renderColumns() {
     var Y = state.year, cur = cap(Y), box = clear($("cols"));
@@ -249,7 +275,7 @@
     box.appendChild(c2);
     // column 3: actions for the selected stage
     var st = byId(D.stages, state.stage), acts = D.actions.filter(function (a) { return a.stage === st.id; });
-    var c3 = h("div", {}, [h("h3", { text: "3 · What can ease " + st.name.toLowerCase() })]);
+    var c3 = h("div", {}, [h("h3", { text: "3 · What can ease " + st.name.toLowerCase() + ", and who does the work" })]);
     if (st.id !== pinch) c3.appendChild(h("div", { class: "mode-note", text: st.name + " is not the pinch point in " + Y + ". Easing it changes the ceiling only after " + byId(D.stages, pinch).name.toLowerCase() + " is eased." }));
     if (!acts.length) c3.appendChild(h("p", { class: "sub", text: st.id === "factories" ? "No easing action is offered: world factory capacity is about " + fmt(st.multiple.value, 1) + " times what was shipped in 2025 (counted)." : "No easing action is defined for this stage." }));
     acts.forEach(function (a) {
@@ -276,6 +302,7 @@
         h("div", { class: "fwd" }, [lk, document.createTextNode(" " + result)]),
         a.side ? h("div", { class: "small", text: a.side }) : null]));
     });
+    c3.appendChild(careersBlock(st, true));
     box.appendChild(c3);
   }
 
@@ -366,6 +393,7 @@
       var acts = D.actions.filter(function (a) { return a.stage === st.id; });
       if (!acts.length) card.appendChild(h("p", { class: "sub", text: st.id === "factories" ? "No easing action is offered. At about " + fmt(st.multiple.value, 1) + " times the 2025 count this stage is not the tight one; module factories world-wide could make more than twice what was shipped." : "No easing action is defined for this stage." }));
       acts.forEach(function (a) { card.appendChild(actionBlock(a)); });
+      card.appendChild(careersBlock(st, false));
       box.appendChild(card);
     });
   }
