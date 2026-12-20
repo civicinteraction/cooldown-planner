@@ -1,0 +1,9 @@
+{
+ "version": 1, "region": "us", "lever": "utility_solar",
+ "asks": [{"year": 2027, "gw": 28.6}, {"year": 2029, "gw": 28.6}, {"year": 2031, "gw": 43}, {"year": 2036, "gw": 43}],
+ "actions": [
+  {"action": "connect_manage", "start": 2028}, {"action": "siting_deadline", "start": 2028},
+  {"action": "gets", "start": 2028}, {"action": "transformer_gap", "start": 2027}
+ ],
+ "others": {"transformers": 0, "electricians": 0}, "assumptions": {}
+}

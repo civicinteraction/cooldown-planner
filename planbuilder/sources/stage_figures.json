@@ -1,0 +1,262 @@
+{
+ "_about": "Figures the yearly-ceiling prototype adds to planbuilder/sources/figures.json. Each was saved by a scout in the project files (see 'from') and copied here with its value, source and what it leaves open. Read by an automated reader on 2026-12-19 for the scout named in 'from'; this page did not reopen the source and no person has checked it.",
+ "figures": {
+  "queue_wait_us_years": {
+   "value": 5.1,
+   "unit": "years, median, request to commercial operation",
+   "basis": "counted",
+   "who": "ACORE, from Lawrence Berkeley National Laboratory data",
+   "published": "2026-07",
+   "url": "https://acore.org/wp-content/uploads/2026/07/ACORE-Issue-Brief-Interconnection-Barriers-Continue-and-Fundamental-Reforms-are-Needed.pdf",
+   "from": "transmission-scout/sources.json: us_median_wait_years_2025",
+   "doesnt_settle": "A median across the regions with data; 3.2 years in 2015. Says nothing about any one project or about where in the chain the time is spent."
+  },
+  "queue_wait_ercot_years": {
+   "value": 4,
+   "unit": "years, average, to connect",
+   "basis": "counted",
+   "who": "RMI (as reported), on the Texas grid operator",
+   "published": "2026-07-14",
+   "url": "https://rmi.org/resources/powering-new-loads-and-lowering-electricity-costs-with-connect-and-manage-interconnection/",
+   "from": "permits-consent-scout/sources.json: ercot_years",
+   "doesnt_settle": "One region with a connect-and-manage approach; the same article reports about 6% curtailment there. Texas differs from other regions in ways that are not accounted for here.",
+   "label": "counted (as reported)"
+  },
+  "queue_solar_gw": {
+   "value": 773,
+   "unit": "GW of solar waiting in US connection queues",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Queued Up 2026",
+   "published": "2026-07",
+   "url": "https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst",
+   "from": "solar-scout/sources.json: us_solar_queue_gw",
+   "doesnt_settle": "Requests, not projects that will be built."
+  },
+  "queue_completion_share": {
+   "value": 13,
+   "unit": "% of capacity requested 2000-2020 that was online by end 2025",
+   "basis": "counted",
+   "who": "Lawrence Berkeley National Laboratory, Queued Up 2026",
+   "published": "2026-07",
+   "url": "https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst",
+   "from": "permits-consent-scout/sources.json: us_queue_online_share",
+   "doesnt_settle": "All resource types; about 75% withdrawn. Later requests may complete at different rates."
+  },
+  "etc_solar_years": {
+   "value": [
+    4,
+    1
+   ],
+   "unit": "years, utility solar planning and permitting, typical today vs expedited",
+   "basis": "estimated",
+   "who": "Energy Transitions Commission, indicative",
+   "published": "2023-01",
+   "url": "https://www.energy-transitions.org/wp-content/uploads/2023/01/Barriers_PlanningAndPermitting_vFinal.pdf",
+   "from": "permits-consent-scout/sources.json: etc_timelines",
+   "doesnt_settle": "An indicative estimate from 2023, covering the whole planning and permitting span; not a count."
+  },
+  "au_solar_approval_years": {
+   "value": 2,
+   "unit": "years, about, solar approvals in Australia",
+   "basis": "counted",
+   "who": "Centre for Policy Development, Warp Speed (RenewMap data)",
+   "published": "2026-06",
+   "url": "https://cpd.org.au/wp-content/uploads/2026/06/Warp-Speed.pdf",
+   "from": "permits-consent-scout/sources.json: au_approvals",
+   "doesnt_settle": "Approvals only, in another legal system; not the same span as the Energy Transitions Commission figure."
+  },
+  "sabin_cancel_share": {
+   "value": 40,
+   "unit": "% of 567 contested US renewable projects canceled, about",
+   "basis": "counted",
+   "who": "Sabin Center for Climate Change Law, Columbia Law School, 6th edition",
+   "published": "2026-09",
+   "url": "https://blogs.law.columbia.edu/climatechange/2026/09/03/widespread-local-opposition-often-driven-by-misinformation-continues-to-hamper-renewable-energy-development/",
+   "from": "permits-consent-scout/sources.json: sabin_cancel_share, sabin_contested",
+   "doesnt_settle": "Only projects that were contested; most projects are not."
+  },
+  "baaja_signed": {
+   "value": "signed 2026-12-03",
+   "unit": "Building American Infrastructure and Jobs Act (permitting reform)",
+   "basis": "counted (press)",
+   "who": "Akin; Baker Donelson; Legis1; KBTX wire report",
+   "published": "2026-12",
+   "url": "https://www.akingump.com/en/insights/alerts/bipartisan-permitting-reform-bill-signed-into-law",
+   "from": "transmission-scout/sources.json: baaja_votes; permits-consent-scout/sources.json: baaja_provisions",
+   "doesnt_settle": "Provisions are from a Congressional Research Service summary; the enacted text was not read. Its effect on solar timelines is not counted."
+  },
+  "transformer_weeks_us": {
+   "value": 128,
+   "unit": "weeks, average lead time for US large power transformers",
+   "basis": "surveyed",
+   "who": "Wood Mackenzie, via Power Magazine",
+   "published": "2025",
+   "url": "https://powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/",
+   "from": "transmission-scout/sources.json: us_transformer_lead_weeks",
+   "doesnt_settle": "An average across product types; the same source reports a 30% supply shortfall in 2025."
+  },
+  "transformer_years_up_to": {
+   "value": 4,
+   "unit": "years, up to, for transformers",
+   "basis": "surveyed",
+   "who": "International Energy Agency, Building the Future Transmission Grid",
+   "published": "2025-02",
+   "url": "https://www.iea.org/reports/building-the-future-transmission-grid/executive-summary",
+   "from": "transmission-scout/sources.json: lead_time_transformer_years",
+   "doesnt_settle": "A ceiling on the range, not a typical value."
+  },
+  "transformer_demand_gva": {
+   "value": 914,
+   "unit": "GVA demand, Europe and North America, 2025",
+   "basis": "modeled",
+   "who": "McKinsey, The transformer supercycle",
+   "published": "2026-09",
+   "url": "https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply",
+   "from": "transmission-scout/sources.json: transformer_gap_gva",
+   "doesnt_settle": "Two regions combined, all uses of transformers; solar's share is not given."
+  },
+  "transformer_supply_gva": {
+   "value": 566,
+   "unit": "GVA supply, Europe and North America, 2025",
+   "basis": "modeled",
+   "who": "McKinsey, The transformer supercycle",
+   "published": "2026-09",
+   "url": "https://www.mckinsey.com/industries/electric-power-and-natural-gas/our-insights/the-transformer-supercycle-why-demand-is-outrunning-supply",
+   "from": "transmission-scout/sources.json: transformer_gap_gva",
+   "doesnt_settle": "Same as demand figure."
+  },
+  "hitachi_expansion_busd": {
+   "value": 6,
+   "unit": "billion USD by 2027, one firm's announced expansion",
+   "basis": "announced",
+   "who": "Hitachi Energy, via S&P Global",
+   "published": "2026-01",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/010526-interview-no-peak-demand-in-sight-for-booming-power-grid-demand-hitachi-energy-ceo",
+   "from": "transmission-scout/sources.json: hitachi_expansion_busd",
+   "doesnt_settle": "A company statement about one firm, worldwide. It is not the cost of closing the gap."
+  },
+  "gets_pjm_gw": {
+   "value": 6.6,
+   "unit": "GW of added transfer headroom by 2027 in one grid region (PJM)",
+   "basis": "modeled",
+   "who": "RMI and Quanta, via Utility Dive",
+   "published": "2024-02",
+   "url": "https://www.utilitydive.com/news/gets-grid-enhancing-technology-dlr-pjm-rmi/707612/",
+   "from": "transmission-scout/sources.json: gets_pjm_gw",
+   "doesnt_settle": "One region, all resource types, not only solar. A 2024 estimate of what was possible by 2027."
+  },
+  "gets_pjm_cost_musd": {
+   "value": 100,
+   "unit": "million USD, about, for the same 6.6 GW",
+   "basis": "modeled",
+   "who": "RMI and Quanta, via Utility Dive",
+   "published": "2024-02",
+   "url": "https://www.utilitydive.com/news/gets-grid-enhancing-technology-dlr-pjm-rmi/707612/",
+   "from": "transmission-scout/sources.json: gets_pjm_gw",
+   "doesnt_settle": "Cost to the grid operator or utilities; who pays is not settled."
+  },
+  "gets_pjm_lead_years": {
+   "value": 3,
+   "unit": "years, from the February 2024 article to the 2027 date",
+   "basis": "modeled",
+   "who": "computed here: 2027 minus 2024",
+   "published": "2024-02",
+   "url": "https://www.utilitydive.com/news/gets-grid-enhancing-technology-dlr-pjm-rmi/707612/",
+   "from": "transmission-scout/sources.json: gets_pjm_gw",
+   "doesnt_settle": "A reading of 'by 2027'. Not a stated lead time."
+  },
+  "electricians_jobs_2025": {
+   "value": 821000,
+   "unit": "US electricians employed, 2025",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_electricians",
+   "doesnt_settle": "Electricians in all work; the share working on solar is not given."
+  },
+  "electricians_growth_pct": {
+   "value": 9,
+   "unit": "% projected growth in electrician jobs, 2025 to 2035",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, projection",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_electricians",
+   "doesnt_settle": "A projection for all electrician work; says nothing about how many are available to solar."
+  },
+  "electricians_openings": {
+   "value": 72700,
+   "unit": "openings per year, electricians, 2025-2035 average",
+   "basis": "modeled",
+   "who": "US Bureau of Labor Statistics, projection",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_electricians",
+   "doesnt_settle": "Includes replacing people who leave."
+  },
+  "apprenticeship_years": {
+   "value": [
+    4,
+    5
+   ],
+   "unit": "years, electrician apprenticeship (low, high)",
+   "basis": "counted",
+   "who": "US Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "published": "2026-11-30",
+   "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+   "from": "workforce-equipment-scout/sources.json: bls_electricians",
+   "doesnt_settle": "The length of the program; solar installers can start in 1 month to 1 year on the job (same source family)."
+  },
+  "line_hiring_difficulty_pct": {
+   "value": 59,
+   "unit": "% of utility employers reporting difficulty hiring, 2024",
+   "basis": "surveyed",
+   "who": "US Energy and Employment Report 2025, via Reuters",
+   "published": "2026-05",
+   "url": "https://energynow.com/2026/05/data-center-rush-worsens-shortages-of-power-grid-workers/",
+   "from": "transmission-scout/sources.json: us_line_worker_hiring_difficulty_pct",
+   "doesnt_settle": "A survey of employers, not a count of missing workers."
+  },
+  "module_capacity_gw": {
+   "value": 1460,
+   "unit": "GW per year, world module factory capacity, 2025",
+   "basis": "counted",
+   "who": "ITRPV 17th edition, via PV Tech",
+   "published": "2026",
+   "url": "https://www.pv-tech.org/itrpv-2026-solar-industry-maintains-historic-learning-curve-despite-market-turbulence/",
+   "from": "solar-scout/sources.json: itrpv_module_capacity_gw",
+   "doesnt_settle": "World, not US. Where US modules come from is not read here."
+  },
+  "module_shipments_gw": {
+   "value": 706,
+   "unit": "GW shipped, world, 2025",
+   "basis": "counted",
+   "who": "ITRPV 17th edition, via PV Tech",
+   "published": "2026",
+   "url": "https://www.pv-tech.org/itrpv-2026-solar-industry-maintains-historic-learning-curve-despite-market-turbulence/",
+   "from": "solar-scout/sources.json: itrpv_shipments_2025_gw",
+   "doesnt_settle": "World, not US."
+  },
+  "bnef_2026_change": {
+   "value": -15,
+   "unit": "% change in world solar installs, 2026 forecast vs 2025",
+   "basis": "modeled",
+   "who": "BloombergNEF, via PV Tech",
+   "published": "2026",
+   "url": "https://www.pv-tech.org/bloombergnef-global-solar-market-entered-unprecedented-slump-2026/",
+   "from": "solar-scout/sources.json: bnef_2025_gw, bnef_2026_gw",
+   "doesnt_settle": "World forecast; computed from 655 and 556 GW. Context for the 'buyers and money' note, not used in a ceiling."
+  },
+  "woodmac_rate_effect": {
+   "value": 20,
+   "unit": "% rise in renewables' levelized cost from a 2-point rise in interest rates, up to",
+   "basis": "modeled",
+   "who": "Wood Mackenzie, via Utility Dive",
+   "published": "2024-05-07",
+   "url": "https://www.utilitydive.com/news/high-interest-rates-hit-renewable-energy-harder-than-natural-gas-wood-mack/715199/",
+   "from": "finance-scout/sources.json: woodmac_2pt",
+   "doesnt_settle": "Context for the 'buyers and money' note, not used in a ceiling."
+  }
+ }
+}
