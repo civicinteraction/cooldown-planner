@@ -150,20 +150,64 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
 .acard.on { border-color: var(--s3); background: var(--accent-soft); }
 .acard .hd { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
 .tl-row { cursor: default; }
+
+.hero { padding: 8px 0 4px; } .lede { font-size: 1.05rem; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0; }
+.door { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1.5px solid var(--accent); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--card); }
+.door.primary { background: var(--accent); color: #fff; } .door.primary span { color: #fff; opacity: .9; } .door span { color: var(--muted); font-size: .9rem; }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.pcard { text-align: left; padding: 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: 8px; }
+.pcard[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pcard .glyph { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; } .tag { font-size: .72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0; list-style: none; counter-reset: st; }
+.steps li { counter-increment: st; padding: 12px 12px 12px 48px; position: relative; border: 1px solid var(--line); border-radius: 10px; }
+.steps li::before { content: counter(st); position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.illus { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 12px 0 4px; }
+.ill { display: flex; flex-direction: column; gap: 4px; align-items: center; } .ill .lbl { font-weight: 600; font-size: .85rem; } .ill .cap { font-size: .75rem; color: var(--muted); max-width: 160px; text-align: center; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; } .bars i { width: 28px; background: var(--axis); border-radius: 3px 3px 0 0; } .bars i.pin { background: var(--s2); }
+.arrow { color: var(--muted); font-size: .85rem; }
+.aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; } .aud > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px; } .aud p { color: var(--muted); margin: 6px 0 0; }
+details { border-top: 1px solid var(--line); padding: 8px 0; } summary { cursor: pointer; font-weight: 600; } details p { color: var(--muted); max-width: 68ch; }
+.srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; } .srcs a { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .85rem; text-decoration: none; color: var(--accent); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="hero">
     <span class="proto">Prototype · US solar, onshore wind and grid batteries · not checked by a person</span>
-    <h1>Yearly ceilings and a multiyear view, with shared limits</h1>
-    <p>A plan cannot ask for more of a lever in a year than the tightest stage allows. Some stages belong to one lever, such as local consent. Others are shared: the grid connection queue, transformers and trained workers serve solar, wind and batteries together, so what one lever takes, the others cannot. A stage rises only when an easing action is in the plan and its lead time has run. Set what you want in several years, and see which stage sets each limit, what would raise it, and when that work has to start.</p>
-    <p>Stage figures were read from published sources by an automated reader on December 19, 2026. Where no figure exists, the page says so and uses a marked placeholder that you can change. Results are modeled by this project from those figures. They are not a forecast, and no verdict is printed.</p>
-    <p><strong>This is a working tool, not a quick read.</strong> It is meant for teams with plenty of time, such as an advanced high school science class working over many sessions. Nobody is expected to follow it in twenty minutes. Start by opening one lock, then follow what changes.</p>
-    <p class="small"><a href="index.html">Phase 1 plan builder</a> (electricity, two countries) · <a href="https://claude.ai/artifact/LoV85f31gb4X3RKHnyfMDn">Design document</a></p>
+    <h1>How fast can a clean power lever grow in a year? Find what holds it back.</h1>
+    <p class="lede">A plan cannot ask for more of a lever in a year than its tightest stage allows. This tool shows which stage that is, what would raise it, and when that work has to start. Every number says whether it was counted, modeled or assumed.</p>
+    <div class="doors">
+      <a class="door primary" href="#bar" id="door-build"><strong>Build a plan</strong><span>Set what you want in several years and see the ceiling.</span></a>
+      <a class="door" href="#paths" id="door-explore"><strong>Explore the levers</strong><span>Open one lever and read its stages, with careers at each.</span></a>
+    </div>
+    <p class="small">Working tool, not a quick read: made for teams with plenty of time, such as an advanced high school science class over many sessions. · <a href="index.html">Phase 1 plan builder</a> · <a href="https://claude.ai/artifact/LoV85f31gb4X3RKHnyfMDn">Design document</a></p>
   </header>
 
-  <div class="card">
+  <section class="card" id="paths">
+    <h2>Pick a lever</h2>
+    <p class="sub">Each opens the same view: the stages, the pinch point and what could ease it.</p>
+    <div class="paths" id="pathcards"></div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick a lever.</strong> Solar, wind or batteries.</li>
+      <li><strong>Ask for an amount in a year.</strong> The slider stops at the ceiling.</li>
+      <li><strong>Find the pinch.</strong> The stage with the smallest capacity sets the ceiling. Shared stages are split by a priority order.</li>
+      <li><strong>Ease it, or work backward.</strong> Add an action and its lead time, or give a target year and read what must start when.</li>
+    </ol>
+    <div class="illus" aria-label="Illustration with round made-up numbers, not data">
+      <div class="ill"><span class="lbl">Before</span><div class="bars"><i style="height:70%"></i><i style="height:40%" class="pin"></i><i style="height:85%"></i></div><span class="cap">Ceiling set by the shortest bar</span></div>
+      <div class="arrow">+ easing action, lead time passes →</div>
+      <div class="ill"><span class="lbl">After</span><div class="bars"><i style="height:70%" class="pin"></i><i style="height:75%"></i><i style="height:85%"></i></div><span class="cap">The next stage is now the pinch</span></div>
+    </div>
+    <p class="small">Illustration with made-up round numbers, not data. A one-minute animated explainer is not built yet.</p>
+  </section>
+
+  <div class="card" id="bar">
     <div class="bar">
       <div class="field"><span>Lever</span><div class="seg" id="lever"></div></div>
       <div class="field"><span>Mode</span><div class="seg" id="mode"></div></div>
@@ -259,6 +303,29 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
     <details><summary>Every figure used</summary><div class="body scroll"><table id="figtable"></table></div></details>
     <p class="sub">Code, saved sources and the script that computes every figure: <a href="https://github.com/civicinteraction/cooldown-planner/tree/main/planbuilder">github.com/civicinteraction/cooldown-planner</a>. Related work (linked, not endorsed): <a href="https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst">Berkeley Lab, Queued Up</a>, <a href="https://www.iea.org/reports/building-the-future-transmission-grid">IEA, Building the Future Transmission Grid</a>, <a href="https://www.bls.gov/ooh/construction-and-extraction/electricians.htm">Bureau of Labor Statistics, electricians</a>.</p>
   </div>
+  <section class="card">
+    <h2>Who it is for</h2>
+    <div class="aud">
+      <div><h3>Classrooms</h3><p>Teams work a lever over many sessions: set asks, find the pinch, add actions, then compare plans as text.</p></div>
+      <div><h3>The public</h3><p>Open one lock in one year and follow what changes. Careers cards show where people are needed at each stage.</p></div>
+      <div><h3>Policymakers and analysts</h3><p>Every figure links to its source, every placeholder can be changed, and the plan copies out as text.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Questions</h2>
+    <details><summary>Is this a forecast?</summary><p>No. It is arithmetic on published figures plus marked placeholders. Nothing here says what will happen or what should be done.</p></details>
+    <details><summary>Who made these numbers?</summary><p>Counted figures come from the sources in the table below, read by an automated reader on December 19, 2026 and not yet checked by a person. Modeled figures are computed by this project from them. Assumed figures are placeholders.</p></details>
+    <details><summary>What is a placeholder?</summary><p>A stage's capacity is at least the 2025 count, since that much got through. How far above is mostly unknown, so the multiple is a labeled guess you can change.</p></details>
+    <details><summary>Why is the priority order a choice?</summary><p>Shared stages serve all three levers. Which lever is served first is a modeling choice, not a finding.</p></details>
+  </section>
+
+  <section class="card">
+    <h2>Where the figures come from</h2>
+    <p class="sub">Linked, not endorsed. Publishers of the figures used on this page.</p>
+    <div class="srcs" id="srcgrid"></div>
+  </section>
+
 </div>
 <script src="ceilings-data.js"></script>
 <script src="ceilings.js"></script>

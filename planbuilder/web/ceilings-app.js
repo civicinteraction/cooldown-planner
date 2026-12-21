@@ -505,13 +505,40 @@
     seg($("rule"), [["fastest", "Fastest actions"], ["cheapest", "Cheapest actions"]], function () { return state.rule; }, function (v) { state.rule = v; state.solution = null; });
     seg($("sched"), [["latest", "As late as still lands in time"], ["now", "Now"]], function () { return state.sched; }, function (v) { state.sched = v; state.solution = null; });
     renderAsks(); renderSolution(); renderActions(); renderCeil(); renderColumns(); renderTimeline(); renderStageCards(); renderPools(); renderAssume();
-    $("plantext").value = planText();
+    $("plantext").value = planText(); markPaths();
   }
+
+
+  function renderIntro() {
+    var cols = ["var(--s1)", "var(--s3)", "var(--s2)"];
+    var box = $("pathcards"); clear(box);
+    D.levers.forEach(function (l, i) {
+      var own = D.stages.filter(function (st) { return st.scope === "lever" && st.lever === l.id; }).length;
+      var shared = D.stages.filter(function (st) { return st.scope === "pool"; }).length;
+      var b = h("button", { type: "button", class: "pcard", "data-lever": l.id, "aria-pressed": "false" }, [
+        h("span", { class: "glyph", text: l.id.charAt(0).toUpperCase(), style: "background:" + cols[i % 3] }),
+        h("strong", { text: l.name }),
+        h("span", { class: "tags" }, [
+          h("span", { class: "tag", text: "2025 added: " + fmt(l.baseline_gw) + " GW (counted)" }),
+          h("span", { class: "tag", text: shared + " shared + " + own + " own stages" }),
+          h("span", { class: "tag", text: "stage multiples: placeholder" })
+        ])
+      ]);
+      b.addEventListener("click", function () { state.lever = l.id; state.solution = null; state.stage = null; render(); $("colcard").scrollIntoView({ behavior: "smooth" }); });
+      box.appendChild(b);
+    });
+    var seen = {}, g = $("srcgrid"); clear(g);
+    Object.keys(D.figures).forEach(function (id) {
+      var f = D.figures[id]; if (!f.url || !f.who || seen[f.who]) return; seen[f.who] = 1;
+      g.appendChild(h("a", { href: f.url, target: "_blank", rel: "noopener", text: f.who }));
+    });
+  }
+  function markPaths() { Array.prototype.forEach.call(document.querySelectorAll(".pcard"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lever") === state.lever)); }); }
 
   function init() {
     var defs = s("svg", { width: 0, height: 0, style: "position:absolute", "aria-hidden": "true" }, [s("defs", {}, [s("pattern", { id: "hatch-assumed", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, [s("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: "var(--ink)", "stroke-opacity": .35, "stroke-width": 1.5 })])])]);
     document.body.appendChild(defs);
-    renderStatic();
+    renderStatic(); renderIntro();
     $("year").addEventListener("change", function () { state.year = +this.value; render(); });
     $("addyear").addEventListener("click", function () {
       var y = Math.round(+$("newyear").value);
