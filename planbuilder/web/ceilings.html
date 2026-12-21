@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy plan builder: yearly ceilings and multiyear view</title>
+<meta name="claude:search" content="A prototype for United States utility-scale solar. Each stage on the way to a finished plant has a yearly capacity, and the smallest sets the ceiling on how much a plan can ask for in a year. The ceiling rises only when you add an easing action and its lead time has run. Set asks at several years, or work backward from a target year to see what must start when, and which starts would be too late. Every number is labeled counted, modeled or assumed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: the plan in a left rail, what happened in a wide right column; one column on phones.
+     Same paper, ink and faces as the Cool-down planner, so the two tools read as one family. */
+  --paper: #f4f6f5; --card: #ffffff; --ink: #14242b; --muted: #55676e; --line: #d5dddc; --grid: #e7ecea; --axis: #b9c4c2;
+  --accent: #1f5f8b; --accent-soft: rgba(31,95,139,.10); --note: #8a5a00; --note-soft: rgba(242,166,0,.14);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2;
+  --seq1: #cce3fd; --seq2: #84b9f3; --seq3: #338ced; --seq4: #1757ac; --seq5: #0e3d7e;
+  --display: "Fraunces", Georgia, serif; --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049; --grid: #24363e; --axis: #46606b;
+    --accent: #7fb8e0; --accent-soft: rgba(127,184,224,.14); --note: #f0c36a; --note-soft: rgba(242,166,0,.14);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+    --seq1: #1b3a5e; --seq2: #1757ac; --seq3: #338ced; --seq4: #84b9f3; --seq5: #cce3fd;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1a1f; --card: #17262d; --ink: #e6eeee; --muted: #9db0b5; --line: #2c4049; --grid: #24363e; --axis: #46606b;
+  --accent: #7fb8e0; --accent-soft: rgba(127,184,224,.14); --note: #f0c36a; --note-soft: rgba(242,166,0,.14);
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+  --seq1: #1b3a5e; --seq2: #1757ac; --seq3: #338ced; --seq4: #84b9f3; --seq5: #cce3fd;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.35rem; } h3 { font-size: 1rem; font-family: var(--body); }
+p { margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; display: flex; flex-direction: column; gap: 24px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+header p, .lede { max-width: 68ch; color: var(--muted); }
+.proto { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--note); }
+.bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; color: var(--muted); min-width: 0; }
+.field > span { font-weight: 500; }
+.main { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 940px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.sub { font-size: .88rem; color: var(--muted); max-width: 72ch; }
+.label { font-size: .8rem; color: var(--muted); }
+select, button, input, textarea { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; min-width: 0; }
+input[type=number] { width: 100%; font-variant-numeric: tabular-nums; }
+input[type=checkbox] { width: auto; accent-color: var(--accent); }
+textarea { width: 100%; min-height: 120px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; }
+button { cursor: pointer; font-weight: 600; } button:hover { border-color: var(--accent); }
+button.quiet { font-weight: 500; padding: 3px 8px; font-size: .85rem; }
+button:disabled { opacity: .4; cursor: default; }
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; border-right: 1px solid var(--line); font-weight: 500; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--card); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.action { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.action .top { display: flex; gap: 6px; align-items: center; }
+.action .top select { flex: 1; font-weight: 600; }
+.action .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.action .hint { font-size: .8rem; color: var(--muted); }
+.swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
+.pill { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill.counted { border-color: var(--accent); color: var(--accent); }
+.pill.assumed { border-color: transparent; background: var(--note-soft); color: var(--note); }
+.err { background: var(--note-soft); color: var(--ink); border-radius: 8px; padding: 10px 12px; font-size: .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 14px; }
+.scroll { overflow-x: auto; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.chart { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--body); fill: var(--muted); font-size: 11px; }
+.chart .cap { font-size: .82rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; gap: 5px; align-items: center; }
+.key-line { width: 14px; height: 0; border-top: 2px solid; display: inline-block; }
+.key-dash { width: 14px; height: 0; border-top: 2px dashed var(--muted); display: inline-block; }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: .8rem; padding: 6px 9px; border-radius: 6px; max-width: 280px; z-index: 10; display: none; line-height: 1.35; }
+#tip b { font-variant-numeric: tabular-nums; }
+.strip { display: grid; gap: 2px; align-items: center; font-size: .8rem; }
+.strip .cell { height: 18px; border-radius: 2px; background: var(--grid); }
+.strip .yr { color: var(--muted); font-size: .68rem; text-align: center; white-space: nowrap; overflow: visible; direction: rtl; }
+.strip { padding-right: 8px; }
+.pinch { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.pinch:first-child { border-top: 0; padding-top: 0; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+details:first-of-type { border-top: 0; padding-top: 0; }
+summary { cursor: pointer; font-weight: 600; }
+details > .body { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; }
+.how { font-size: .8rem; color: var(--muted); }
+ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.pill.modeled, .pill.surveyed, .pill.estimated, .pill.announced { border-color: var(--muted); }
+.mode-note { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; font-size: .9rem; }
+.ask { display: grid; grid-template-columns: 52px minmax(0,1fr) 84px; gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.ask:first-of-type { border-top: 0; }
+.ask .yr { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ask .meta { grid-column: 2 / 4; font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.ask input[type=range] { width: 100%; padding: 0; accent-color: var(--accent); }
+.ask.over .meta .warn { color: var(--note); font-weight: 600; }
+.track { position: relative; }
+.track .reach { position: absolute; left: 0; top: 50%; height: 6px; transform: translateY(-50%); background: var(--grid); border: 1px dashed var(--axis); border-radius: 4px; pointer-events: none; }
+.track .ceil { position: absolute; top: 50%; width: 3px; height: 18px; transform: translate(-1px,-50%); background: var(--s1); border-radius: 2px; pointer-events: none; }
+.track input { position: relative; background: transparent; }
+.stagecard { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.stagecard.binding { border-color: var(--s1); box-shadow: 0 0 0 2px var(--accent-soft); }
+.stagecard h3 { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.act { border-top: 1px dashed var(--line); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.kv { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 2px 12px; font-size: .86rem; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+.fwd { background: var(--grid); border-radius: 6px; padding: 6px 9px; font-size: .86rem; }
+.res li { margin: 4px 0; }
+.chart .bar-assumed { fill: url(#hatch-assumed); }
+.small { font-size: .8rem; color: var(--muted); }
+[hidden] { display: none !important; }
+
+.cols { display: grid; grid-template-columns: minmax(180px,.7fr) minmax(280px,1.3fr) minmax(300px,1.6fr); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+@media (max-width: 940px) { .cols { grid-template-columns: minmax(0,1fr); } }
+.cols > div { padding: 12px; display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--line); min-width: 0; }
+.cols > div:last-child { border-right: 0; }
+.cols h3 { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.srow { display: flex; flex-direction: column; gap: 3px; text-align: left; font-weight: 400; width: 100%; padding: 8px; border-radius: 6px; background: var(--card); }
+.srow[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.srow .top { display: flex; justify-content: space-between; gap: 8px; font-size: .88rem; align-items: baseline; }
+.srow .tag { font-size: .72rem; font-weight: 600; color: var(--s2); }
+.srow .tag.next { color: var(--muted); }
+.srow svg { width: 100%; height: 14px; display: block; }
+.lockbtn { padding: 3px 6px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; font-weight: 500; font-size: .8rem; }
+.lockbtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; transition: color .3s; }
+.lockbtn.open { color: var(--s3); border-color: var(--s3); }
+.pm { width: 30px; height: 30px; padding: 0; font-size: 1.2rem; line-height: 1; border-radius: 50%; flex: none; }
+.acard { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-size: .88rem; }
+.acard.on { border-color: var(--s3); background: var(--accent-soft); }
+.acard .hd { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.tl-row { cursor: default; }
+
+.hero { padding: 8px 0 4px; } .lede { font-size: 1.05rem; }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0; }
+.door { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1.5px solid var(--accent); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--card); }
+.door.primary { background: var(--accent); color: #fff; } .door.primary span { color: #fff; opacity: .9; } .door span { color: var(--muted); font-size: .9rem; }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.pcard { text-align: left; padding: 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: 8px; }
+.pcard[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.pcard .glyph { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; } .tag { font-size: .72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 0; list-style: none; counter-reset: st; }
+.steps li { counter-increment: st; padding: 12px 12px 12px 48px; position: relative; border: 1px solid var(--line); border-radius: 10px; }
+.steps li::before { content: counter(st); position: absolute; left: 12px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; }
+.illus { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 12px 0 4px; }
+.ill { display: flex; flex-direction: column; gap: 4px; align-items: center; } .ill .lbl { font-weight: 600; font-size: .85rem; } .ill .cap { font-size: .75rem; color: var(--muted); max-width: 160px; text-align: center; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; } .bars i { width: 28px; background: var(--axis); border-radius: 3px 3px 0 0; } .bars i.pin { background: var(--s2); }
+.arrow { color: var(--muted); font-size: .85rem; }
+.aud { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; } .aud > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px; } .aud p { color: var(--muted); margin: 6px 0 0; }
+details { border-top: 1px solid var(--line); padding: 8px 0; } summary { cursor: pointer; font-weight: 600; } details p { color: var(--muted); max-width: 68ch; }
+.srcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; } .srcs a { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: .85rem; text-decoration: none; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="proto">Prototype · US solar, onshore wind and grid batteries · not checked by a person</span>
+    <h1>How fast can a clean power lever grow in a year? Find what holds it back.</h1>
+    <p class="lede">A plan cannot ask for more of a lever in a year than its tightest stage allows. This tool shows which stage that is, what would raise it, and when that work has to start. Every number says whether it was counted, modeled or assumed.</p>
+    <div class="doors">
+      <a class="door primary" href="#bar" id="door-build"><strong>Build a plan</strong><span>Set what you want in several years and see the ceiling.</span></a>
+      <a class="door" href="#paths" id="door-explore"><strong>Explore the levers</strong><span>Open one lever and read its stages, with careers at each.</span></a>
+    </div>
+    <p class="small">Working tool, not a quick read: made for teams with plenty of time, such as an advanced high school science class over many sessions. · <a href="index.html">Phase 1 plan builder</a> · <a href="https://claude.ai/artifact/LoV85f31gb4X3RKHnyfMDn">Design document</a></p>
+  </header>
+
+  <section class="card" id="paths">
+    <h2>Pick a lever</h2>
+    <p class="sub">Each opens the same view: the stages, the pinch point and what could ease it.</p>
+    <div class="paths" id="pathcards"></div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick a lever.</strong> Solar, wind or batteries.</li>
+      <li><strong>Ask for an amount in a year.</strong> The slider stops at the ceiling.</li>
+      <li><strong>Find the pinch.</strong> The stage with the smallest capacity sets the ceiling. Shared stages are split by a priority order.</li>
+      <li><strong>Ease it, or work backward.</strong> Add an action and its lead time, or give a target year and read what must start when.</li>
+    </ol>
+    <div class="illus" aria-label="Illustration with round made-up numbers, not data">
+      <div class="ill"><span class="lbl">Before</span><div class="bars"><i style="height:70%"></i><i style="height:40%" class="pin"></i><i style="height:85%"></i></div><span class="cap">Ceiling set by the shortest bar</span></div>
+      <div class="arrow">+ easing action, lead time passes →</div>
+      <div class="ill"><span class="lbl">After</span><div class="bars"><i style="height:70%" class="pin"></i><i style="height:75%"></i><i style="height:85%"></i></div><span class="cap">The next stage is now the pinch</span></div>
+    </div>
+    <p class="small">Illustration with made-up round numbers, not data. A one-minute animated explainer is not built yet.</p>
+  </section>
+
+  <div class="card" id="bar">
+    <div class="bar">
+      <div class="field"><span>Lever</span><div class="seg" id="lever"></div></div>
+      <div class="field"><span>Mode</span><div class="seg" id="mode"></div></div>
+      <div class="field"><span>Which end of each lead-time range</span><div class="seg" id="case"></div></div>
+      <label class="field"><span>Show the stages for the year</span><select id="year"></select></label>
+    </div>
+    <div class="legend"><span><span class="pill counted">counted</span> someone counted it</span><span><span class="pill modeled">modeled</span> computed by a model or by this project from counted figures</span><span><span class="pill assumed">assumed</span> a placeholder; no figure found</span></div>
+  </div>
+
+  <div class="card" id="colcard">
+    <h2 id="colh">Open the ceiling</h2>
+    <p class="sub">Read left to right: the year you asked about, the stages that set its ceiling, and what can ease the selected stage. Add an easing action with the plus sign. The lock on a year's handle opens in the year the action lands.</p>
+    <div class="cols" id="cols"></div>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <div class="card" id="forwardbox">
+        <h2>What the plan asks</h2>
+        <p class="sub">Built each year for the lever chosen above, in gigawatts. The solid tick on each slider is the ceiling for that year with the plan as it is. The dashed track is the most that year could reach if every easing action started in 2027. A handle stops at the ceiling. To go further, raise the ceiling.</p>
+        <div id="asks"></div>
+        <div class="row"><label class="field" style="flex-direction:row;align-items:center;gap:8px"><span>Add a year</span><input type="number" id="newyear" min="2027" max="2040" style="width:90px"></label><button class="quiet" id="addyear">Add</button></div>
+      </div>
+
+      <div class="card" id="backwardbox" hidden>
+        <h2>Work backward from a target</h2>
+        <p class="sub">Pick a year and an amount. The engine finds the stage that binds in that year, adds the easing action that can still land in time, and repeats. It lists what must start in which year, and what could not start in time.</p>
+        <div class="row">
+          <label class="field"><span>Target year</span><input type="number" id="tyear" min="2027" max="2040" value="2031" style="width:100px"></label>
+          <label class="field"><span>GW a year</span><input type="number" id="tgw" min="0" step="0.5" value="40" style="width:100px"></label>
+        </div>
+        <div class="row">
+          <div class="field"><span>Prefer</span><div class="seg" id="rule"></div></div>
+          <div class="field"><span>Start</span><div class="seg" id="sched"></div></div>
+        </div>
+        <button id="solve">Work out what must start</button>
+        <div id="solution" class="res"></div>
+      </div>
+
+      <div class="card">
+        <h2>The easing actions in the plan</h2>
+        <div id="actions" class="col" style="gap:10px"></div>
+        <p class="sub" id="costnote"></p>
+        <details>
+          <summary>Copy or load the plan as text</summary>
+          <div class="body">
+            <p class="sub">A plan is a small text file: asks, easing actions with start years, the share you set for other uses, and any placeholders you changed.</p>
+            <textarea id="plantext" spellcheck="false" aria-label="Plan as text"></textarea>
+            <div class="row"><button id="copy">Copy</button><button id="load">Load this text</button><span class="label" id="copymsg"></span></div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <h2>The ceiling by year</h2>
+        <p class="sub" id="ceilnote"></p>
+        <div class="legend" id="ceillegend"></div>
+        <div class="chart" id="ceilchart"></div>
+      </div>
+      <div class="card">
+        <h2 id="tlh">Start-by timeline</h2>
+        <p class="sub" id="tlnote"></p>
+        <div class="legend" id="tllegend"></div>
+        <div class="chart" id="timeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The stages and what can ease them</h2>
+    <p class="sub">Open a stage to see its evidence, its lead time, and the actions that raise it. Choose a start year to see what an action would do to each year's ceiling before you put it in the plan.</p>
+    <div id="stagecards" class="col" style="gap:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Shared pools</h2>
+    <p class="sub">These three limits serve every lever at once. The ledger shows, in the marked years, what each lever takes and what is left. Other uses (data centers, heat pumps, ordinary grid work) are not modeled yet, so you set the share they take.</p>
+    <div id="pools" class="col" style="gap:14px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Placeholders you can change</h2>
+    <p class="sub">The grid connection pool is carried at the counted 2025 additions of all three levers added up. For the other stages, the counted figures give only a lower bound (they were at least that high, since that much got built), so the amount above it is a placeholder. Change these to see how much the answer rests on them.</p>
+    <div id="assume" class="two"></div>
+    <div class="row"><button class="quiet" id="resetassume">Reset to the starting values</button></div>
+  </div>
+
+  <div class="card">
+    <h2>What this prototype leaves out</h2>
+    <ul id="gaps"></ul>
+    <details><summary>Every figure used</summary><div class="body scroll"><table id="figtable"></table></div></details>
+    <p class="sub">Code, saved sources and the script that computes every figure: <a href="https://github.com/civicinteraction/cooldown-planner/tree/main/planbuilder">github.com/civicinteraction/cooldown-planner</a>. Related work (linked, not endorsed): <a href="https://emp.lbl.gov/news/backlog-power-plants-seeking-transmission-grid-connection-eased-somewhat-2025-amidst">Berkeley Lab, Queued Up</a>, <a href="https://www.iea.org/reports/building-the-future-transmission-grid">IEA, Building the Future Transmission Grid</a>, <a href="https://www.bls.gov/ooh/construction-and-extraction/electricians.htm">Bureau of Labor Statistics, electricians</a>.</p>
+  </div>
+  <section class="card">
+    <h2>Who it is for</h2>
+    <div class="aud">
+      <div><h3>Classrooms</h3><p>Teams work a lever over many sessions: set asks, find the pinch, add actions, then compare plans as text.</p></div>
+      <div><h3>The public</h3><p>Open one lock in one year and follow what changes. Careers cards show where people are needed at each stage.</p></div>
+      <div><h3>Policymakers and analysts</h3><p>Every figure links to its source, every placeholder can be changed, and the plan copies out as text.</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Questions</h2>
+    <details><summary>Is this a forecast?</summary><p>No. It is arithmetic on published figures plus marked placeholders. Nothing here says what will happen or what should be done.</p></details>
+    <details><summary>Who made these numbers?</summary><p>Counted figures come from the sources in the table below, read by an automated reader on December 19, 2026 and not yet checked by a person. Modeled figures are computed by this project from them. Assumed figures are placeholders.</p></details>
+    <details><summary>What is a placeholder?</summary><p>A stage's capacity is at least the 2025 count, since that much got through. How far above is mostly unknown, so the multiple is a labeled guess you can change.</p></details>
+    <details><summary>Why is the priority order a choice?</summary><p>Shared stages serve all three levers. Which lever is served first is a modeling choice, not a finding.</p></details>
+  </section>
+
+  <section class="card">
+    <h2>Where the figures come from</h2>
+    <p class="sub">Linked, not endorsed. Publishers of the figures used on this page.</p>
+    <div class="srcs" id="srcgrid"></div>
+  </section>
+
+</div>
+<script src="ceilings-data.js"></script>
+<script src="ceilings.js"></script>
+<script src="ceilings-app.js"></script>
+</body>
+</html>

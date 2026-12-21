@@ -61,3 +61,19 @@ Then open `planbuilder/web/index.html`. No install step; Python 3 and Node 18 or
 ## Known gaps
 
 Placeholders with no source: training cost per person, the grid's background room, the share of demand wind and solar can serve without storage, battery cycling, gas fleet ceiling, India's starting battery pace, two exchange rates, US plant heat rates (recalled). India's fuel bill is not computed. Materials, factories, revenue, debt, the people layer, climate and health results, and the remaining 40 levers and five regions of the design are not built. Sources were read by an automated reader on December 18, 2026; some links on the cards were not opened, and no organization linked has had a funder check.
+
+## Yearly ceilings and the multiyear view (US solar, onshore wind, grid batteries)
+
+A second page, `web/ceilings.html`, built from the design sections "The yearly ceiling on each lever" and "Planning backward from a target year".
+
+- Three levers share pools (grid connection, transformers, workers); each also has its own stages (consent, cell or module supply). Levers draw from the shared pools in a priority order the user can change, so easing one lever's pinch can move another's. The order is a modeling choice, not a finding. Stage multiples above the counted 2025 floor are labeled placeholders, editable on the page.
+- Each stage (grid connection, local consent, transformers, workers, module factories) has a capacity in GW a year. The ceiling for a year is the smallest. A stage rises only when an easing action in the plan has landed (start year plus lead time).
+- Counted lower bound: the 2025 additions (28.6 GW AC, Berkeley Lab) are the most that got through every stage, so connection is carried at exactly that and the other stages at least that. How far above is a marked placeholder (consent 1.25, transformers 1.30, workers 1.50 times; editable on the page). Module factories use the counted world capacity-to-shipments ratio, applied to the US as a stand-in.
+- Effect sizes are computed from sourced ratios where a source exists (5.1 vs 4 years wait, 4 vs 2 years approval, 914 vs 566 GVA transformers, jobs per GW). Several lead times and one cap are placeholders, marked assumed. Costs are shown only where a figure was found.
+- Forward mode: sliders at marked years (2027, 2029, 2031, 2036, plus any year) stop at the ceiling. Backward mode: a target year and amount give the easing actions that must start, and those that would have had to start before 2027 (too late, arithmetic only).
+
+    python3 planbuilder/scripts/build_ceilings.py     # data/ceilings.json and web/ceilings-data.js
+    node --test planbuilder/test/ceilings.test.js
+    python3 -m http.server -d planbuilder/web         # then open /ceilings.html
+
+Not in it: buyers and money, midday-power value, tariffs, individual projects, other regions and levers, other users of the shared pools (you set their share). Stage figures were read by an automated reader on December 19, 2026; none is person-checked.

@@ -1,0 +1,14 @@
+{
+ "version": 2, "region": "us",
+ "asks": {
+  "utility_solar": [{"year": 2027, "gw": 28.6}, {"year": 2029, "gw": 28.6}, {"year": 2031, "gw": 43}, {"year": 2036, "gw": 43}],
+  "onshore_wind": [{"year": 2027, "gw": 6.9}],
+  "grid_batteries": [{"year": 2027, "gw": 16.2}]
+ },
+ "priority": ["utility_solar", "onshore_wind", "grid_batteries"],
+ "actions": [
+  {"action": "connect_manage", "start": 2028}, {"action": "siting_deadline", "start": 2028},
+  {"action": "gets", "start": 2028}, {"action": "transformer_gap", "start": 2027}
+ ],
+ "others": {}, "assumptions": {}
+}
