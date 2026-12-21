@@ -26,11 +26,16 @@
   function clear(e) { e.textContent = ""; return e; }
 
   function fresh() {
+    var asks = {};
+    D.levers.forEach(function (l) { asks[l.id] = D.meta.marked_years.map(function (y) { return { year: y, gw: Math.round(l.baseline_gw * 10) / 10 }; }); });
+    var others = {}; D.pools.forEach(function (p) { others[p.id] = 0; });
     return {
-      plan: { asks: D.meta.marked_years.map(function (y) { return { year: y, gw: Math.round(D.baseline_gw * 10) / 10 }; }), actions: [], others: { transformers: 0, electricians: 0 }, assumptions: {} },
-      c: "mid", mode: "forward", year: 2031, rule: "fastest", sched: "latest", solution: null, preview: {}
+      plan: { asks: asks, priority: D.levers.map(function (l) { return l.id; }), actions: [], others: others, assumptions: {} },
+      c: "mid", mode: "forward", year: 2031, lever: "solar", rule: "fastest", sched: "latest", solution: null, preview: {}
     };
   }
+  function LV(id) { return byId(D.levers, id || state.lever); }
+  function askList() { return state.plan.asks[state.lever] || (state.plan.asks[state.lever] = []); }
   state = fresh();
   state.stage = null;
 
@@ -44,21 +49,21 @@
     });
   }
 
-  function cap(year) { return E.ceiling(year, state.plan, D, state.c); }
+  function cap(year) { return E.ceiling(year, state.plan, D, state.c, state.lever); }
   function lockSvg(open) {
     var svg = s("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
     svg.appendChild(s("rect", { x: 5, y: 11, width: 14, height: 9, rx: 2 }));
     svg.appendChild(s("path", { d: open ? "M8 11V8a4 4 0 0 1 7.5-2" : "M8 11V8a4 4 0 0 1 8 0v3" }));
     return svg;
   }
-  function baseCeil(year) { return E.ceiling(year, { actions: [], others: state.plan.others, assumptions: state.plan.assumptions }, D, state.c).value; }
+  function baseCeil(year) { return E.bare(year, state.plan, D, state.c, state.lever).value; }
   function snap(v) { return Math.round(v * 10) / 10; }
 
   // ---------------------------------------------------------------- asks (forward mode)
   function renderAsks() {
     var box = clear($("asks"));
-    state.plan.asks.slice().sort(function (a, b) { return a.year - b.year; }).forEach(function (a) {
-      var c = cap(a.year), reach = E.reach(a.year, state.plan, D, state.c).value;
+    askList().slice().sort(function (a, b) { return a.year - b.year; }).forEach(function (a) {
+      var c = cap(a.year), reach = E.reach(a.year, state.plan, D, state.c, state.lever).value;
       var max = Math.max(reach, c.value, a.gw);
       var over = a.gw > c.value + 0.05;
       var range = h("input", { type: "range", min: "0", max: String(snap(max + 0.05)), step: "0.1", value: String(Math.min(a.gw, max)), "aria-label": "GW built in " + a.year });
@@ -74,7 +79,7 @@
         h("span", { text: "Could reach " + fmt(reach) + " GW" }),
         over ? h("span", { class: "warn", text: "Asks " + fmt(a.gw - c.value) + " GW above the ceiling" }) : null,
         (function () { var op = c.value > baseCeil(a.year) + 1e-6; var b = h("button", { class: "quiet lockbtn" + (op ? " open" : ""), type: "button", "aria-label": (op ? "Unlocked: " : "Locked: ") + a.year + ". Open the details of the ceiling", title: "Open the details of the ceiling for " + a.year, onclick: function () { state.year = a.year; state.stage = null; document.getElementById("colcard").scrollIntoView({ behavior: "smooth" }); render(); } }); b.appendChild(lockSvg(op)); b.appendChild(document.createTextNode(op ? "Opened" : "Locked")); return b; })(),
-        a.year === 2027 || D.meta.marked_years.indexOf(a.year) >= 0 ? null : h("button", { class: "quiet", type: "button", text: "Remove", onclick: function () { state.plan.asks = state.plan.asks.filter(function (x) { return x !== a; }); render(); } })]);
+        a.year === 2027 || D.meta.marked_years.indexOf(a.year) >= 0 ? null : h("button", { class: "quiet", type: "button", text: "Remove", onclick: function () { state.plan.asks[state.lever] = askList().filter(function (x) { return x !== a; }); render(); } })]);
       box.appendChild(h("div", { class: "ask" + (over ? " over" : "") }, [h("span", { class: "yr", text: String(a.year) }), track, num, meta]));
     });
     if (state.note) { box.appendChild(h("div", { class: "err", text: state.note })); state.note = null; }
@@ -86,7 +91,7 @@
     if (!sol) return;
     var T = sol.target;
     var items = [];
-    items.push(h("p", { text: "Target: " + fmt(T.gw) + " GW in " + T.year + ". With no easing actions the ceiling in " + T.year + " is " + fmt(sol.before.value) + " GW, set by " + sol.before.binding_name.toLowerCase() + "." }));
+    items.push(h("p", { text: "Target: " + fmt(T.gw) + " GW of " + LV(T.lever).name.toLowerCase() + " in " + T.year + ". With the plan as it is, the ceiling in " + T.year + " is " + fmt(sol.before.value) + " GW, set by " + sol.before.binding_name.toLowerCase() + "." }));
     if (sol.res.added.length) {
       var ul = h("ul");
       sol.res.added.forEach(function (a) {
@@ -105,9 +110,10 @@
     items.push(h("p", { text: sol.res.met ? "With these actions the ceiling in " + T.year + " is " + fmt(sol.res.ceiling.value) + " GW, which reaches the target." : "With the actions that could start in time, the ceiling in " + T.year + " is " + fmt(sol.res.ceiling.value) + " GW, " + fmt(T.gw - sol.res.ceiling.value) + " GW short of the target. It is set by " + sol.res.ceiling.binding_name.toLowerCase() + ". " + (sol.res.note || "") }));
     items.push(h("div", { class: "row" }, [h("button", { type: "button", text: "Put these actions in the plan", onclick: function () {
       state.plan.actions = sol.res.plan.actions.map(function (e) { return Object.assign({}, e); });
-      var ex = state.plan.asks.filter(function (a) { return a.year === T.year; })[0];
-      var allowed = snap(E.ceiling(T.year, state.plan, D, state.c).value);
-      if (ex) ex.gw = Math.min(T.gw, allowed); else state.plan.asks.push({ year: T.year, gw: Math.min(T.gw, allowed) });
+      state.lever = T.lever;
+      var ex = askList().filter(function (a) { return a.year === T.year; })[0];
+      var allowed = snap(E.ceiling(T.year, state.plan, D, state.c, T.lever).value);
+      if (ex) ex.gw = Math.min(T.gw, allowed); else askList().push({ year: T.year, gw: Math.min(T.gw, allowed) });
       state.mode = "forward"; state.year = T.year; state.solution = null; render();
     } })]));
     items.forEach(function (i) { out.appendChild(i); });
@@ -129,7 +135,7 @@
       var ly = E.landYear(act, e.start, state.c);
       box.appendChild(h("div", { class: "action" }, [
         h("div", { class: "top" }, [h("strong", { text: act.name }), h("button", { class: "quiet", type: "button", text: "Remove", onclick: function () { state.plan.actions = state.plan.actions.filter(function (x) { return x !== e; }); render(); } })]),
-        h("div", { class: "hint", text: "Eases: " + st.name.toLowerCase() + ". Lands in " + (ly > D.meta.last_year ? "after " + D.meta.last_year : ly) + " (" + yr(act.lead[state.c]) + " years after the start)." }),
+        h("div", { class: "hint", text: "Eases: " + st.name.toLowerCase().replace(" (shared)", "") + (st.scope === "pool" ? " (shared by every lever)" : "") + ". Lands in " + (ly > D.meta.last_year ? "after " + D.meta.last_year : ly) + " (" + yr(act.lead[state.c]) + " years after the start)." }),
         h("div", { class: "nums", style: "grid-template-columns: repeat(2, minmax(0,1fr))" }, [
           h("label", { class: "field" }, [h("span", { text: "Start year" }), start]),
           amount ? h("label", { class: "field" }, [h("span", { text: "Amount (" + act.amount.unit + ")" }), amount]) : null])]));
@@ -149,16 +155,16 @@
 
   function renderCeil() {
     var yrs = E.years(D), W = 760, H = 330, m = { l: 48, r: 118, t: 14, b: 34 };
-    var runs = E.runAll(state.plan, D);
+    var runs = E.runAll(state.plan, D, state.lever), lv = LV();
     if (runs.errors.length) { clear($("ceilchart")).appendChild(h("div", { class: "err", text: runs.errors.join(" ") })); return; }
     var mid = runs.cases.mid, hard = runs.cases.hard, easy = runs.cases.easy;
-    var reachS = yrs.map(function (y) { return E.reach(y, state.plan, D, state.c).value; });
-    var asks = E.askSeries(state.plan, D);
-    var top = Math.max.apply(null, reachS.concat(asks ? asks.map(function (a) { return a.gw; }) : [0], [D.baseline_gw]));
+    var reachS = yrs.map(function (y) { return E.reach(y, state.plan, D, state.c, state.lever).value; });
+    var asks = E.askSeries(state.plan, D, state.lever);
+    var top = Math.max.apply(null, reachS.concat(asks ? asks.map(function (a) { return a.gw; }) : [0], [lv.baseline_gw]));
     var ymax = niceMax(top * 1.05);
     var x = function (y) { return m.l + (y - yrs[0]) / (yrs.length) * (W - m.l - m.r); };
     var yy = function (v) { return H - m.b - v / ymax * (H - m.t - m.b); };
-    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Yearly ceiling for US utility solar, 2027 to 2040, with the plan's asks" });
+    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Yearly ceiling for " + lv.name + ", 2027 to 2040, with the plan's asks" });
     for (var g = 0; g <= 4; g++) {
       var v = ymax * g / 4;
       svg.appendChild(s("line", { x1: m.l, x2: W - m.r, y1: yy(v), y2: yy(v), stroke: "var(--grid)" }));
@@ -176,8 +182,8 @@
     svg.appendChild(s("path", { d: stepPath(xs, reachS.map(yy), xs[0], x1), fill: "none", stroke: "var(--axis)", "stroke-dasharray": "5 4", "stroke-width": 1.5 }));
     svg.appendChild(s("path", { d: stepPath(xs, mid.map(function (r) { return yy(r.value); }), xs[0], x1), fill: "none", stroke: "var(--s1)", "stroke-width": 2.5 }));
     // the 2025 count as a reference line
-    svg.appendChild(s("line", { x1: m.l, x2: x1, y1: yy(D.baseline_gw), y2: yy(D.baseline_gw), stroke: "var(--muted)", "stroke-dasharray": "2 3" }));
-    svg.appendChild(s("text", { x: m.l + 4, y: yy(D.baseline_gw) + 14, text: "2025 count " + fmt(D.baseline_gw) + " (Berkeley Lab)" }));
+    svg.appendChild(s("line", { x1: m.l, x2: x1, y1: yy(lv.baseline_gw), y2: yy(lv.baseline_gw), stroke: "var(--muted)", "stroke-dasharray": "2 3" }));
+    svg.appendChild(s("text", { x: m.l + 4, y: yy(lv.baseline_gw) + 14, text: "2025 count " + fmt(lv.baseline_gw) }));
     svg.appendChild(s("text", { x: x1 + 6, y: yy(mid[mid.length - 1].value) - 6, fill: "var(--s1)", style: "fill:var(--s1);font-weight:600", text: "Ceiling " + fmt(mid[mid.length - 1].value) }));
     svg.appendChild(s("text", { x: x1 + 6, y: yy(reachS[reachS.length - 1]) - 4, text: "Could reach " + fmt(reachS[reachS.length - 1]) }));
     // landing marks along the axis
@@ -190,7 +196,7 @@
     if (asks) {
       var d = ""; asks.forEach(function (a, i) { d += (i ? "L" : "M") + (xs[i] + (W - m.l - m.r) / yrs.length / 2) + "," + yy(a.gw); });
       svg.appendChild(s("path", { d: d, fill: "none", stroke: "var(--s2)", "stroke-width": 2 }));
-      state.plan.asks.forEach(function (a) { svg.appendChild(s("circle", { cx: x(a.year) + (W - m.l - m.r) / yrs.length / 2, cy: yy(a.gw), r: 4.5, fill: "var(--s2)", stroke: "var(--card)", "stroke-width": 1.5 })); });
+      askList().forEach(function (a) { svg.appendChild(s("circle", { cx: x(a.year) + (W - m.l - m.r) / yrs.length / 2, cy: yy(a.gw), r: 4.5, fill: "var(--s2)", stroke: "var(--card)", "stroke-width": 1.5 })); });
       svg.appendChild(s("text", { x: x1 + 6, y: yy(asks[asks.length - 1].gw) + 8, style: "fill:var(--s2);font-weight:600", text: "Asked " + fmt(asks[asks.length - 1].gw) }));
     }
     // selected year
@@ -208,7 +214,7 @@
       var sw = k[2] === "box" ? h("i", { class: "swatch", style: "background:" + k[0] + ";border:1px solid var(--axis)" }) : k[2] === "tri" ? h("i", { class: "swatch", style: "background:" + k[0] + ";clip-path:polygon(50% 0,0 100%,100% 100%)" }) : h("i", { class: k[2] === "dash" ? "key-dash" : "key-line", style: "border-color:" + k[0] });
       $("ceillegend").appendChild(h("span", {}, [sw, k[1]]));
     });
-    $("ceilnote").textContent = "Click a year to see its stages. The ceiling is modeled from the stage figures below; the 2025 line is the count (Lawrence Berkeley National Laboratory, plants over 5 MW). Where the asked line sits above the ceiling line, the plan asks for more than its stages allow.";
+    $("ceilnote").textContent = "Click a year to see its stages. The ceiling is modeled from the stage figures below; the dotted 2025 line is the count (see the sources below). Where the asked line sits above the ceiling line, the plan asks for more than its stages allow.";
   }
 
 
@@ -246,13 +252,13 @@
     var Y = state.year, cur = cap(Y), box = clear($("cols"));
     var rows = cur.stages.slice().sort(function (a, b) { return a.cap - b.cap; });
     var pinch = rows[0].id, next = rows[1] && rows[1].cap > rows[0].cap + 1e-9 ? rows[1].id : (rows[1] ? rows[1].id : null);
-    if (!state.stage || !byId(D.stages, state.stage)) state.stage = pinch;
-    $("colh").textContent = "Open the ceiling for " + Y;
-    var reach = E.reach(Y, state.plan, D, state.c).value, op = cur.value > baseCeil(Y) + 1e-6;
-    var ask = E.askSeries(state.plan, D);
+    if (!state.stage || !cur.stages.some(function (r) { return r.id === state.stage; })) state.stage = pinch;
+    $("colh").textContent = "Open the ceiling: " + LV().name.toLowerCase() + ", " + Y;
+    var reach = E.reach(Y, state.plan, D, state.c, state.lever).value, op = cur.value > baseCeil(Y) + 1e-6;
+    var ask = E.askSeries(state.plan, D, state.lever);
     var askNow = ask ? ask[Y - D.meta.first_year].gw : null;
     // column 1
-    var c1 = h("div", {}, [h("h3", { text: "1 · The year" }), h("div", { style: "font-family:var(--display);font-size:1.6rem;font-weight:600", text: String(Y) }),
+    var c1 = h("div", {}, [h("h3", { text: "1 · The lever and year" }), h("div", { class: "small", text: LV().name }), h("div", { style: "font-family:var(--display);font-size:1.6rem;font-weight:600", text: String(Y) }),
       h("div", { class: "kv" }, []), h("div", { text: "Ceiling " + fmt(cur.value) + " GW a year" }), h("div", { class: "small", text: "Most it could reach with every action started in " + D.meta.first_year + ": " + fmt(reach) + " GW" }),
       askNow != null ? h("div", { class: "small", text: "The plan asks " + fmt(askNow) + " GW" }) : null]);
     var lk = h("div", { class: "lockbtn" + (op ? " open" : ""), style: "border:1px solid var(--line);align-self:flex-start" }); lk.appendChild(lockSvg(op)); lk.appendChild(document.createTextNode(op ? "Opened by actions in the plan" : "Locked at today's stages")); c1.appendChild(lk);
@@ -261,7 +267,7 @@
     var max = niceMax(Math.max.apply(null, rows.map(function (r) { return r.cap; })) * 1.05);
     var c2 = h("div", {}, [h("h3", { text: "2 · The stages, one scale (GW a year)" })]);
     cur.stages.forEach(function (r) {
-      var st = byId(D.stages, r.id), isP = r.id === pinch, isN = r.id === next, assumed = st.multiple.basis === "assumed" && r.id !== "connection";
+      var st = byId(D.stages, r.id), isP = r.id === pinch, isN = r.id === next, assumed = st.multiple.basis === "assumed";
       var n = state.plan.actions.filter(function (e) { return byId(D.actions, e.action).stage === r.id; }).length;
       var svg = s("svg", { viewBox: "0 0 100 14", preserveAspectRatio: "none", "aria-hidden": "true" });
       svg.appendChild(s("rect", { x: 0, y: 0, width: 100, height: 14, fill: "var(--grid)" }));
@@ -269,23 +275,23 @@
       if (assumed) svg.appendChild(s("rect", { x: 0, y: 1, width: Math.max(.5, r.cap / max * 100), height: 12, fill: "url(#hatch-assumed)" }));
       svg.appendChild(s("line", { x1: cur.value / max * 100, x2: cur.value / max * 100, y1: 0, y2: 14, stroke: "var(--ink)", "stroke-width": .6, "vector-effect": "non-scaling-stroke" }));
       var b = h("button", { type: "button", class: "srow", "aria-pressed": String(r.id === state.stage), onclick: function () { state.stage = r.id; render(); } }, [
-        h("div", { class: "top" }, [h("span", { text: r.name }), h("span", { text: fmt(r.cap) })]),
+        h("div", { class: "top" }, [h("span", { text: r.name.replace(" (shared)", "") + (r.shared ? " · shared" : "") }), h("span", { text: fmt(r.cap) })]),
         svg,
-        h("div", { class: "top" }, [h("span", { class: "tag" + (isP ? "" : " next"), text: isP ? "Pinch point" : isN ? "Next pinch, after this is eased" : "" }), h("span", { class: "small", text: (assumed ? "placeholder" : st.multiple.basis) + (n ? " · " + n + " action" + (n > 1 ? "s" : "") + " in plan" : "") })])]);
+        h("div", { class: "top" }, [h("span", { class: "tag" + (isP ? "" : " next"), text: isP ? "Pinch point" : isN ? "Next pinch, after this is eased" : "" }), h("span", { class: "small", text: (r.shared ? "left for this lever · " : "") + (assumed ? "placeholder" : st.multiple.basis) + (n ? " · " + n + " action" + (n > 1 ? "s" : "") + " in plan" : "") })])]);
       c2.appendChild(b);
     });
-    c2.appendChild(h("div", { class: "small", text: "The dark line marks the ceiling. Hatched bars rest on a placeholder. Faded bars are not binding in " + Y + "." }));
+    c2.appendChild(h("div", { class: "small", text: "Shared stages show what is left for this lever after the levers ahead of it in the priority order take what they ask. The dark line marks the ceiling. Hatched bars rest on a placeholder." }));
     box.appendChild(c2);
     // column 3: actions for the selected stage
     var st = byId(D.stages, state.stage), acts = D.actions.filter(function (a) { return a.stage === st.id; });
-    var c3 = h("div", {}, [h("h3", { text: "3 · What can ease " + st.name.toLowerCase() + ", and who does the work" })]);
-    if (st.id !== pinch) c3.appendChild(h("div", { class: "mode-note", text: st.name + " is not the pinch point in " + Y + ". Easing it changes the ceiling only after " + byId(D.stages, pinch).name.toLowerCase() + " is eased." }));
+    var c3 = h("div", {}, [h("h3", { text: "3 · What can ease " + st.name.toLowerCase().replace(" (shared)", "") + ", and who does the work" })]);
+    if (st.id !== pinch) c3.appendChild(h("div", { class: "mode-note", text: st.name.replace(" (shared)", "") + " is not the pinch point for " + LV().name.toLowerCase() + " in " + Y + ". Easing it changes this ceiling only after " + byId(D.stages, pinch).name.replace(" (shared)", "").toLowerCase() + " is eased." + (st.scope === "pool" ? " It does help the other levers that use it." : "") }));
     if (!acts.length) c3.appendChild(h("p", { class: "sub", text: st.id === "factories" ? "No easing action is offered: world factory capacity is about " + fmt(st.multiple.value, 1) + " times what was shipped in 2025 (counted)." : "No easing action is defined for this stage." }));
     acts.forEach(function (a) {
       var inPlan = state.plan.actions.filter(function (e) { return e.action === a.id; })[0];
       var pv = state.preview[a.id] || (state.preview[a.id] = { start: D.meta.first_year, amount: a.amount ? a.amount.default : null });
       var startY = inPlan ? inPlan.start : pv.start, amt = a.amount ? (inPlan ? E.amountOf(a, inPlan) : pv.amount) : null;
-      var fw = E.forward(state.plan, D, state.c, a.id, startY, amt), row = fw.rows[Y - D.meta.first_year];
+      var fw = E.forward(state.plan, D, state.c, state.lever, a.id, startY, amt), row = fw.rows[Y - D.meta.first_year];
       var land = fw.lands, lands = land > D.meta.last_year ? "after " + D.meta.last_year : String(land);
       var pm = h("button", { type: "button", class: "pm", "aria-label": (inPlan ? "Take out " : "Put in the plan: ") + a.name, title: inPlan ? "Take out of the plan" : "Put in the plan", text: inPlan ? "−" : "+", onclick: function () {
         if (inPlan) state.plan.actions = state.plan.actions.filter(function (e) { return e !== inPlan; }); else state.plan.actions.push({ action: a.id, start: pv.start, amount: a.amount ? pv.amount : null });
@@ -331,7 +337,7 @@
   }
 
   function renderTimeline() {
-    var T = state.mode === "backward" && state.solution ? state.solution.target : { year: state.year, gw: null };
+    var T = state.mode === "backward" && state.solution ? state.solution.target : { lever: state.lever, year: state.year, gw: null };
     var plan = state.mode === "backward" && state.solution ? state.solution.res.plan : state.plan;
     var rows = E.startBy(T, plan, D, state.c), first = D.meta.first_year;
     var minL = Math.min.apply(null, rows.filter(function (r) { return r.kind === "project" && !r.unknown; }).map(function (r) { return r.start_by; }).concat([first - 1]));
@@ -374,15 +380,17 @@
 
   // ---------------------------------------------------------------- stage cards
   function renderStageCards() {
-    var box = clear($("stagecards")), bind = cap(state.year).binding;
-    D.stages.forEach(function (st) {
-      var row = cap(state.year).stages.filter(function (r) { return r.id === st.id; })[0];
+    var box = clear($("stagecards")), cur = cap(state.year), bind = cur.binding;
+    var order = D.stages.slice().sort(function (a, b) { return (a.scope === "pool" ? 0 : 1) - (b.scope === "pool" ? 0 : 1); });
+    order.forEach(function (st) {
+      var row = cur.stages.filter(function (r) { return r.id === st.id; })[0];
       var card = h("div", { class: "stagecard" + (st.id === bind ? " binding" : "") });
-      card.appendChild(h("h3", {}, [h("span", { text: st.name }), pill(st.multiple.basis), h("span", { class: "label", text: fmt(row.cap) + " GW a year in " + state.year + (st.id === bind ? ", the tightest stage that year" : "") })]));
+      var scopeTxt = st.scope === "pool" ? "shared by " + D.levers.filter(function (l) { return st.use[l.id] != null; }).map(function (l) { return l.name.toLowerCase(); }).join(", ") : "only " + LV(st.lever).name.toLowerCase();
+      card.appendChild(h("h3", {}, [h("span", { text: st.name.replace(" (shared)", "") }), pill(st.multiple.basis), h("span", { class: "label", text: scopeTxt + (row ? " · " + fmt(row.cap) + " GW left for " + LV().name.toLowerCase() + " in " + state.year + (st.id === bind ? ", the tightest" : "") : "") })]));
       var kv = h("dl", { class: "kv" });
       function add(k, v) { kv.appendChild(h("dt", { text: k })); kv.appendChild(h("dd", {}, Array.isArray(v) ? v : [v])); }
-      var multTxt = st.id === "connection" ? "the 2025 count" : (st.multiple.basis === "assumed" ? fmt(multOf(st), 2) + " times the 2025 count (placeholder)" : fmt(st.multiple.value, 2) + " times the 2025 count");
-      add("Starting capacity", fmt(D.baseline_gw * multOf(st)) + " GW a year: " + multTxt + ". " + st.multiple.how);
+      var multTxt = st.multiple.value === 1 && st.multiple.basis === "counted" ? "the 2025 count" : (st.multiple.basis === "assumed" ? fmt(multOf(st), 2) + " times the 2025 count (placeholder)" : fmt(st.multiple.value, 2) + " times the 2025 count");
+      add("Starting capacity", fmt(st.floor * multOf(st)) + " " + st.unit + ": " + multTxt + (st.scope === "pool" ? " (the 2025 additions of all levers added up)" : "") + ". " + st.multiple.how);
       if (st.growth.value) add("Yearly growth", fmt(st.growth.value * 100, 2) + "% (" + st.growth.basis + "). " + st.growth.how);
       add("Lead time for a new project", st.project_lead ? [document.createTextNode(["shorter " + yr(st.project_lead.easy), "middle " + yr(st.project_lead.mid), "longer " + yr(st.project_lead.hard)].join(" · ") + " years "), pill(st.project_lead.basis), document.createTextNode(" " + st.project_lead.how)] : "Unknown: no figure found.");
       card.appendChild(kv);
@@ -394,7 +402,7 @@
       });
       ev.appendChild(evb); card.appendChild(ev);
       var acts = D.actions.filter(function (a) { return a.stage === st.id; });
-      if (!acts.length) card.appendChild(h("p", { class: "sub", text: st.id === "factories" ? "No easing action is offered. At about " + fmt(st.multiple.value, 1) + " times the 2025 count this stage is not the tight one; module factories world-wide could make more than twice what was shipped." : "No easing action is defined for this stage." }));
+      if (!acts.length) card.appendChild(h("p", { class: "sub", text: st.id === "solar_factories" ? "No easing action is offered. At about " + fmt(st.multiple.value, 1) + " times the 2025 count this stage is not the tight one; module factories world-wide could make more than twice what was shipped." : "No easing action is defined for this stage. Someone who works in it can open it." }));
       acts.forEach(function (a) { card.appendChild(actionBlock(a)); });
       card.appendChild(careersBlock(st, false));
       box.appendChild(card);
@@ -423,9 +431,10 @@
     var amt = a.amount ? h("input", { type: "number", min: String(a.amount.min), max: String(a.amount.max), step: String(a.amount.step), value: String(pv.amount), style: "width:90px", "aria-label": a.amount.unit }) : null;
     start.addEventListener("change", function () { pv.start = Math.round(+start.value); render(); });
     if (amt) amt.addEventListener("change", function () { pv.amount = +amt.value; render(); });
-    var fw = E.forward(state.plan, D, state.c, a.id, inPlan ? inPlan.start : pv.start, a.amount ? (inPlan ? E.amountOf(a, inPlan) : pv.amount) : null);
+    var stg = byId(D.stages, a.stage), fl = stg.scope === "lever" ? stg.lever : state.lever;
+    var fw = E.forward(state.plan, D, state.c, fl, a.id, inPlan ? inPlan.start : pv.start, a.amount ? (inPlan ? E.amountOf(a, inPlan) : pv.amount) : null);
     var marked = D.meta.marked_years.map(function (y) { var r = fw.rows.filter(function (q) { return q.year === y; })[0]; return y + ": " + fmt(r.before) + " to " + fmt(r.after); });
-    box.appendChild(h("div", { class: "fwd", text: (inPlan ? "In the plan. " : "If started in " + (inPlan ? inPlan.start : pv.start) + ": ") + "lands in " + (fw.lands > D.meta.last_year ? "after " + D.meta.last_year : fw.lands) + ". Ceiling, " + marked.join("; ") + " GW." + (a.stage === "x" ? "" : " A stage that is not the tightest changes nothing until the tighter ones are eased.") }));
+    box.appendChild(h("div", { class: "fwd", text: (inPlan ? "In the plan. " : "If started in " + (inPlan ? inPlan.start : pv.start) + ": ") + "lands in " + (fw.lands > D.meta.last_year ? "after " + D.meta.last_year : fw.lands) + ". Ceiling for " + LV(fl).name.toLowerCase() + ", " + marked.join("; ") + " GW. A stage that is not the tightest changes nothing until the tighter ones are eased." }));
     box.appendChild(h("div", { class: "row" }, [
       h("label", { class: "field", style: "flex-direction:row;gap:6px;align-items:center" }, [h("span", { text: "Start year" }), start]),
       amt ? h("label", { class: "field", style: "flex-direction:row;gap:6px;align-items:center" }, [h("span", { text: a.amount.unit }), amt]) : null,
@@ -437,12 +446,29 @@
   // ---------------------------------------------------------------- pools, assumptions, gaps, figures
   function renderPools() {
     var box = clear($("pools"));
+    // priority
+    var pr = h("div", { class: "stagecard" }, [h("h3", { text: "Order the levers are served" }), h("p", { class: "sub", text: "The lever at the top sees the whole pool, so its ceiling is highest. Each lever then takes what it asks (or its ceiling, if lower) and the next sees what is left. This order is a modeling choice, not a finding. Move a lever up to see the others' ceilings fall." })]);
+    state.plan.priority.forEach(function (id, i) {
+      pr.appendChild(h("div", { class: "row" }, [h("span", { style: "width:20px", text: String(i + 1) }), h("strong", { style: "min-width:150px", text: LV(id).name }),
+        h("button", { class: "quiet", type: "button", text: "Up", disabled: i === 0, "aria-label": "Move " + LV(id).name + " up", onclick: function () { var p = state.plan.priority; p.splice(i - 1, 0, p.splice(i, 1)[0]); render(); } }),
+        h("button", { class: "quiet", type: "button", text: "Down", disabled: i === state.plan.priority.length - 1, "aria-label": "Move " + LV(id).name + " down", onclick: function () { var p = state.plan.priority; p.splice(i + 1, 0, p.splice(i, 1)[0]); render(); } })]));
+    });
+    box.appendChild(pr);
     E.ledger(state.plan, D, state.c).forEach(function (L) {
+      var st = byId(D.stages, L.pool.id);
       var inp = h("input", { type: "number", min: "0", max: "95", step: "5", value: String(Math.round((state.plan.others[L.pool.id] || 0) * 100)), style: "width:80px", "aria-label": "Share taken by other uses, percent" });
       inp.addEventListener("change", function () { state.plan.others[L.pool.id] = Math.max(0, Math.min(95, +inp.value || 0)) / 100; render(); });
-      var t = h("table", {}, [h("tr", {}, [h("th", { text: "Year" }), h("th", { class: "n", text: "Pool, in GW of solar" }), h("th", { class: "n", text: "Other uses" }), h("th", { class: "n", text: "Left for solar" })])]);
-      L.rows.filter(function (r) { return D.meta.marked_years.indexOf(r.year) >= 0 || r.year === state.year; }).forEach(function (r) { t.appendChild(h("tr", {}, [h("td", { text: String(r.year) }), h("td", { class: "n", text: fmt(r.pool_gw) }), h("td", { class: "n", text: fmt(r.others_gw) }), h("td", { class: "n", text: fmt(r.left_gw) })])); });
-      box.appendChild(h("div", { class: "stagecard" }, [h("h3", { text: L.pool.name }), h("p", { class: "sub", text: L.pool.how }),
+      var head = [h("th", { text: "Year" }), h("th", { class: "n", text: "Pool" }), h("th", { class: "n", text: "Other uses" })];
+      D.levers.forEach(function (l) { head.push(h("th", { class: "n", text: l.name.replace("Utility-scale ", "").replace("Grid ", "").replace("Onshore ", "") + " takes" })); });
+      head.push(h("th", { class: "n", text: "Left" }));
+      var t = h("table", {}, [h("tr", {}, head)]);
+      L.rows.filter(function (r) { return D.meta.marked_years.indexOf(r.year) >= 0 || r.year === state.year; }).forEach(function (r) {
+        var cells = [h("td", { text: String(r.year) }), h("td", { class: "n", text: fmt(r.pool) }), h("td", { class: "n", text: fmt(r.others) })];
+        D.levers.forEach(function (l) { cells.push(h("td", { class: "n", text: r.draws[l.id] != null ? fmt(r.draws[l.id]) : "n/a" })); });
+        cells.push(h("td", { class: "n", text: fmt(r.left) }));
+        t.appendChild(h("tr", {}, cells));
+      });
+      box.appendChild(h("div", { class: "stagecard" }, [h("h3", { text: L.pool.name }), h("p", { class: "sub", text: L.pool.how + " Unit: " + L.pool.unit + "." }),
         h("label", { class: "field", style: "flex-direction:row;gap:8px;align-items:center" }, [h("span", { text: "Share taken by other uses (%), assumed" }), inp]), h("div", { class: "scroll" }, [t])]));
     });
   }
@@ -467,10 +493,11 @@
   }
 
   // ---------------------------------------------------------------- plan text
-  function planText() { return JSON.stringify({ version: 1, region: "us", lever: "utility_solar", asks: state.plan.asks, actions: state.plan.actions, others: state.plan.others, assumptions: state.plan.assumptions }, null, 1); }
+  function planText() { return JSON.stringify({ version: 2, region: "us", asks: state.plan.asks, priority: state.plan.priority, actions: state.plan.actions, others: state.plan.others, assumptions: state.plan.assumptions }, null, 1); }
 
   function render() {
     seg($("mode"), [["forward", "Set asks by year"], ["backward", "Work backward from a target"]], function () { return state.mode; }, function (v) { state.mode = v; });
+    seg($("lever"), D.levers.map(function (l) { return [l.id, l.name]; }), function () { return state.lever; }, function (v) { state.lever = v; state.solution = null; state.stage = null; });
     seg($("case"), CASES, function () { return state.c; }, function (v) { state.c = v; state.solution = null; });
     var sel = $("year"); if (!sel.options.length) E.years(D).forEach(function (y) { sel.appendChild(h("option", { value: String(y), text: String(y) })); });
     sel.value = String(state.year);
@@ -489,20 +516,20 @@
     $("addyear").addEventListener("click", function () {
       var y = Math.round(+$("newyear").value);
       if (!(y >= D.meta.first_year && y <= D.meta.last_year)) { state.note = "Pick a year from " + D.meta.first_year + " to " + D.meta.last_year + "."; return render(); }
-      if (!state.plan.asks.some(function (a) { return a.year === y; })) state.plan.asks.push({ year: y, gw: snap(Math.min(E.askSeries(state.plan, D)[y - D.meta.first_year].gw, cap(y).value)) });
+      if (!askList().some(function (a) { return a.year === y; })) askList().push({ year: y, gw: snap(Math.min(E.askAt(state.plan, LV(), y), cap(y).value)) });
       state.year = y; render();
     });
     $("solve").addEventListener("click", function () {
-      var T = { year: Math.round(+$("tyear").value), gw: +$("tgw").value };
+      var T = { lever: state.lever, year: Math.round(+$("tyear").value), gw: +$("tgw").value };
       if (!(T.year >= D.meta.first_year && T.year <= D.meta.last_year && T.gw >= 0)) { $("solution").textContent = "Pick a target year from " + D.meta.first_year + " to " + D.meta.last_year + " and an amount of zero or more."; return; }
-      var base = { asks: state.plan.asks, others: state.plan.others, assumptions: state.plan.assumptions, actions: state.plan.actions };
-      state.solution = { target: T, before: E.ceiling(T.year, base, D, state.c), res: E.backward(T, base, D, state.c, { rule: state.rule, schedule: state.sched }) };
+      var base = state.plan;
+      state.solution = { target: T, before: E.ceiling(T.year, base, D, state.c, T.lever), res: E.backward(T, base, D, state.c, { rule: state.rule, schedule: state.sched }) };
       state.year = T.year; render();
     });
     $("copy").addEventListener("click", function () { var ta = $("plantext"); ta.select(); try { document.execCommand("copy"); $("copymsg").textContent = "Copied."; } catch (e) { $("copymsg").textContent = "Select the text and copy it."; } });
     $("load").addEventListener("click", function () {
       try {
-        var p = JSON.parse($("plantext").value), plan = { asks: p.asks || [], actions: p.actions || [], others: Object.assign({ transformers: 0, electricians: 0 }, p.others || {}), assumptions: p.assumptions || {} };
+        var p = JSON.parse($("plantext").value), plan = { asks: Object.assign(fresh().plan.asks, p.asks || {}), priority: p.priority || D.levers.map(function (l) { return l.id; }), actions: p.actions || [], others: Object.assign(fresh().plan.others, p.others || {}), assumptions: p.assumptions || {} };
         var errs = E.validatePlan(plan, D);
         if (errs.length) { $("copymsg").textContent = errs[0]; return; }
         state.plan = plan; state.solution = null; $("copymsg").textContent = "Loaded."; render();

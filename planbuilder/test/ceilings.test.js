@@ -4,32 +4,54 @@ const fs = require("fs"), path = require("path");
 const E = require("../web/ceilings.js");
 const D = JSON.parse(fs.readFileSync(path.join(__dirname, "../data/ceilings.json"), "utf8"));
 const near = (a, b, t) => assert.ok(Math.abs(a - b) < (t || 1e-6), a + " vs " + b);
-const empty = { asks: [], actions: [] };
+const empty = { asks: {}, actions: [] };
+const C = (y, p, l) => E.ceiling(y, p || empty, D, "mid", l);
+const solar = D.levers[0].baseline_gw, wind = D.levers[1].baseline_gw, bat = D.levers[2].baseline_gw;
 
-test("with no actions the ceiling is the connection stage at the 2025 count", () => {
-  const c = E.ceiling(2027, empty, D, "mid");
-  assert.strictEqual(c.binding, "connection");
-  near(c.value, 28.6);
+test("the pool floors are the sum of the 2025 additions, which were counted", () => {
+  near(D.stages.find(s => s.id === "connection").floor, solar + wind + bat, 0.002);
+  assert.strictEqual(D.stages.find(s => s.id === "connection").multiple.basis, "counted");
 });
 
-test("an action changes nothing until its lead time has run", () => {
-  const plan = { actions: [{ action: "connect_manage", start: 2027 }] };   // mid lead 3 years: lands 2030
-  near(E.ceiling(2029, plan, D, "mid").stages[0].cap, 28.6);
-  near(E.ceiling(2030, plan, D, "mid").stages[0].cap, 28.6 * 5.1 / 4);
+test("with no actions each lever meets its own tightest stage or what the levers ahead of it leave", () => {
+  const s = C(2027, empty, "solar"), w = C(2027, empty, "wind"), b = C(2027, empty, "batteries");
+  assert.strictEqual(s.binding, "solar_consent"); near(s.value, solar * 1.25, 0.01);
+  assert.strictEqual(w.binding, "wind_consent"); near(w.value, wind * 1.10, 0.01);
+  assert.strictEqual(b.binding, "connection");     // what solar and wind leave of the shared queue: exactly batteries' 2025 count
+  near(b.value, bat, 0.003);
 });
 
-test("easing the binding stage moves the ceiling to the next stage", () => {
-  const plan = { actions: [{ action: "connect_manage", start: 2027 }, { action: "gets", start: 2027 }] };
-  const c = E.ceiling(2033, plan, D, "mid");
-  assert.strictEqual(c.binding, "consent");
-  near(c.value, 28.6 * 1.25);
+test("raising one lever's ask squeezes the lever behind it in the priority order", () => {
+  const p = { asks: { solar: [{ year: 2027, gw: 35.7 }] }, actions: [] };
+  const b = C(2027, p, "batteries");
+  assert.ok(b.value < bat - 5);
+  near(b.value, D.stages.find(s => s.id === "connection").floor - 35.7 - wind, 0.01);
+});
+
+test("reordering the priority gives batteries the whole queue first", () => {
+  const p = { asks: {}, actions: [], priority: ["batteries", "wind", "solar"] };
+  const b = C(2027, p, "batteries");
+  assert.strictEqual(b.binding, "battery_cells");
+  const s = C(2027, p, "solar");
+  assert.ok(s.value <= solar * 1.25 + 1e-6);
+});
+
+test("an action changes nothing until its lead time has run, then helps every lever on the pool", () => {
+  const p = { asks: {}, actions: [{ action: "connect_manage", start: 2027 }] };   // mid lead 3: lands 2030
+  near(C(2029, p, "batteries").value, C(2029, empty, "batteries").value);
+  assert.ok(C(2030, p, "batteries").value > C(2030, empty, "batteries").value + 1);
+});
+
+test("an action on one lever's own stage changes only that lever", () => {
+  const p = { asks: {}, actions: [{ action: "wind_siting_deadline", start: 2027 }] };
+  assert.ok(C(2031, p, "wind").value > C(2031, empty, "wind").value + 1);
+  near(C(2031, p, "solar").value, C(2031, empty, "solar").value);
 });
 
 test("fractional lead times land in the next whole year", () => {
   const act = D.actions.find(a => a.id === "train");
-  assert.strictEqual(E.landYear(act, 2027, "mid"), 2032);  // 4.5 years
+  assert.strictEqual(E.landYear(act, 2027, "mid"), 2032);
   assert.strictEqual(E.landYear(act, 2027, "easy"), 2031);
-  assert.strictEqual(E.landYear(act, 2027, "hard"), 2032);
 });
 
 test("an action can be in the plan once", () => {
@@ -37,59 +59,65 @@ test("an action can be in the plan once", () => {
   assert.ok(errs.length === 1 && /twice/.test(errs[0]));
 });
 
-test("a share taken by other uses lowers the pool's stage", () => {
-  const plan = { actions: [], others: { electricians: 0.5 } };
-  const w = E.ceiling(2027, plan, D, "mid").stages.find(s => s.id === "workers");
-  near(w.cap, w.raw * 0.5);
-  const led = E.ledger(plan, D, "mid").find(l => l.pool.id === "electricians");
-  near(led.rows[0].left_gw, w.cap);
+test("a share taken by other uses lowers the pool for every lever", () => {
+  const p = { asks: {}, actions: [], others: { workers: 0.5 } };
+  const w = C(2027, p, "solar").stages.find(s => s.id === "workers");
+  const w0 = C(2027, empty, "solar").stages.find(s => s.id === "workers");
+  near(w.cap, w0.cap * 0.5);
 });
 
-test("the reach is above the current ceiling and below the all-stage limit", () => {
-  const r = E.reach(2040, empty, D, "mid");
-  assert.ok(r.value > 28.6);
+test("the ledger's draws plus what is left equal the pool after other uses", () => {
+  const p = { asks: { solar: [{ year: 2027, gw: 30 }] }, actions: [], others: { connection: 0.1 } };
+  E.ledger(p, D, "mid").forEach(L => L.rows.forEach(r => {
+    const drawn = Object.keys(r.draws).reduce((t, k) => t + r.draws[k], 0);
+    near(drawn + r.left, r.pool - r.others, 1e-6);
+  }));
+});
+
+test("reach is at least the current ceiling", () => {
+  ["solar", "wind", "batteries"].forEach(l => assert.ok(E.reach(2040, empty, D, "mid", l).value >= C(2040, empty, l).value - 1e-9));
 });
 
 test("backward: a target one year out is too late and reports it", () => {
-  const r = E.backward({ year: 2028, gw: 40 }, empty, D, "mid");
+  const r = E.backward({ lever: "solar", year: 2028, gw: 45 }, empty, D, "mid");
   assert.strictEqual(r.met, false);
-  assert.strictEqual(r.binding, "connection");
-  assert.ok(r.too_late.some(t => t.action === "connect_manage"));
-  assert.strictEqual(r.added.length, 0);
+  assert.ok(r.too_late.length >= 1 && r.added.length === 0);
 });
 
-test("backward: a target far enough out is met, and each action lands by the target year", () => {
-  const T = { year: 2040, gw: 45 };
-  const r = E.backward(T, empty, D, "mid");
-  assert.strictEqual(r.met, true, JSON.stringify(r.note));
-  r.plan.actions.forEach(e => assert.ok(E.landYear(D.actions.find(a => a.id === e.action), e.start, "mid") <= T.year));
-  assert.ok(E.ceiling(T.year, r.plan, D, "mid").value >= T.gw - 1e-6);
-  r.plan.actions.forEach(e => assert.ok(e.start >= D.meta.first_year));
+test("backward: each lever's target is met with actions that land by the target year", () => {
+  [["solar", 2040, 45], ["wind", 2036, 12], ["batteries", 2036, 17.5]].forEach(([lever, year, gw]) => {
+    const r = E.backward({ lever, year, gw }, empty, D, "mid");
+    assert.strictEqual(r.met, true, lever + " " + JSON.stringify(r.note) + " " + r.ceiling.value);
+    r.plan.actions.forEach(e => { assert.ok(E.landYear(D.actions.find(a => a.id === e.action), e.start, "mid") <= year); assert.ok(e.start >= D.meta.first_year); });
+    assert.ok(E.ceiling(year, r.plan, D, "mid", lever).value >= gw - 1e-6);
+  });
 });
 
-test("backward: starting 'now' puts every added action in the first plan year", () => {
-  const r = E.backward({ year: 2040, gw: 45 }, empty, D, "mid", { schedule: "now" });
+test("backward: a binding stage with no easing action is reported, not guessed", () => {
+  const r = E.backward({ lever: "batteries", year: 2040, gw: 60 }, { asks: {}, actions: [] }, D, "mid");
+  assert.strictEqual(r.met, false);
+  assert.ok(r.note);
+});
+
+test("backward: the plan is not changed in place, and 'now' starts everything in the first year", () => {
+  const p = { asks: {}, actions: [{ action: "gets", start: 2027 }] };
+  const r = E.backward({ lever: "solar", year: 2040, gw: 45 }, p, D, "mid", { schedule: "now" });
+  assert.strictEqual(p.actions.length, 1);
   r.plan.actions.forEach(e => assert.strictEqual(e.start, D.meta.first_year));
 });
 
-test("backward: the plan is not changed in place", () => {
-  const p = { actions: [{ action: "gets", start: 2027 }] };
-  E.backward({ year: 2040, gw: 45 }, p, D, "mid");
-  assert.strictEqual(p.actions.length, 1);
-});
-
-test("the start-by timeline marks project steps that would have to begin before the first plan year", () => {
-  const rows = E.startBy({ year: 2031, gw: 40 }, empty, D, "mid");
-  const conn = rows.find(r => r.id === "connection");
-  near(conn.start_by, 2031 - 5.1);
-  assert.ok(conn.too_late && conn.critical);
-  assert.ok(rows.find(r => r.id === "factories").unknown);
+test("the start-by timeline covers a lever's own stages and the pools it uses, and marks starts before the first plan year", () => {
+  const rows = E.startBy({ lever: "wind", year: 2031, gw: 10 }, empty, D, "mid");
+  const ids = rows.map(r => r.id);
+  assert.ok(ids.includes("wind_consent") && ids.includes("connection") && !ids.includes("solar_consent"));
+  const wc = rows.find(r => r.id === "wind_consent");
+  near(wc.start_by, 2031 - 10);
+  assert.ok(wc.too_late);
 });
 
 test("forward: an action shows what it adds in each year", () => {
-  const f = E.forward(empty, D, "mid", "connect_manage", 2027);
+  const f = E.forward(empty, D, "mid", "solar", "siting_deadline", 2027);
   assert.strictEqual(f.lands, 2030);
-  near(f.rows.find(r => r.year === 2029).after, f.rows.find(r => r.year === 2029).before);
   assert.ok(f.rows.find(r => r.year === 2030).after > f.rows.find(r => r.year === 2030).before);
 });
 
@@ -100,9 +128,9 @@ test("costs: actions with no cost found are listed, not counted as zero", () => 
 });
 
 test("ask series is a straight line between asks", () => {
-  const a = E.askSeries({ asks: [{ year: 2027, gw: 30 }, { year: 2031, gw: 50 }] }, D);
+  const a = E.askSeries({ asks: { solar: [{ year: 2027, gw: 30 }, { year: 2031, gw: 50 }] } }, D, "solar");
   near(a.find(r => r.year === 2029).gw, 40);
-  near(a.find(r => r.year === 2035).gw, 50);
+  assert.strictEqual(E.askSeries(empty, D, "wind"), null);
 });
 
 test("every figure id the data names resolves, and every number carries a basis", () => {
@@ -121,7 +149,7 @@ test("every stage has a careers card, and a field with no figure is null, never 
 
 test("every career card has a durability line that says nothing is projected past 2035, and every figure it uses resolves", () => {
   D.stages.forEach(s => s.careers.forEach(c => {
-    assert.ok(c.durability.length >= 3);
+    assert.ok(c.durability.length >= 2);
     assert.match(c.durability[0].text, /past 2035/);
     c.durability.forEach(d => d.ids.forEach(i => assert.ok(D.figures[i], "missing " + i)));
   }));

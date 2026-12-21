@@ -426,6 +426,132 @@
    "url": "https://energynow.com/2026/05/data-center-rush-worsens-shortages-of-power-grid-workers/",
    "from": "workforce-equipment-scout/sources.json: reuters_grid_workers",
    "doesnt_settle": "A survey of employers, not a count of unfilled jobs."
+  },
+  "etc_onshore_wind_years": {
+   "value": [
+    10,
+    4.5
+   ],
+   "unit": "years, onshore wind planning and permitting, typical today vs expedited",
+   "basis": "estimated",
+   "who": "Energy Transitions Commission, indicative",
+   "published": "2023-01",
+   "url": "https://www.energy-transitions.org/wp-content/uploads/2023/01/Barriers_PlanningAndPermitting_vFinal.pdf",
+   "from": "permits-consent-scout/sources.json: etc_timelines",
+   "doesnt_settle": "An indicative 2023 estimate covering the whole planning and permitting span; not a count."
+  },
+  "sabin_wind_restrictions": {
+   "value": 539,
+   "unit": "of 888 US state and local siting restrictions that cover wind (416 wind only, 123 wind and solar)",
+   "basis": "counted",
+   "who": "Sabin Center for Climate Change Law, Columbia Law School, 6th edition",
+   "published": "2026-09",
+   "url": "https://blogs.law.columbia.edu/climatechange/2026/09/03/widespread-local-opposition-often-driven-by-misinformation-continues-to-hamper-renewable-energy-development/",
+   "from": "wind-scout/sources.json: sabin_restrictions_wind_only, sabin_restrictions_both",
+   "doesnt_settle": "Restrictions in force at the end of 2025; says nothing about how many projects each one stopped."
+  },
+  "sabin_wind_contested": {
+   "value": 217,
+   "unit": "of 567 contested US renewable projects are wind",
+   "basis": "counted",
+   "who": "Sabin Center for Climate Change Law, Columbia Law School",
+   "published": "2026-09",
+   "url": "https://blogs.law.columbia.edu/climatechange/2026/09/03/widespread-local-opposition-often-driven-by-misinformation-continues-to-hamper-renewable-energy-development/",
+   "from": "wind-scout/sources.json: sabin_contested_wind",
+   "doesnt_settle": "Only contested projects."
+  },
+  "de_wind_approval_months": {
+   "value": 17,
+   "unit": "months, average onshore wind approval in Germany, 2025 (28% shorter than 2024)",
+   "basis": "counted",
+   "who": "Fachagentur Wind und Solar, via Clean Energy Wire",
+   "published": "2026-01",
+   "url": "https://www.cleanenergywire.org/news/germany-approves-record-capacity-new-onshore-wind-turbines-2025",
+   "from": "permits-consent-scout/sources.json: de_wind_approval_months_2025",
+   "doesnt_settle": "Approvals only, in another legal system. Germany approved 20.8 GW and installed 5.2 GW onshore in 2025."
+  },
+  "us_dod_wind_queue": {
+   "value": "about 400 projects, 8 reviewers",
+   "unit": "US military review of wind projects, per a court declaration",
+   "basis": "counted",
+   "who": "Court declaration reported by BizPac Review",
+   "published": "2026-11-21",
+   "url": "https://www.bizpacreview.com/2026/11/21/pentagon-tells-court-it-lacks-staff-to-clear-about-400-wind-projects-1668500/",
+   "from": "wind-scout/sources.json: us_dod_queue_projects, us_dod_reviewers",
+   "doesnt_settle": "A single outlet; the scout marked it as needing a second source."
+  },
+  "gwo_technicians": {
+   "value": [
+    571000,
+    682000
+   ],
+   "unit": "wind technicians in the world, now and projected for 2030 (low, high)",
+   "basis": "counted",
+   "who": "Global Wind Organisation and GWEC, Global Wind Workforce Outlook 2026-2030, via Balkan Green Energy News",
+   "published": "2026-12-09",
+   "url": "https://balkangreenenergynews.com/wind-industry-needs-111000-more-technicians-by-2030/",
+   "from": "wind-scout/sources.json: gwo_techs_now, gwo_techs_2030",
+   "doesnt_settle": "World, not US. The 2030 figure is a projection."
+  },
+  "gwo_attrition_pct": {
+   "value": 13,
+   "unit": "% of wind technicians leave the role each year",
+   "basis": "counted",
+   "who": "Global Wind Organisation and GWEC, via Balkan Green Energy News",
+   "published": "2026-12-09",
+   "url": "https://balkangreenenergynews.com/wind-industry-needs-111000-more-technicians-by-2030/",
+   "from": "wind-scout/sources.json: gwo_attrition_pct",
+   "doesnt_settle": "World figure."
+  },
+  "storage_moratoriums": {
+   "value": 200,
+   "unit": "US local battery storage moratoriums, about",
+   "basis": "counted",
+   "who": "Stateline, via the storage scout (not reopened)",
+   "published": "2026",
+   "url": "https://claude.ai/artifact/38FCnks52mhqBc4pgaWAGk",
+   "from": "permits-consent-scout/sources.json: storage_moratoriums",
+   "doesnt_settle": "A count of local moratoriums, not of projects stopped."
+  },
+  "au_battery_approval_years": {
+   "value": 2,
+   "unit": "years, a little over, battery approvals in Australia",
+   "basis": "counted",
+   "who": "Centre for Policy Development, Warp Speed (RenewMap data)",
+   "published": "2026-06",
+   "url": "https://cpd.org.au/wp-content/uploads/2026/06/Warp-Speed.pdf",
+   "from": "permits-consent-scout/sources.json: au_approvals",
+   "doesnt_settle": "Approvals only, in another legal system."
+  },
+  "eu_storage_approval_months": {
+   "value": 6,
+   "unit": "months, standalone storage approval in the provisional European Union permitting deal",
+   "basis": "law text (press summary of a provisional deal, not adopted)",
+   "who": "PV Tech",
+   "published": "2026-11-19",
+   "url": "https://www.pv-tech.org/eu-three-month-deadline-solar-approvals-permitting-reforms/",
+   "from": "permits-consent-scout/sources.json: eu_deal",
+   "doesnt_settle": "Not adopted. Used here only as the best documented target a rule could aim at."
+  },
+  "feoc_cell_supply_gwh": {
+   "value": 100,
+   "unit": "GWh of non-Chinese battery cell supply announced for the US by end 2027",
+   "basis": "announced",
+   "who": "Modo Energy",
+   "published": "2026-11-17",
+   "url": "https://modoenergy.com/research/feoc-rules-bess-tax-credit-non-feoc-battery-supply",
+   "from": "storage-scout/sources.json: feoc_noncn_cell_gwh_end2027",
+   "doesnt_settle": "Announced, not built; covers cells that meet tax-credit origin rules."
+  },
+  "us_bess_demand_gwh_2028": {
+   "value": 90,
+   "unit": "GWh of US grid battery demand in 2028, grid operator markets",
+   "basis": "modeled",
+   "who": "Modo Energy",
+   "published": "2026-11-17",
+   "url": "https://modoenergy.com/research/feoc-rules-bess-tax-credit-non-feoc-battery-supply",
+   "from": "storage-scout/sources.json: us_iso_bess_demand_gwh_2028",
+   "doesnt_settle": "A forecast for the grid operators' markets only."
   }
  }
 }

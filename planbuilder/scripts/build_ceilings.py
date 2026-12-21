@@ -51,7 +51,7 @@ worker_growth = (1 + fig("electricians_growth_pct") / 100) ** (1 / 10) - 1
 
 stages = [
     {
-        "id": "connection", "name": "Grid connection", "unit_note": "projects reaching operation through the queue",
+        "id": "connection", "name": "Grid connection (shared)", "unit_note": "projects reaching operation through the queue",
         "multiple": {"value": 1.0, "basis": "counted", "ids": ["us_utility_solar_added_2025_gwac"],
                      "how": "The 2025 additions are the most that got through every stage that year, so no stage can have had less capacity than that. The scouts found connection the tightest stage, so it is carried at exactly that amount. The other stages are at least this much, by how much is unknown."},
         "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change in the connection process is counted before the actions in the plan land. The December 2026 permitting law directs a federal rule, whose effect is not counted."},
@@ -65,7 +65,7 @@ stages = [
         "pool": None,
     },
     {
-        "id": "consent", "name": "Local consent and permits", "unit_note": "projects cleared to build",
+        "id": "solar_consent", "name": "Solar: local consent and permits", "unit_note": "projects cleared to build",
         "multiple": {"value": ASSUMED_MULTIPLE["consent"], "basis": "assumed", "ids": ["us_utility_solar_added_2025_gwac"],
                      "how": "Placeholder. Counted lower bound is 1.0 times the 2025 additions; the amount above that was not found."},
         "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change counted before the plan's actions land."},
@@ -79,7 +79,7 @@ stages = [
         "pool": None,
     },
     {
-        "id": "equipment", "name": "Transformers and grid equipment", "unit_note": "projects with equipment delivered",
+        "id": "equipment", "name": "Transformers and grid equipment (shared)", "unit_note": "projects with equipment delivered",
         "multiple": {"value": ASSUMED_MULTIPLE["equipment"], "basis": "assumed", "ids": ["us_utility_solar_added_2025_gwac"],
                      "how": "Placeholder. Counted lower bound is 1.0 times the 2025 additions; the amount above that was not found."},
         "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change counted before the plan's actions land."},
@@ -93,7 +93,7 @@ stages = [
         "pool": "transformers",
     },
     {
-        "id": "workers", "name": "Trained installers and electricians", "unit_note": "projects with a crew available",
+        "id": "workers", "name": "Trained electricians, installers and technicians (shared)", "unit_note": "projects with a crew available",
         "multiple": {"value": ASSUMED_MULTIPLE["workers"], "basis": "assumed", "ids": ["us_utility_solar_added_2025_gwac"],
                      "how": "Placeholder. Counted lower bound is 1.0 times the 2025 additions; the amount above that was not found."},
         "growth": {"value": r(worker_growth, 5), "basis": "modeled", "ids": ["electricians_growth_pct"],
@@ -108,7 +108,7 @@ stages = [
         "pool": "electricians",
     },
     {
-        "id": "factories", "name": "Module factories", "unit_note": "modules available",
+        "id": "solar_factories", "name": "Solar: module factories", "unit_note": "modules available",
         "multiple": {"value": r(mfg_multiple), "basis": "counted", "ids": ["module_capacity_gw", "module_shipments_gw"],
                      "how": "World factory capacity divided by world shipments in 2025. Applied to the US as a stand-in: how much of that capacity serves the US was not read."},
         "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change counted."},
@@ -119,11 +119,63 @@ stages = [
         "pool": None,
     },
 ]
+
+levers = [
+    {"id": "solar", "name": "Utility-scale solar", "baseline_gw": base_gw, "baseline_ids": ["us_utility_solar_added_2025_gwac"], "jobs": fig("jobs_utility_solar_per_mw"), "jobs_id": "jobs_utility_solar_per_mw"},
+    {"id": "wind", "name": "Onshore wind", "baseline_gw": r(fig("us_wind_added_2025_mw") / 1000, 3), "baseline_ids": ["us_wind_added_2025_mw"], "jobs": fig("jobs_wind_per_mw"), "jobs_id": "jobs_wind_per_mw"},
+    {"id": "batteries", "name": "Grid batteries", "baseline_gw": r(fig("us_storage_added_2025_mw") / 1000, 3), "baseline_ids": ["us_storage_added_2025_mw"], "jobs": fig("jobs_battery_per_mw"), "jobs_id": "jobs_battery_per_mw"},
+]
+LV = {l["id"]: l for l in levers}
+
+# stages of one lever only (their own consent and supply), added to the shared ones above
+stages += [
+    {
+        "id": "wind_consent", "name": "Wind: local consent and permits", "unit_note": "projects cleared to build",
+        "multiple": {"value": 1.10, "basis": "assumed", "ids": ["us_wind_added_2025_mw"], "how": "Placeholder, set lower than solar's because the evidence below points to wind meeting more siting restrictions. Counted lower bound is 1.0 times the 2025 additions."},
+        "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change counted before the plan's actions land."},
+        "project_lead": {**trio(fig("etc_onshore_wind_years")[0], fig("etc_onshore_wind_years")[0], r(fig("de_wind_approval_months") / 12, 2)), "basis": "modeled", "ids": ["etc_onshore_wind_years", "de_wind_approval_months"],
+                         "how": "Planning and permitting span: the Energy Transitions Commission's typical figure (an estimate) for the harder and middle cases, Germany's counted 2025 approval time for the easier case. The two cover different spans."},
+        "evidence": [["Typical onshore wind planning and permitting years, and the expedited case", "etc_onshore_wind_years"],
+                     ["US siting restrictions that cover wind (of 888)", "sabin_wind_restrictions"],
+                     ["Contested US projects that are wind (of 567)", "sabin_wind_contested"],
+                     ["US military review of wind projects", "us_dod_wind_queue"],
+                     ["German onshore wind approval time (months)", "de_wind_approval_months"]],
+    },
+    {
+        "id": "battery_consent", "name": "Batteries: local consent and permits", "unit_note": "projects cleared to build",
+        "multiple": {"value": 1.25, "basis": "assumed", "ids": ["us_storage_added_2025_mw"], "how": "Placeholder. Counted lower bound is 1.0 times the 2025 additions; the amount above that was not found."},
+        "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change counted before the plan's actions land."},
+        "project_lead": {**trio(fig("au_battery_approval_years"), fig("au_battery_approval_years"), r(fig("eu_storage_approval_months") / 12, 2)), "basis": "modeled", "ids": ["au_battery_approval_years", "eu_storage_approval_months"],
+                         "how": "Approval time: Australia's counted figure for the harder and middle cases, the provisional European Union deadline (not adopted) for the easier case. Neither is a US figure."},
+        "evidence": [["US local battery storage moratoriums", "storage_moratoriums"],
+                     ["Australian battery approval time", "au_battery_approval_years"],
+                     ["Provisional EU deadline for standalone storage (months)", "eu_storage_approval_months"]],
+    },
+    {
+        "id": "battery_cells", "name": "Batteries: cell supply", "unit_note": "cells available",
+        "multiple": {"value": r(fig("feoc_cell_supply_gwh") / fig("us_bess_demand_gwh_2028")), "basis": "modeled", "ids": ["feoc_cell_supply_gwh", "us_bess_demand_gwh_2028"],
+                     "how": "Announced non-Chinese cell supply by the end of 2027 divided by modeled US grid battery demand in 2028 (100 divided by 90). It is a ratio of supply to demand, applied to the 2025 additions as a stand-in. Announced supply is not built supply."},
+        "growth": {"value": 0.0, "basis": "assumed", "ids": [], "how": "No change counted."},
+        "project_lead": None,
+        "evidence": [["Announced non-Chinese cell supply for the US by end 2027 (GWh)", "feoc_cell_supply_gwh"], ["Modeled US grid battery demand in 2028 (GWh)", "us_bess_demand_gwh_2028"]],
+    },
+]
+
+POOL_IDS = {"connection": {l["id"]: 1.0 for l in levers}, "equipment": {l["id"]: 1.0 for l in levers}, "workers": {l["id"]: l["jobs"] for l in levers}}
+OWN = {"solar_consent": "solar", "solar_factories": "solar", "wind_consent": "wind", "battery_consent": "batteries", "battery_cells": "batteries"}
+POOL_UNIT = {"connection": "GW of projects a year", "equipment": "GW of projects a year", "workers": "thousand job-years a year"}
 for s in stages:
-    s["base_gw"] = r(base_gw * s["multiple"]["value"], 2)
+    if s["id"] in POOL_IDS:
+        s["scope"], s["use"], s["unit"] = "pool", POOL_IDS[s["id"]], POOL_UNIT[s["id"]]
+        s["floor"] = r(sum(LV[k]["baseline_gw"] * u for k, u in s["use"].items()), 3)
+    else:
+        s["scope"], s["lever"], s["unit"] = "lever", OWN[s["id"]], "GW a year"
+        s["floor"] = LV[s["lever"]]["baseline_gw"]
+    s["base"] = r(s["floor"] * s["multiple"]["value"], 2)
+    s.pop("pool", None)
+    s.pop("base_gw", None)
 
 # ---------- easing actions
-k_per_gw = fig("jobs_utility_solar_per_mw")  # thousand job-years per GW
 actions = [
     {
         "id": "connect_manage", "stage": "connection", "name": "Faster connection process (connect-and-manage)",
@@ -157,7 +209,7 @@ actions = [
         "side": "",
     },
     {
-        "id": "siting_deadline", "stage": "consent", "name": "Decision deadlines for state and local siting",
+        "id": "siting_deadline", "stage": "solar_consent", "name": "Decision deadlines for state and local siting",
         "what": "Set a fixed time for state and local decisions on solar sites, and a single place to apply.",
         "effect": {"type": "factor", "value": r(fig("etc_solar_years")[0] / fig("au_solar_approval_years")), "basis": "modeled",
                    "ids": ["etc_solar_years", "au_solar_approval_years"],
@@ -177,16 +229,35 @@ actions = [
         "side": "One firm announced about 6 billion USD of expansion by 2027 (company statement); that is context, not the cost of closing the gap.",
     },
     {
-        "id": "train", "stage": "workers", "name": "Train installers and electricians",
+        "id": "train", "stage": "workers", "name": "Train electricians, installers and technicians",
         "what": "Fund apprenticeships and short installer programs.",
-        "effect": {"type": "add_per_unit", "unit": "thousand trainees", "per_unit": r(1 / k_per_gw, 4), "basis": "modeled",
-                   "ids": ["jobs_utility_solar_per_mw"],
-                   "how": "A thousand workers build 1 divided by 2.3 gigawatts a year at the Australian job factor, if all of their time goes to utility solar."},
+        "effect": {"type": "add_per_unit", "unit": "thousand trainees", "per_unit": 1.0, "basis": "modeled",
+                   "ids": ["jobs_utility_solar_per_mw", "jobs_wind_per_mw", "jobs_battery_per_mw"],
+                   "how": "A thousand trained workers add a thousand job-years a year to the shared pool. How many gigawatts that is depends on the lever: 2.3, 2.8 and 4.7 job-years per MW for solar, wind and batteries (Australian factors)."},
         "lead": {**trio(fig("apprenticeship_years")[1], r((fig("apprenticeship_years")[0] + fig("apprenticeship_years")[1]) / 2), fig("apprenticeship_years")[0]), "basis": "counted", "ids": ["apprenticeship_years"], "how": "Length of an electrician apprenticeship."},
         "cost": {"musd_per_unit": r(fig("us_training_cost_usd_assumed") * 1000 / 1e6, 3), "basis": "assumed", "ids": ["us_training_cost_usd_assumed"], "how": "20,000 USD per trainee, a phase 1 placeholder with no source."},
         "amount": {"unit": "thousand trainees", "min": 1, "max": 20, "step": 1, "default": 10,
                    "cap_how": "Assumed cap of 20 thousand, about 27% of the Bureau of Labor Statistics' yearly electrician openings (72,700). A placeholder."},
-        "side": "These workers are drawn from the shared pool of electricians; other uses are not modeled yet.",
+        "side": "These workers join the shared pool; every lever draws on it.",
+    },
+    {
+        "id": "wind_siting_deadline", "stage": "wind_consent", "name": "Decision deadlines for wind siting",
+        "what": "Set a fixed time for state and local decisions on wind sites, with a single place to apply.",
+        "effect": {"type": "factor", "value": r(fig("etc_onshore_wind_years")[0] / fig("etc_onshore_wind_years")[1]), "basis": "modeled",
+                   "ids": ["etc_onshore_wind_years"],
+                   "how": "Typical planning and permitting span divided by the expedited case in the same Energy Transitions Commission estimate: 10 years divided by 4.5. An upper bound from an estimate, not a count."},
+        "lead": {**trio(4, 3, 2), "basis": "assumed", "ids": [], "how": "Years to pass and apply the rules. Placeholder: no figure found."},
+        "cost": None, "amount": None,
+        "side": "Over half of US siting restrictions cover wind (counted); a deadline does not remove them.",
+    },
+    {
+        "id": "battery_siting", "stage": "battery_consent", "name": "Fixed approval time for storage projects",
+        "what": "Set a fixed decision time for standalone storage and a model local rule.",
+        "effect": {"type": "factor", "value": r(fig("au_battery_approval_years") / (fig("eu_storage_approval_months") / 12)), "basis": "modeled",
+                   "ids": ["au_battery_approval_years", "eu_storage_approval_months"],
+                   "how": "Australia's counted approval time divided by the European Union's provisional six-month deadline: 2 years divided by 0.5. The deadline is not adopted law, so this is the most a rule could aim at, not what one would do in the US."},
+        "lead": {**trio(4, 3, 2), "basis": "assumed", "ids": [], "how": "Years to pass and apply the rules. Placeholder: no figure found."},
+        "cost": None, "amount": None, "side": "About 200 US local moratoriums exist (counted); a state rule would have to reach them.",
     },
 ]
 
@@ -233,6 +304,9 @@ careers = {
          "time": C(f"{fig('apprenticeship_years')[0]} to {fig('apprenticeship_years')[1]} years of apprenticeship", "apprenticeship_years"),
          "paid_training": C(f"{fmtn(fig('energy_apprentices_fy2025'))} energy apprentices in fiscal 2025 (all energy trades); pay during apprenticeship not read", "energy_apprentices_fy2025"),
          "gap": None},
+        {"role": "Wind turbine technicians", "kind": "trade", "work": "Install, inspect and repair wind turbines, often at height.",
+         "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None,
+         "gap": C(f"World workforce {fmtn(fig('gwo_technicians')[0])} now, {fmtn(fig('gwo_technicians')[1])} projected for 2030; {fig('gwo_attrition_pct')}% leave the role each year (world figures)", "gwo_technicians", "gwo_attrition_pct")},
         {"role": "Solar installers", "kind": "trade", "work": "Mount panels, run the wiring and commission the system.",
          "jobs": C(f"{fmtn(fig('solar_installer_jobs_2025'))} employed in 2025", "solar_installer_jobs_2025"),
          "growth": C(f"{fig('solar_installer_growth_pct')}% projected growth, 2025 to 2035", "solar_installer_growth_pct"),
@@ -241,13 +315,19 @@ careers = {
          "time": C(f"{fig('solar_installer_training')} of on-the-job training", "solar_installer_training"),
          "paid_training": None, "gap": None},
     ],
+    "battery_cells": [
+        {"role": "Battery cell factory workers and engineers", "kind": "trade", "work": "Make cells and packs and keep the lines running.",
+         "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None,
+         "gap": C(f"{fig('feoc_cell_supply_gwh')} GWh of non-Chinese cell supply announced for the US by end 2027, against {fig('us_bess_demand_gwh_2028')} GWh of modeled 2028 grid battery demand", "feoc_cell_supply_gwh", "us_bess_demand_gwh_2028")},
+    ],
     "factories": [
         {"role": "Module factory workers and engineers", "kind": "trade", "work": "Make cells and modules and keep the lines running.",
          "jobs": None, "growth": None, "openings": None, "pay": None, "time": None, "paid_training": None, "gap": None},
     ],
 }
+CAREER_KEY = {"solar_consent": "consent", "wind_consent": "consent", "battery_consent": "consent", "solar_factories": "factories", "battery_cells": "battery_cells"}
 for _s in stages:
-    _s["careers"] = careers[_s["id"]]
+    _s["careers"] = careers[CAREER_KEY.get(_s["id"], _s["id"])]
 
 # ---------- how long the work stays needed. Arithmetic from the saved figures; exposure is not job loss.
 def D_(text, *ids):
@@ -282,21 +362,27 @@ durability = {
     "Transformer factory workers and technicians": [bls_line("bls2035_electrical_assemblers", "Electrical assemblers (stand-in for transformer factory workers)"), D_("The Bureau of Labor Statistics page says automation and robotics are expected to reduce job growth in most manufacturing, and that new US plants will likely use more automation.", "bls2035_electrical_assemblers"), ai(f"AI applicability score for assemblers and fabricators: {ai_trades['assemblers_fabricators']}.")],
     "Electricians": [bls_line("bls2035_electricians", "Electricians"), D_("Part of electricians' work is building solar plants, which falls off after a buildout (see the solar installers card); the rest, wiring and repair, is not tied to one buildout. No split was found.", "rutovitz_boom"), ai(f"AI applicability score for the nearest group, construction trades workers: {ai_trades['construction_trades_workers']} (electrical equipment mechanics: {ai_trades['electrical_electronic_equipment_mechanics']})."), iea],
     "Solar installers": [bls_line("bls2035_solar_installers", "Solar installers"), boom, ai(f"AI applicability score for the nearest group, construction trades workers: {ai_trades['construction_trades_workers']}."), D_("One company's robot installed 100 MW at one California site, placing more than a module a minute against 24 an hour for a person. That covers placing modules only, not wiring or site work, and the report does not say jobs were replaced.", "robot_solar")],
+    "Wind turbine technicians": [D_("The world workforce is projected to grow from 571,000 to 682,000 by 2030, while 13% of technicians leave the role each year, so most hiring replaces people who leave (world figures, Global Wind Organisation).", "gwo_technicians", "gwo_attrition_pct")],
+    "Battery cell factory workers and engineers": [bls_line("bls2035_electrical_assemblers", "Electrical assemblers (stand-in for battery factory workers)"), D_("The Bureau of Labor Statistics page says automation and robotics are expected to reduce job growth in most manufacturing.", "bls2035_electrical_assemblers"), ai(f"AI applicability score for assemblers and fabricators: {ai_trades['assemblers_fabricators']}.")],
     "Module factory workers and engineers": [bls_line("bls2035_electrical_assemblers", "Electrical assemblers (stand-in for module factory workers)"), D_("The Bureau of Labor Statistics page says automation and robotics are expected to reduce job growth in most manufacturing.", "bls2035_electrical_assemblers"), ai(f"AI applicability score for assemblers and fabricators: {ai_trades['assemblers_fabricators']}.")],
 }
 for _s in stages:
     for _c in _s["careers"]:
         _c["durability"] = [NO_PROJ] + durability[_c["role"]]
 
-pools = [
-    {"id": "transformers", "name": "Transformers", "stage": "equipment", "how": "Shared by every build lever, by data centers and by ordinary grid replacement. Other uses are not modeled yet, so you set their share."},
-    {"id": "electricians", "name": "Electricians and installers", "stage": "workers", "how": "Shared by solar, wind, heat pumps and grid work. Other uses are not modeled yet, so you set their share."},
-]
+POOL_HOW = {
+    "connection": "Every new plant of every kind connects through the same grid and the same queue. Other uses (new data centers, gas, load) are not modeled yet, so you set their share.",
+    "equipment": "Transformers serve every build lever, data centers and ordinary grid replacement. Other uses are not modeled yet, so you set their share.",
+    "workers": "Electricians and technicians serve solar, wind, batteries, heat pumps and grid work. Other uses are not modeled yet, so you set their share.",
+}
+pools = [{"id": st["id"], "name": st["name"].replace(" (shared)", ""), "stage": st["id"], "unit": st["unit"], "how": POOL_HOW[st["id"]]} for st in stages if st["scope"] == "pool"]
 
 not_included = [
     "Buyers and money: the 2026 forecast of lower world solar installs (BloombergNEF, modeled) and the cost of capital (a 2-point rise in rates raises renewables' cost by up to 20%, Wood Mackenzie, modeled) are real limits, but no one has published a figure for them in gigawatts a year, so no ceiling is computed for them.",
     "The value of midday power and curtailment, the end of US tax credits, and tariffs.",
-    "Rooftop solar, the other regions, and the other levers. The shared pools therefore show only the share you set for other uses.",
+    "Rooftop solar, offshore wind, heat pumps, electric vehicles, the other regions and every other lever. The shared pools therefore show only the share you set for other uses.",
+    "Wind turbine supply (no US capacity figure was found; most turbines sold in 2025 came from Chinese makers), the federal review of wind projects (a backlog is reported, with no capacity figure), and the value of power to batteries (revenue).",
+    "How the pools are split. Each lever is served in the order you set; the first lever sees the whole pool, so its ceiling is higher than it would be if the others asked for more. That order is a modeling choice, not a finding.",
     "Individual projects: the page treats each stage as a yearly rate. It does not follow a project from request to operation, and it counts projects already in the queue only through the 2025 pace.",
     "Breakthroughs. None is switched on, and none is needed for any number here.",
 ]
@@ -318,7 +404,7 @@ def collect(o, acc):
 
 
 named = set()
-collect({"stages": stages, "actions": actions}, named)
+collect({"stages": stages, "actions": actions, "levers": levers}, named)
 named.discard("owid_energy_extract")  # a data file, not a figure
 for i in named:
     if i in F2 or i in F1:
@@ -328,10 +414,9 @@ if unresolved:
     raise SystemExit("figure ids that do not resolve: " + ", ".join(unresolved))
 
 out = {
-    "meta": {"first_year": FIRST_YEAR, "last_year": LAST_YEAR, "marked_years": MARKED_YEARS, "region": "us", "lever": "Utility-scale solar",
-             "unit": "GW AC per year", "base_year": 2025, "cases": ["hard", "mid", "easy"], "generated_by": "planbuilder/scripts/build_ceilings.py",
+    "meta": {"first_year": FIRST_YEAR, "last_year": LAST_YEAR, "marked_years": MARKED_YEARS, "region": "us", "unit": "GW a year", "base_year": 2025, "cases": ["hard", "mid", "easy"], "generated_by": "planbuilder/scripts/build_ceilings.py",
              "check_status": "script-checked: computed by script from saved sources. Not person-checked."},
-    "baseline_gw": base_gw,
+    "levers": levers,
     "stages": stages, "actions": actions, "pools": pools, "not_included": not_included,
     "figures": {i: (F2[i] if i in F2 else F1[i]) for i in sorted(used)},
 }
@@ -340,4 +425,4 @@ out = {
 (ROOT / "web" / "ceilings-data.js").write_text("window.CEILING_DATA = " + json.dumps(out, ensure_ascii=False) + ";\n")
 print("figures used:", len(used), "stages:", len(stages), "actions:", len(actions))
 for s in stages:
-    print(f'{s["id"]:11s} base {s["base_gw"]:6.2f} GW/yr ({s["multiple"]["basis"]})')
+    print(f'{s["id"]:16s} base {s["base"]:7.2f} {s["unit"]} ({s["multiple"]["basis"]})')

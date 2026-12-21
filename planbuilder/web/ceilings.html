@@ -155,9 +155,9 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
 <body>
 <div class="wrap">
   <header>
-    <span class="proto">Prototype · US utility-scale solar only · not checked by a person</span>
-    <h1>Yearly ceilings and a multiyear view</h1>
-    <p>A plan cannot ask for more solar in a year than the tightest stage allows. A stage rises only when an easing action is in the plan and its lead time has run. Set what you want in several years, and see which stage sets each limit, what would raise it, and when that work has to start.</p>
+    <span class="proto">Prototype · US solar, onshore wind and grid batteries · not checked by a person</span>
+    <h1>Yearly ceilings and a multiyear view, with shared limits</h1>
+    <p>A plan cannot ask for more of a lever in a year than the tightest stage allows. Some stages belong to one lever, such as local consent. Others are shared: the grid connection queue, transformers and trained workers serve solar, wind and batteries together, so what one lever takes, the others cannot. A stage rises only when an easing action is in the plan and its lead time has run. Set what you want in several years, and see which stage sets each limit, what would raise it, and when that work has to start.</p>
     <p>Stage figures were read from published sources by an automated reader on December 19, 2026. Where no figure exists, the page says so and uses a marked placeholder that you can change. Results are modeled by this project from those figures. They are not a forecast, and no verdict is printed.</p>
     <p><strong>This is a working tool, not a quick read.</strong> It is meant for teams with plenty of time, such as an advanced high school science class working over many sessions. Nobody is expected to follow it in twenty minutes. Start by opening one lock, then follow what changes.</p>
     <p class="small"><a href="index.html">Phase 1 plan builder</a> (electricity, two countries) · <a href="https://claude.ai/artifact/LoV85f31gb4X3RKHnyfMDn">Design document</a></p>
@@ -165,6 +165,7 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
 
   <div class="card">
     <div class="bar">
+      <div class="field"><span>Lever</span><div class="seg" id="lever"></div></div>
       <div class="field"><span>Mode</span><div class="seg" id="mode"></div></div>
       <div class="field"><span>Which end of each lead-time range</span><div class="seg" id="case"></div></div>
       <label class="field"><span>Show the stages for the year</span><select id="year"></select></label>
@@ -182,7 +183,7 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
     <div class="col">
       <div class="card" id="forwardbox">
         <h2>What the plan asks</h2>
-        <p class="sub">Solar built each year, in gigawatts (AC). The solid tick on each slider is the ceiling for that year with the plan as it is. The dashed track is the most that year could reach if every easing action started in 2027. A handle stops at the ceiling. To go further, raise the ceiling.</p>
+        <p class="sub">Built each year for the lever chosen above, in gigawatts. The solid tick on each slider is the ceiling for that year with the plan as it is. The dashed track is the most that year could reach if every easing action started in 2027. A handle stops at the ceiling. To go further, raise the ceiling.</p>
         <div id="asks"></div>
         <div class="row"><label class="field" style="flex-direction:row;align-items:center;gap:8px"><span>Add a year</span><input type="number" id="newyear" min="2027" max="2040" style="width:90px"></label><button class="quiet" id="addyear">Add</button></div>
       </div>
@@ -241,13 +242,13 @@ ul { margin: 0; padding-left: 20px; } li { margin: 2px 0; }
 
   <div class="card">
     <h2>Shared pools</h2>
-    <p class="sub">Transformers and electricians serve more than solar. Other levers are not built yet, so you set the share other uses take. The ledger shows what is left for solar in the marked years.</p>
+    <p class="sub">These three limits serve every lever at once. The ledger shows, in the marked years, what each lever takes and what is left. Other uses (data centers, heat pumps, ordinary grid work) are not modeled yet, so you set the share they take.</p>
     <div id="pools" class="col" style="gap:14px"></div>
   </div>
 
   <div class="card">
     <h2>Placeholders you can change</h2>
-    <p class="sub">The grid connection stage is carried at the counted 2025 additions. For three other stages, the counted figures give only a lower bound (they were at least that high, since that much got built), so the amount above it is a placeholder. Change these to see how much the answer rests on them.</p>
+    <p class="sub">The grid connection pool is carried at the counted 2025 additions of all three levers added up. For the other stages, the counted figures give only a lower bound (they were at least that high, since that much got built), so the amount above it is a placeholder. Change these to see how much the answer rests on them.</p>
     <div id="assume" class="two"></div>
     <div class="row"><button class="quiet" id="resetassume">Reset to the starting values</button></div>
   </div>
