@@ -31,6 +31,9 @@ Borrowed from Civic Interaction: every figure is labeled counted or modeled, wit
     scripts/export.py             writes web/data.js
     scripts/validate.py           checks the browser arithmetic against the Python
     data/sources/effects.json     published effect figures for the wall view (sea level, fire, crops, coral, ice, species, tipping points)
+    scripts/magic.py              magic mode: what-ifs that skip real-world limits, run in FaIR (about 2 minutes)
+    scripts/export_magic.py       writes web/magic-data.js
+    web/magic.html                magic mode page
     web/                          the page (index.html, app.js, model.js, data.js) and the wall view (wall.html, wall.js)
 
 ## Rebuild

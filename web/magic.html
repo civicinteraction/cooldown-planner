@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cool-down planner: magic mode</title>
+<meta name="claude:search" content="Magic mode for the cool-down planner: thought experiments that skip every real-world limit (all fossil fuel use stops, all new cars electric, no new data centers, every emission stops) and what is left of the warming problem even then, run through the FaIR climate model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0c161b; --scr:#13222a; --scr2:#182b34; --ink:#e8f0f0; --muted:#9bb0b6; --line:#2b414b; --heat:#f0795e; --gain:#4cc4b0; --accent:#7fb8e0; --warn:#f2c14e; --base:#8fa1a7;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif; }
+* { box-sizing:border-box; } html,body { margin:0; }
+body { background:var(--bg); color:var(--ink); font-family:var(--body); line-height:1.45; }
+a { color:var(--accent); } h1,h2,h3 { font-family:var(--display); margin:0; font-weight:600; line-height:1.2; }
+.wrap { max-width:1200px; margin:0 auto; padding:18px 18px 60px; display:flex; flex-direction:column; gap:16px; }
+.top h1 { font-size:1.9rem; } .top p { color:var(--muted); margin:6px 0 0; max-width:85ch; font-size:.95rem; }
+.proto { font-size:.75rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--warn); }
+.panel { background:var(--scr); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.banner { border-color:var(--warn); } .banner p { margin:0; font-size:.92rem; } .banner b { color:var(--warn); }
+.toggles { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+.tg { display:flex; gap:10px; align-items:flex-start; background:var(--scr2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer; }
+.tg input { margin-top:4px; accent-color:var(--accent); width:18px; height:18px; }
+.tg b { display:block; } .tg span { color:var(--muted); font-size:.82rem; }
+.tg.on { border-color:var(--accent); } .tg.dis { opacity:.45; cursor:default; }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; } .tabs span { color:var(--muted); font-size:.85rem; margin-right:4px; }
+button { font:inherit; font-size:.88rem; font-weight:500; background:var(--scr2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:5px 12px; cursor:pointer; }
+button.on { background:var(--accent); color:#0c161b; border-color:var(--accent); }
+svg { display:block; width:100%; height:auto; } svg text { font-family:var(--body); fill:var(--muted); font-size:12px; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.82rem; color:var(--muted); margin-top:6px; } .legend i { display:inline-block; width:18px; height:9px; vertical-align:middle; margin-right:5px; border-radius:2px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; }
+.tile { background:var(--scr2); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:2px; }
+.tile .k { font-size:.78rem; color:var(--muted); } .tile .v { font-family:var(--display); font-size:1.5rem; line-height:1.1; font-variant-numeric:tabular-nums; } .tile .r { font-size:.78rem; color:var(--muted); }
+.tag { align-self:flex-start; font-size:.65rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; border:1px solid currentColor; border-radius:4px; padding:0 5px; color:var(--muted); }
+h2 { font-size:1.25rem; margin-bottom:8px; } p.note { font-size:.88rem; color:var(--muted); margin:6px 0; max-width:100ch; }
+table { border-collapse:collapse; width:100%; font-size:.88rem; } th,td { text-align:left; vertical-align:top; padding:5px 10px 5px 0; border-bottom:1px solid var(--line); font-weight:400; font-variant-numeric:tabular-nums; }
+th { color:var(--ink); font-weight:600; } td.n, th.n { text-align:right; }
+details { font-size:.85rem; color:var(--muted); } details summary { cursor:pointer; color:var(--accent); } details p { margin:6px 0; max-width:100ch; }
+.foot { color:var(--muted); font-size:.82rem; max-width:110ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Magic mode</h1> <span class="proto">Prototype, not yet checked by a second person</span>
+    <p>What if a change could simply be switched on, with no cost, factories, permits, jobs or politics in the way? Switch on a what-if and see the modeled temperature. Whatever is still rising or still high afterward is the part of the problem the switch does not touch. <a href="index.html">Back to the planner</a> · <a href="wall.html">Wall view</a>.</p>
+  </div>
+  <section class="panel banner"><p><b>A thought experiment, not a proposal.</b> Nobody here is saying any of these could or should happen overnight. Ending all fossil fuel use tomorrow would also stop heating, shipping, farm machinery and the power that hospitals run on. Magic mode leaves all of that out on purpose, so the climate arithmetic stands alone. All temperatures are <em>modeled</em>.</p></section>
+
+  <section class="panel">
+    <div class="toggles" id="toggles"></div>
+    <div class="tabs" style="margin-top:12px" id="range"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Modeled global temperature</h2>
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+    <p class="note">Degrees Celsius above 1850–1900. Lines are the middle of 211 FaIR ensemble members; the band is the 5th to 95th percentile. The thin dotted lines at 1.5°C and 1.0°C are reference marks, not targets chosen for you.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What the switch changes, and what it leaves</h2>
+    <div class="tiles" id="tiles"></div>
+    <p class="note" id="tilesnote"></p>
+  </section>
+
+  <section class="panel" id="hazepanel">
+    <h2>The air-pollution effect</h2>
+    <p class="note" id="haze"></p>
+  </section>
+
+  <section class="panel">
+    <h2>What still comes from the human sources the switch leaves running</h2>
+    <table id="remain"></table>
+    <p class="note">Emissions in the model's pathway, each against 2025. <em>Modeled</em>: CMIP7 ScenarioMIP Medium (van Vuuren and colleagues, <em>Geoscientific Model Development</em>, 2026), as shipped with FaIR. Land and farm sources are not touched by the first three what-ifs; the fourth ends them too.</p>
+  </section>
+
+  <section class="panel">
+    <h2>How each what-if is built</h2>
+    <table id="how"></table>
+    <p class="note">Every figure on this page came from a script reading the saved sources in <code>data/sources/magic.json</code>; none has yet been checked by a person against the primary source.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Linked, not endorsed</h2>
+    <p class="note">Where these numbers come from, and places that work on the same questions: <a href="https://github.com/OMS-NetZero/FAIR">FaIR climate model</a> · <a href="https://theicct.org/">International Council on Clean Transportation</a> · <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai">IEA, Key Questions on Energy and AI</a> · <a href="https://ourworldindata.org/co2-emissions-from-transport">Our World in Data, transport emissions</a> · <a href="https://en-roads.climateinteractive.org/">En-ROADS (Climate Interactive)</a>.</p>
+  </section>
+  <p class="foot">The planner's own levers (the other pages) ask a different question: what could be done, how fast, and what limits it. Magic mode asks only what a change would do if the limits were gone.</p>
+</div>
+<script src="magic-data.js"></script>
+<script src="magic.js"></script>
+</body>
+</html>

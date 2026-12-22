@@ -1,0 +1,43 @@
+{
+ "_note": "Published figures behind magic mode. Each was read from the linked page on the 'retrieved' date by an automated reader (some through a news report); none has been checked by a person against the primary source. Magic mode is a thought experiment: it changes emissions in the model as if the real-world limits (cost, factories, permits, jobs, politics) were not there.",
+ "cars_share": {
+  "who": "Our World in Data (Hannah Ritchie, 2020), citing the International Energy Agency",
+  "when": "2018 data, page dated October 6, 2020",
+  "kind": "counted (IEA)",
+  "url": "https://ourworldindata.org/co2-emissions-from-transport",
+  "retrieved": "2026-12-22",
+  "transport_share_of_energy_co2": 0.24,
+  "passenger_vehicles_share_of_transport": 0.451,
+  "leaves_open": "Passenger vehicles here are cars AND buses, so the share is an upper bound for cars alone. The data are from 2018; the share today may differ. Vans and trucks are not included."
+ },
+ "ev_lifecycle_cut": {
+  "who": "International Council on Clean Transportation (ICCT), global comparison of life-cycle emissions of combustion-engine and electric passenger cars",
+  "when": "Cars registered in 2021, published July 2021",
+  "kind": "modeled",
+  "url": "https://theicct.org/publication/a-global-comparison-of-the-life-cycle-greenhouse-gas-emissions-of-combustion-engine-and-electric-passenger-cars/",
+  "retrieved": "2026-12-22",
+  "model": "Life-cycle assessment, medium-size cars, each region's electricity mix of its time",
+  "ranges_percent": {"Europe": [66, 69], "United States": [60, 68], "China": [37, 45], "India": [19, 34]},
+  "leaves_open": "Life-cycle figures include building the car and battery, not only fuel burned. Electricity grids get cleaner over a car's life, which this does not follow."
+ },
+ "fleet_age": {
+  "who": "S&P Global Mobility",
+  "when": "2025",
+  "kind": "counted",
+  "url": "https://aftermarketinsight.spglobal.com/news/4375/average-age-of-vehicles-in-the-us-rises-to-128-years-in-2025",
+  "retrieved": "2026-12-22",
+  "us_average_age_years": 12.8,
+  "leaves_open": "United States only. Fleets in other countries are younger or older. Turnover time is derived here by assuming ages are spread evenly, so full turnover takes twice the average age."
+ },
+ "data_centers": {
+  "who": "International Energy Agency (World Energy Outlook 2026, Stated Policies, read from a news report; Key Questions on Energy and AI, April 2026)",
+  "when": "November 2026 and April 2026",
+  "kind": "modeled",
+  "url": "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+  "url_weo": "https://eco-business.com/news/global-electricity-demand-to-rise-about-37-per-cent-by-2035-with-heatwaves-and-ai-pushing-projections-higher-iea",
+  "retrieved": "2026-12-19",
+  "twh": {"2025": 500, "2030": 1000, "2035": 1500},
+  "emissions_2035_mt": 350,
+  "leaves_open": "The 2035 emissions figure and the 2035 electricity figure come from two different IEA reports; dividing one by the other gives the carbon intensity used here (233 g per kWh). After 2035 the avoided amount is held flat; nothing is extrapolated. Scout record: project files data-centers-demand-scout/."
+ }
+}
